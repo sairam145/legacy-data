@@ -11,9 +11,11 @@ ok(not(m<28).any(),f"no nearly black moments {ts(m<28)}");ok((sd<9).sum()<=1,f"n
 mv=np.abs(np.diff(g,axis=0)).mean((1,2));ok((mv<.12).sum()<4,f"picture keeps moving {ts(mv<.12)}")
 e=sp.run(["ffmpeg","-i",str(V),"-af","ebur128=peak=true","-f","null","-"],capture_output=True,text=True).stderr;I=float(re.findall(r"I:\s+(-?[\d.]+) LUFS",e)[-1]);ok(-16<=I<=-12.5,f"loudness {I} LUFS")
 sp.run(["ffmpeg","-v","error","-y","-i",str(V),"-ac","1","-ar","16000",str(B/"a16.wav")],check=True);y,_=sf.read(B/"a16.wav",dtype="float32")
-# steady hiss or hum left in the pauses between sentences
-L=json.load(open(B/"timing.json"))["lines"];db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);T=np.concatenate([y[int(l["start"]*16000):int(l["end"]*16000)] for l in L]);G=[y[int((a["end"]+.05)*16000):int((b["start"]-.02)*16000)] for a,b in zip(L,L[1:])]
-snr=db(T)-np.median([db(x) for x in G if len(x)>800]);ok(snr>9,f"voice is {snr:.0f} dB above the pauses (over 9)")
+# steady hiss behind the voice
+L=json.load(open(B/"timing.json"))["lines"]
+from scipy.signal import butter,sosfilt
+x=sosfilt(butter(4,[2500,5500],"band",fs=16000,output="sos"),y);f=640;e2=np.array([20*np.log10(np.sqrt((x[i:i+f]**2).mean())+1e-9) for i in range(0,len(x)-f,f)]);h=np.percentile(e2,92)-np.percentile(e2,12)
+ok(h>26,f"no steady hiss: {h:.0f} dB between voice and background (over 26; good Shorts 31, a noisy video 21)")
 import sherpa_onnx as so
 W=os.path.expanduser("~/models/sherpa-onnx-whisper-base.en/base.en");r=so.OfflineRecognizer.from_whisper(encoder=W+"-encoder.int8.onnx",decoder=W+"-decoder.int8.onnx",tokens=W+"-tokens.txt",num_threads=2);heard=""
 for l in L:
