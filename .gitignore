@@ -1,0 +1,7 @@
+node_modules/
+build/
+outbox/
+__pycache__/
+token.json
+client_secrets.json
+.env

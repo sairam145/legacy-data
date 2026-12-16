@@ -1,0 +1,16 @@
+{
+ "slug":"great-pyramid-layer-by-layer",
+ "title":"What if you watched the Great Pyramid rise, layer by layer?",
+ "voice":{"speaker":6,"speed":1.0},
+ "lines":[
+  {"id":"hook","h":[146.6,0],"text":"What if you could watch the Great Pyramid rise, layer by layer?","gap":0.35},
+  {"id":"m1","h":[0,1.5],"text":"At {1|one} meter, it's just a square of stone. But each side runs {230|two hundred and thirty} meters, longer than two football fields.","gap":0.3},
+  {"id":"m10","h":[1.5,10],"text":"At {10|ten} meters, crews are hauling blocks of about two and a half tons. To finish in {20|twenty} years, they have to set one every two minutes, ten hours a day.","gap":0.35},
+  {"id":"m30","h":[10,30],"text":"At {30|thirty} meters, it barely looks started. But half of all the stone is already in place.","gap":0.35},
+  {"id":"m43","h":[30,43],"text":"At {43|forty three} meters, they build the king's chamber, from granite shipped {800|eight hundred} kilometers down the Nile.","gap":0.35},
+  {"id":"m100","h":[43,100],"text":"At {100|one hundred} meters, only three percent of the stone is left. But it has to go the highest, and how they did it is still debated.","gap":0.35},
+  {"id":"m146","h":[100,146.6],"text":"At {146|one hundred and forty six} meters, the capstone goes on. Then the casing is smoothed, from the top down, until it shines white.","gap":0.35},
+  {"id":"tall","h":[146.6,146.6],"text":"Nothing humans built would stand taller for more than {3,800|three thousand eight hundred} years.","gap":0.3},
+  {"id":"end","h":[146.6,138.5],"text":"Today the white shell is gone. But it's still standing, and it all started with one flat layer.","gap":0.5}
+ ]
+}

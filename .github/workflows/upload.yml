@@ -1,0 +1,33 @@
+name: Upload to YouTube
+on:
+  push:
+    branches: ["claude/outbox-*"]
+permissions:
+  contents: write
+concurrency:
+  group: upload
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the newest log and settings
+        run: |
+          git fetch origin main
+          git checkout origin/main -- published.json config.json tools
+      - run: pip install -q google-api-python-client google-auth
+      - name: Upload
+        env:
+          YT_TOKEN: ${{ secrets.YT_TOKEN }}
+        run: python tools/upload.py
+      - name: Save the log and scene on main, remove the video branch
+        run: |
+          set -e
+          cp -r scenes /tmp/scenes; cp -r kit /tmp/kit; cp topics.json /tmp/topics.json; cp published.json /tmp/published.json
+          git config user.name "legacy-data-bot" && git config user.email "bot@users.noreply.github.com"
+          git checkout -f -B main origin/main
+          cp -r /tmp/scenes/. scenes/; cp -r /tmp/kit/. kit/; cp /tmp/topics.json topics.json; cp /tmp/published.json published.json
+          git add scenes kit topics.json published.json && git commit -m "Published video" && git push origin main
+          git push origin --delete "${GITHUB_REF_NAME}"
