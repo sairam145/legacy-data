@@ -1,0 +1,9 @@
+{"slug":"first-emperor-sealed-tomb","voice":{"speaker":6,"speed":1.03},"lines":[
+{"id":"hook","text":"What's inside the one tomb nobody dares to open?","gap":0.35},
+{"id":"hill","text":"It's under this hill in China, about {50|fifty} meters high. The First Emperor was buried here in {210 BC|two ten B C}.","gap":0.3},
+{"id":"well","text":"In {1974|nineteen seventy four}, farmers digging a well nearby hit something strange. A face, made of clay.","gap":0.3},
+{"id":"army","text":"A few meters down stood a whole army. More than {8,000|eight thousand} life size soldiers, guarding him for over two thousand years.","gap":0.3},
+{"id":"paint","text":"They were once painted in bright colors. But when diggers uncovered them, the paint peeled off within minutes.","gap":0.3},
+{"id":"down","text":"That's one reason his tomb stays shut. And it's much deeper. About {30|thirty} meters down.","gap":0.3},
+{"id":"merc","text":"An ancient historian wrote that rivers of liquid mercury flow in there, under a ceiling of stars. Sounds like a legend. Except the soil above has far too much mercury.","gap":0.35},
+{"id":"end","text":"So is it all still down there? Nobody knows. That door has been closed for {2,200|twenty two hundred} years.","gap":0.7}]}

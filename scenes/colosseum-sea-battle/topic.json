@@ -1,0 +1,9 @@
+{"slug":"colosseum-sea-battle","voice":{"speaker":6,"speed":1.03},"lines":[
+{"id":"hook","text":"Did the Romans really hold sea battles inside the Colosseum?","gap":0.35},
+{"id":"open","text":"It's the year {80|eighty}. The arena is brand new, and tens of thousands of people are waiting for the show.","gap":0.3},
+{"id":"fill","text":"Then water comes pouring in. Ankle deep. Knee deep. Waist deep.","gap":0.3},
+{"id":"dio","text":"An ancient historian wrote that the emperor Titus suddenly filled this place with water, and brought in horses and bulls that were trained to swim.","gap":0.3},
+{"id":"math","text":"Is that even possible? One engineer did the math. With a full aqueduct, the water could be {1.5|one and a half} meters deep in just over two hours.","gap":0.3},
+{"id":"ship","text":"Deep enough for small ships. So the crowd watched a famous Greek sea battle, in the middle of Rome.","gap":0.3},
+{"id":"catch","text":"But it couldn't last. The next emperor dug a maze of tunnels under the floor, and the sea was gone for good.","gap":0.3},
+{"id":"end","text":"Ancient writers say it happened. Historians are still arguing. Would you have believed it?","gap":0.7}]}

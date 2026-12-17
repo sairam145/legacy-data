@@ -12,6 +12,7 @@ run=lambda *c,**k:sp.run([str(x) for x in c],check=True,**k)
 def prep():
     shutil.copy(R/"kit/index.html",B/"index.html");shutil.copy(S/"topic.json",B/"topic.json")
     k=lambda n:(R/"kit"/n).read_text()
+    if not (S/"scene.js").exists():return  # voice comes first, the scene later
     (B/"build.js").write_text(k("core.js")+"\n"+k("parts.js")+"\n"+(S/"scene.js").read_text()+"\n"+k("overlay.js"))
 def film(a,z,out):
     from playwright.sync_api import sync_playwright
