@@ -1,0 +1,280 @@
+{
+"slug": "titanic-minute-by-minute",
+"format": "wide",
+"voice": {
+"speaker": 6,
+"speed": 0.97
+},
+"lines": [
+{
+"id": "a1",
+"text": "It's {2:17|two seventeen} in the morning. The stern of the biggest ship in the world is rising out of the ocean. Every light is still on. And in three minutes, all of it will be gone.",
+"gap": 0.7
+},
+{
+"id": "a2",
+"text": "This is the Titanic. More than {2,200|twenty two hundred} people are on board tonight. Only about seven hundred of them will see the sunrise.",
+"gap": 0.7
+},
+{
+"id": "a3",
+"text": "We're going to watch it happen, minute by minute. Keep your eye on the clock. And count the chances to stop it, because there were a lot of them.",
+"gap": 1.4
+},
+{
+"id": "b1",
+"text": "Let's go back four days. Southampton, England, April tenth, {1912|nineteen twelve}. Just after noon, the Titanic pulls away from the dock on her very first voyage, heading for New York.",
+"gap": 0.7
+},
+{
+"id": "b2",
+"text": "She's {269|two hundred and sixty nine} meters long. Stand her on her end, and she'd be taller than any building in the world in {1912|nineteen twelve}. Only the Eiffel Tower would beat her.",
+"gap": 0.7
+},
+{
+"id": "b3",
+"text": "Inside, there's a swimming pool, a gym, and a grand staircase under a glass dome. And far below that, men are feeding twenty nine giant boilers, shoveling around {600|six hundred} tons of coal every single day. By hand.",
+"gap": 0.7
+},
+{
+"id": "b3b",
+"text": "On board are some of the richest people alive. And lower down, hundreds of families from Ireland, Sweden, and Syria, carrying everything they own in a few bags, on their way to start a new life.",
+"gap": 0.7
+},
+{
+"id": "b4",
+"text": "Her hull is split into sixteen sections, with walls and heavy doors between them. If the first four sections flood, she still floats. Remember that number. Four.",
+"gap": 0.7
+},
+{
+"id": "b5",
+"text": "She carries twenty lifeboats. That's more than the law asked for. But all of them together hold {1,178|eleven hundred and seventy eight} people. That's about half of everyone on board.",
+"gap": 1.4
+},
+{
+"id": "d1",
+"text": "Sunday, April fourteenth. All day long, other ships send warnings by radio. Icebergs. Field ice. Right across the route. At least six messages come in, and not all of them reach the bridge.",
+"gap": 0.7
+},
+{
+"id": "d2",
+"text": "The captain steers a little further south. But he doesn't slow down. That was normal back then. Ships trusted their lookouts. So the Titanic keeps going at about {22|twenty two} knots, close to her top speed.",
+"gap": 0.7
+},
+{
+"id": "d3",
+"text": "By night, the sea is as flat as glass. No wind. No moon. It looks like a perfect night. It's actually the worst one, because with no waves breaking around it, an iceberg is almost invisible.",
+"gap": 0.7
+},
+{
+"id": "d4",
+"text": "Around eleven o'clock, a ship called the Californian has stopped, surrounded by ice. Her radio man calls the Titanic to warn them. But the Titanic's operator is buried in passenger messages. He answers, shut up, I am busy.",
+"gap": 0.7
+},
+{
+"id": "d5",
+"text": "So the man on the Californian listens for a while, switches off his radio, and goes to bed. It's about {11:35|eleven thirty five}. Five minutes later, the Titanic will need him more than anyone on Earth.",
+"gap": 1.4
+},
+{
+"id": "e1",
+"text": "High up on the mast, two lookouts are staring into the dark. They don't have binoculars. Those are locked away, and the story goes that the key stayed behind in England.",
+"gap": 0.7
+},
+{
+"id": "e2",
+"text": "Then Frederick Fleet sees something. A black shape, darker than the sky. He rings the bell three times, and grabs the phone. Iceberg, right ahead.",
+"gap": 0.6
+},
+{
+"id": "e3",
+"text": "On the bridge, First Officer Murdoch orders the ship to turn, and the engines to stop. But this is fifty thousand tons, moving at eleven meters every second. It needs time. And there isn't any.",
+"gap": 0.6
+},
+{
+"id": "e4",
+"text": "The bow swings left. For a moment, it looks like they've made it. Then, {11:40|eleven forty}. The iceberg scrapes along the right side of the ship. In about ten seconds, it's over.",
+"gap": 0.9
+},
+{
+"id": "e5",
+"text": "Most people barely notice. Some feel a little shake. On the front deck there are chunks of ice lying around, and a few passengers start kicking them like footballs.",
+"gap": 0.7
+},
+{
+"id": "e6",
+"text": "But under the water, the steel has opened up. Not in one giant gash, like people used to think. It's a row of thin openings, and together they add up to about {12|twelve} square feet. That's smaller than your front door.",
+"gap": 1.4
+},
+{
+"id": "f1",
+"text": "In boiler room six, men are shoveling coal when the side of the ship bursts open, and the sea comes roaring in. They dive out, just as the heavy door drops behind them.",
+"gap": 0.7
+},
+{
+"id": "f2",
+"text": "By midnight, Thomas Andrews, the man who designed the ship, is down there looking at the damage. The mail room is already filling up. Bags of letters are floating in the water.",
+"gap": 0.7
+},
+{
+"id": "f3",
+"text": "He counts the flooding sections. One. Two. Three. Four. Five. And water is getting into a sixth. She can float with four. With five, it's just math.",
+"gap": 0.7
+},
+{
+"id": "f4",
+"text": "Here's why. The walls between the sections don't go all the way up. When the front fills, the nose goes down. Then the water reaches the top of one wall, and spills over into the next section. Then the next. Like filling an ice tray.",
+"gap": 0.7
+},
+{
+"id": "f5",
+"text": "Andrews tells the captain how long she has. An hour and a half. Maybe a little more. And the captain knows the other number too. Boats for half.",
+"gap": 0.7
+},
+{
+"id": "f5b",
+"text": "Around midnight, the crew starts knocking on cabin doors. People come up in pajamas and fur coats. It's freezing outside, nothing looks wrong, and a lot of them go straight back in where it's warm.",
+"gap": 1.4
+},
+{
+"id": "g1",
+"text": "{12:15|Twelve fifteen}. The radio room starts calling for help. First with the old distress signal, {CQD|C Q D}. Then with a newer one. {SOS|S O S}.",
+"gap": 0.7
+},
+{
+"id": "g2",
+"text": "The Californian is probably less than twenty miles away. She's the closest help there is. But her radio is off, and her radio man is asleep. He doesn't hear a thing.",
+"gap": 0.7
+},
+{
+"id": "g3",
+"text": "Fifty eight miles away, the Carpathia does hear it. Her captain turns around at once, and sends every bit of steam to the engines. She's built for about fourteen knots. Tonight she does around seventeen, in the dark, dodging icebergs.",
+"gap": 0.7
+},
+{
+"id": "g4",
+"text": "But even at that speed, she needs more than three hours. The Titanic has two.",
+"gap": 1.4
+},
+{
+"id": "h1",
+"text": "{12:45|Twelve forty five}. The first lifeboat goes down. It has room for sixty five people. There are fewer than thirty in it.",
+"gap": 0.7
+},
+{
+"id": "h2",
+"text": "That sounds crazy. But think about it. The ship feels solid. The lights are on. The band is playing. And they want you to climb into a tiny boat, hanging almost twenty meters above black water. A lot of people said no.",
+"gap": 0.7
+},
+{
+"id": "h3",
+"text": "White rockets burst over the ship, one every few minutes. On the Californian, the men on watch see them. They tell their captain. He asks about the color, and stays in bed. People still argue about why.",
+"gap": 0.7
+},
+{
+"id": "h4",
+"text": "By {1:15|one fifteen}, everyone can feel the deck tilting. Now people believe it. The boats start leaving with more people in them. But one after another, the boats are running out.",
+"gap": 0.7
+},
+{
+"id": "h5",
+"text": "And it mattered where you slept. In first class, about six out of ten people lived. In third class, it was one out of four.",
+"gap": 0.7
+},
+{
+"id": "h6",
+"text": "Far below, the engineers stay where they are, keeping the power running, so the lights and the radio don't die. Not one of those engineers made it out.",
+"gap": 0.7
+},
+{
+"id": "h6b",
+"text": "Ida Straus is offered a seat in a lifeboat. She and her husband Isidor have been married for over forty years. He won't go before the other men. So she gives her fur coat to her maid, and stays with him.",
+"gap": 0.7
+},
+{
+"id": "h7",
+"text": "{2:05|Two oh five}. The last lifeboat is lowered. More than fifteen hundred people are still on the ship. The captain tells his crew they've done their duty. Now, it's every man for himself.",
+"gap": 1.4
+},
+{
+"id": "i1",
+"text": "The sea rolls over the front of the top deck. The first funnel breaks loose and crashes into the water. And the back of the ship keeps rising, until the propellers are hanging in the air.",
+"gap": 0.7
+},
+{
+"id": "i2",
+"text": "The band had been playing for most of the night. Nobody knows for sure what their last song was. All eight of them died.",
+"gap": 0.9
+},
+{
+"id": "i3",
+"text": "{2:18|Two eighteen}. The lights blink once, and go out for good. Then there's a noise that people in the boats compare to thunder. The steel can't hold that weight. The Titanic breaks in two.",
+"gap": 0.7
+},
+{
+"id": "i4",
+"text": "The front half slides under. The back half drops down again, and for a few seconds it looks like it might float. Then it tips up, higher and higher, until it stands there, black against the stars.",
+"gap": 0.9
+},
+{
+"id": "i5",
+"text": "{2:20|Two twenty}. It slides down, and the sea closes over it. Two hours and forty minutes after the iceberg.",
+"gap": 0.7
+},
+{
+"id": "i5b",
+"text": "The people in the boats said the hardest part came after that. Hundreds of voices, calling out in the dark. And then, little by little, silence.",
+"gap": 2.2
+},
+{
+"id": "j1",
+"text": "The water is two degrees below zero. Most people out there are wearing life jackets, so they don't drown. It's the cold that kills them, and for many it takes less than half an hour.",
+"gap": 0.7
+},
+{
+"id": "j2",
+"text": "There are hundreds of empty seats in the lifeboats. But almost all of them stay away, afraid of being swamped. Officer Harold Lowe moves his passengers into other boats, and goes back. He finds four people alive. One of them dies before morning.",
+"gap": 0.7
+},
+{
+"id": "j3",
+"text": "Around four o'clock, there's a light on the horizon. It's the Carpathia. And when the sun comes up, the survivors finally see where they've been floating all night. There's ice everywhere.",
+"gap": 0.7
+},
+{
+"id": "j4",
+"text": "The Carpathia takes {705|seven hundred and five} people on board. About fifteen hundred are gone.",
+"gap": 0.7
+},
+{
+"id": "j4b",
+"text": "On land, some newspapers are already printing that everyone was saved. Three days later, the Carpathia reaches New York in the rain, and thousands of people are standing there, waiting to find out if it's true.",
+"gap": 1.5
+},
+{
+"id": "k1",
+"text": "For seventy three years, nobody can find the ship. Then, in {1985|nineteen eighty five}, a French and American team lowers a camera almost four kilometers down. And out of the dark comes a boiler.",
+"gap": 0.7
+},
+{
+"id": "k2",
+"text": "Then, the bow. Still standing upright. Still with its railings. The stern is {600|six hundred} meters away, torn to pieces. That was the proof that she really did break in two. The official reports had said she went down whole.",
+"gap": 0.7
+},
+{
+"id": "k3",
+"text": "That night changed the rules. Ships had to carry enough lifeboats for everyone. Radios had to be watched day and night. And a patrol still looks for icebergs in the North Atlantic today.",
+"gap": 0.7
+},
+{
+"id": "k4",
+"text": "So, did you count the chances? One more warning passed on. A slower speed. A radio left on for one more hour. Change just one of them, and maybe you've never even heard of the Titanic.",
+"gap": 0.7
+},
+{
+"id": "k5",
+"text": "Which one do you think would have saved her? Tell me in the comments. And subscribe, if you want to walk through another night in history, minute by minute.",
+"gap": 2.5
+}
+]
+}

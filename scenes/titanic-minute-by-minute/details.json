@@ -1,0 +1,34 @@
+{
+ "slug": "titanic-minute-by-minute",
+ "title": "Titanic: The Last Night, Minute by Minute",
+ "description": "Two hours and forty minutes. That's how long the Titanic had after the iceberg. This is the whole night in 3D, minute by minute: the ignored ice warnings, the radio that was switched off, the lifeboats that left half empty, and the final minutes.\n\nKeep an eye on the clock, and count the chances to stop it. Which one would have saved her?\n\n0:00 2:17 AM\n0:27 The first voyage\n1:40 The warnings\n2:46 Iceberg\n3:55 The math\n5:05 Calling for help\n5:47 The lifeboats\n7:15 The end\n8:15 The cold\n9:13 Found in 1985\n\nThis is a 3D reconstruction. Times are ship's time and some are approximate, because survivors remembered them differently. How far away the Californian was, the story of the binocular key and the band's last song are still debated. Faces, rooms and small details are imagined.\n\nSources: British Wreck Commissioner's Inquiry and US Senate Inquiry (titanicinquiry.org), Royal Museums Greenwich, History.com, Encyclopedia Titanica.",
+ "hashtags": [
+  "Titanic",
+  "History",
+  "Documentary"
+ ],
+ "tags": [
+  "titanic",
+  "titanic sinking",
+  "titanic minute by minute",
+  "titanic 3d animation",
+  "titanic documentary",
+  "how the titanic sank",
+  "titanic iceberg",
+  "titanic lifeboats",
+  "carpathia",
+  "ss californian",
+  "titanic wreck",
+  "history documentary",
+  "april 1912"
+ ],
+ "slot": "night",
+ "sources": [
+  "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepGradEff.php",
+  "https://www.titanicinquiry.org/USInq2/AmInq08EvansCF01.php",
+  "https://www.rmg.co.uk/stories/maritime-history/rms-titanic-facts",
+  "https://www.history.com/articles/titanic-final-hours-passengers-lifeboats",
+  "https://en.wikipedia.org/wiki/Titanic_Lifeboat_No._14"
+ ],
+ "realistic_ai": false
+}
