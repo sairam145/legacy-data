@@ -13,9 +13,13 @@ run=lambda *c,**k:sp.run([str(x) for x in c],check=True,**k)
 def prep():
     shutil.copy(R/"kit/index.html",B/"index.html");shutil.copy(S/"topic.json",B/"topic.json")
     k=lambda n:(R/"kit"/n).read_text()
+    TP=json.load(open(S/"topic.json"));parts=TP.get("parts")  # a Short can reuse another video's world: list of files under scenes/
+    if parts:
+        if not all((R/"scenes"/f).exists() for f in parts):return
+        (S/"scene.js").write_text("\n".join((R/"scenes"/f).read_text() for f in parts))
     if not (S/"scene.js").exists():return  # voice comes first, the scene later
     core=k("core.js").replace("const Wd=1080,Ht=1920;","const Wd=1920,Ht=1080;") if WIDE else k("core.js")
-    (B/"build.js").write_text(core+"\n"+k("parts.js")+"\n"+(S/"scene.js").read_text()+"\n"+k("overlay-wide.js" if WIDE else "overlay.js"))
+    (B/"build.js").write_text(core+"\n"+k("parts.js")+"\n"+(S/"scene.js").read_text()+"\n"+k(TP.get("overlay","overlay-wide.js" if WIDE else "overlay.js")))
 def film(a,z,out):
     from playwright.sync_api import sync_playwright
     class H(http.server.SimpleHTTPRequestHandler):

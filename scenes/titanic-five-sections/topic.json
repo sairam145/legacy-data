@@ -1,0 +1,46 @@
+{
+"slug": "titanic-five-sections",
+"voice": {
+"speaker": 6,
+"speed": 1.03
+},
+"overlay": "overlay-shots.js",
+"parts": [
+"titanic-minute-by-minute/1_world.js",
+"titanic-minute-by-minute/2_sets.js",
+"titanic-five-sections/shots.js",
+"titanic-minute-by-minute/engine.js"
+],
+"lines": [
+{
+"id": "hook",
+"text": "The Titanic could survive four flooded sections. The iceberg opened five.",
+"gap": 0.35
+},
+{
+"id": "hull",
+"text": "Her hull was split into sixteen sections, with steel walls between them. Flood the first four, and she still floats.",
+"gap": 0.3
+},
+{
+"id": "hit",
+"text": "At {11:40|eleven forty}, the iceberg scraped along her side for about ten seconds. The openings added up to about twelve square feet. Smaller than a front door.",
+"gap": 0.3
+},
+{
+"id": "count",
+"text": "But they ran across five sections. One. Two. Three. Four. Five.",
+"gap": 0.3
+},
+{
+"id": "why",
+"text": "Here's the problem. The walls didn't go all the way up. As the front filled, the nose sank lower, until water poured over the top of a wall into the next section. Then the next. Like an ice tray.",
+"gap": 0.3
+},
+{
+"id": "end",
+"text": "Her designer did the math in minutes. An hour and a half. She lasted two hours and forty. Would you have trusted those walls?",
+"gap": 0.6
+}
+]
+}

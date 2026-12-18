@@ -1,0 +1,51 @@
+{
+"slug": "titanic-californian",
+"voice": {
+"speaker": 6,
+"speed": 1.03
+},
+"overlay": "overlay-shots.js",
+"parts": [
+"titanic-minute-by-minute/1_world.js",
+"titanic-minute-by-minute/2_sets.js",
+"titanic-californian/shots.js",
+"titanic-minute-by-minute/engine.js"
+],
+"lines": [
+{
+"id": "hook",
+"text": "The Titanic sank with another ship close enough to see her rockets.",
+"gap": 0.35
+},
+{
+"id": "cali",
+"text": "April fourteenth, {1912|nineteen twelve}. The Californian has stopped for the night, boxed in by ice.",
+"gap": 0.3
+},
+{
+"id": "warn",
+"text": "Her radio man calls the Titanic to warn them. The Titanic's operator snaps back. Shut up, I am busy.",
+"gap": 0.3
+},
+{
+"id": "off",
+"text": "So he switches off his radio, and goes to sleep. Five minutes later, the Titanic hits an iceberg.",
+"gap": 0.3
+},
+{
+"id": "sos",
+"text": "She calls for help, again and again. The Californian is the closest ship there is. Nobody on board hears a thing.",
+"gap": 0.3
+},
+{
+"id": "rock",
+"text": "Then the men on watch see white rockets over a ship on the horizon. Eight of them. They tell the captain. He stays in bed.",
+"gap": 0.3
+},
+{
+"id": "end",
+"text": "When they switched the radio back on in the morning, the Titanic was gone. Would you have woken the captain?",
+"gap": 0.6
+}
+]
+}
