@@ -10,7 +10,7 @@ else:ok(30<=d<=90,f"length {d:.1f} s (30-90)");ok((v["width"],v["height"])==(108
 DARK,FLAT=(3.5,2.5) if WIDE else (28,9)  # night scenes are dark on purpose
 g=np.frombuffer(sp.check_output(["ffmpeg","-v","error","-i",str(V),"-vf","fps=4,crop=iw:ih*0.5:0:ih*0.22,scale=54:48,format=gray","-f","rawvideo","-"]),np.uint8).reshape(-1,48,54).astype(float)
 m,sd=g.mean((1,2)),g.std((1,2));ts=lambda q:[round(i/4,1) for i in np.where(q)[0]][:8]
-hi=np.percentile(g.reshape(len(g),-1),99,axis=1);blk=(m<DARK)&(hi<120)  # dark AND no bright detail; a lit ship at night passes
+hi=np.percentile(g.reshape(len(g),-1),99,axis=1);blk=(m<DARK)&(hi<120);blk[-3:]=False  # the last 0.7 s may fade out; dark AND no bright detail; a lit ship at night passes
 ok(not blk.any(),f"no nearly black moments {ts(blk)}");ok((sd<FLAT).sum()<=1,f"no blank or blocked view {ts(sd<FLAT)}")
 mv=np.abs(np.diff(g,axis=0)).mean((1,2));ok((mv<(.03 if WIDE else .12)).sum()<4,f"picture keeps moving {ts(mv<(.03 if WIDE else .12))}")
 e=sp.run(["ffmpeg","-i",str(V),"-af","ebur128=peak=true","-f","null","-"],capture_output=True,text=True).stderr;I=float(re.findall(r"I:\s+(-?[\d.]+) LUFS",e)[-1]);ok(-16<=I<=-12.5,f"loudness {I} LUFS")
