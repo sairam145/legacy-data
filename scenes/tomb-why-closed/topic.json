@@ -1,0 +1,43 @@
+{
+"slug": "tomb-why-closed",
+"voice": {
+"speaker": 6,
+"speed": 1.03
+},
+"parts": [
+"tomb-why-closed/world.js",
+"tomb-why-closed/story.js"
+],
+"overlay":"overlay-shots.js","lines": [
+{
+"id": "hook",
+"text": "There's a tomb in China that nobody is allowed to open. It's not lost. Everyone knows exactly where it is.",
+"gap": 0.35
+},
+{
+"id": "paint",
+"text": "In {1974|nineteen seventy four}, farmers found the clay army that guards it. The soldiers were once painted in bright colors. But when the air touched them, the paint curled up and flaked off in minutes.",
+"gap": 0.3
+},
+{
+"id": "merc",
+"text": "Then there's the mercury. An ancient historian wrote that rivers of mercury flow inside. And in {2020|twenty twenty}, scientists found far too much mercury vapor in the air above the tomb.",
+"gap": 0.3
+},
+{
+"id": "bow",
+"text": "The same historian wrote that crossbows were set to fire at anyone who breaks in. Nobody knows if that's true.",
+"gap": 0.3
+},
+{
+"id": "tech",
+"text": "So China is waiting. Waiting for technology that can open the tomb without destroying what's inside.",
+"gap": 0.3
+},
+{
+"id": "end",
+"text": "Some doors might be safer left closed. Would you open it?",
+"gap": 0.6
+}
+]
+}

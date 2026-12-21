@@ -42,7 +42,7 @@ function update(t,i){const o=SH[i][1],u=uOf(t,i);env(o.env);if(o.sun)sunD.set(..
  seaU.lit.value=shU.lit.value;
  if(o.dive){const d=t;if(ROV.parent!==S){S.add(ROV);S.userData.rovBack=1}ROV.visible=true;ROV.position.set(0,0,0);ROV.rotation.set(.12,.5+.2*u,0);snow.position.set(0,-20+((t*7)%20)-10,0);lights([9,2,3,4,'#bfe4ff'])}else snow.position.set(0,0,0);
  if(o.rov){const p=o.rov[0].map((v,k)=>mix(v,o.rov[1][k],u));ROV.position.set(...p);ROV.lookAt(...o.spotT);spot.position.set(...p);spot.target.position.set(...o.spotT);spot.target.updateMatrixWorld();spot.intensity=26;lights([20,p[0],p[1]+1,p[2],'#bfe4ff'])}
- if(o.cut)cutTrim(0,0);if(o.fn)o.fn(u,t,i);if(o.splash>1&&t>K.tBr){const z=o.splash==3?-62:-24;splash(t,0,0,z,38,o.splash==3?ss(K.tDn-1,K.tDn+1,t)*(1-ss(K.tDn+3.5,K.tDn+5.5,t)):ss(K.tBr,K.tBr+1,t)*(1-ss(K.tFl+3,K.tFl+5,t)))}
+ if(o.cut)cutTrim(0,0);if(typeof extra=="function")extra(t,o,u);if(o.fn)o.fn(u,t,i);if(o.splash>1&&t>K.tBr){const z=o.splash==3?-62:-24;splash(t,0,0,z,38,o.splash==3?ss(K.tDn-1,K.tDn+1,t)*(1-ss(K.tDn+3.5,K.tDn+5.5,t)):ss(K.tBr,K.tBr+1,t)*(1-ss(K.tFl+3,K.tFl+5,t)))}
  TT.lampM.opacity=.75*shU.lit.value;seaU.lit.value=shU.lit.value;if(o.splash&&t>K.tDn+2.2)seaU.ship.value=0;TT.root.updateMatrixWorld(true);const[P,G]=cam(o,clamp(u,0,1.2),t);
  if(snow.visible&&!o.dive)snow.position.set(C.position.x,C.position.y-18,C.position.z);if(SETS.rain.visible)RN.position.set(C.position.x-12,C.position.y-20-((t*26)%9)+4,C.position.z-32);
  trav_.visible=false;if(o.tr){const p=onShip(o.tr[0],o.tr[1],o.tr[2]);moveTraveler(t,p.x,p.y,p.z,o.tr[3],o.tr[4])}if(o.trW){const q=o.trW;if(q[4])moveTraveler(t,q[0]+Math.min(4.6,5.6*u),q[1],q[2],q[3],q[4]);else moveTraveler(t,q[0],q[1],q[2],q[3],0)}

@@ -1,0 +1,43 @@
+{
+"slug": "colosseum-elevators",
+"voice": {
+"speaker": 6,
+"speed": 1.03
+},
+"parts": [
+"colosseum-elevators/world.js",
+"colosseum-elevators/story.js"
+],
+"overlay":"overlay-shots.js","lines": [
+{
+"id": "hook",
+"text": "Fifty thousand Romans are staring at an empty arena. Then the floor opens, and a lion walks out of nowhere.",
+"gap": 0.35
+},
+{
+"id": "under",
+"text": "Under the sand of the Colosseum was a hidden world. A two level maze of tunnels, cages and machines, called the hypogeum.",
+"gap": 0.3
+},
+{
+"id": "lift",
+"text": "Down there were wooden elevators. Eight men pushed a big wheel called a capstan, and ropes pulled a cage with a wild animal up a shaft, right under a trapdoor.",
+"gap": 0.3
+},
+{
+"id": "cue",
+"text": "Archaeologists think there were about sixty of these machines, so lions, bears and leopards could pop up all over the arena at once.",
+"gap": 0.3
+},
+{
+"id": "test",
+"text": "In {2015|twenty fifteen}, a team rebuilt one of these elevators, and used it to lift a live wolf into the Colosseum. The first in fifteen hundred years.",
+"gap": 0.3
+},
+{
+"id": "end",
+"text": "The Romans had a backstage, two thousand years ago. Would you have wanted to work down there?",
+"gap": 0.6
+}
+]
+}

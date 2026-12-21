@@ -1,0 +1,29 @@
+{
+ "slug": "carpathia-rescue",
+ "title": "The Rescue: Carpathia's 58-Mile Race Through the Ice",
+ "description": "At 12:25 AM a small passenger ship heard the Titanic's call for help. She was 58 miles away, built for about 14 knots, and surrounded by ice. This is the Carpathia's race to the rescue in 3D: the heat and hot water shut off to feed the engines, extra lookouts in the dark, the green flares, the first lifeboat at dawn, and the 705 survivors brought to New York.\n\nCaptain Arthur Rostron later received a Congressional Gold Medal. Six years after the rescue, the Carpathia herself was sunk by a U-boat.\n\nCould anyone have got there faster?\n\n0:00 12:25 AM\n0:38 The ship nobody noticed\n1:28 The call\n2:40 The race\n3:55 Getting ready\n4:55 The ice\n5:38 Dawn\n7:11 The names\n7:49 New York\n8:37 Afterwards\n\nA 3D reconstruction. Speeds and times follow the 1912 British and US inquiries; some details are simplified.",
+ "hashtags": [
+  "Titanic",
+  "Carpathia",
+  "History"
+ ],
+ "tags": [
+  "carpathia",
+  "titanic",
+  "titanic rescue",
+  "rms carpathia",
+  "arthur rostron",
+  "titanic survivors",
+  "1912",
+  "ocean liner",
+  "history documentary",
+  "titanic 3d"
+ ],
+ "slot": "night",
+ "sources": [
+  "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepRescue.php",
+  "https://www.titanicinquiry.org/USInq2/AmInq01Rostron01.php",
+  "https://www.history.com/articles/5-things-you-may-not-know-about-titanics-rescue-ship"
+ ],
+ "realistic_ai": false
+}
