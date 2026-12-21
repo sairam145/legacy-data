@@ -1,0 +1,399 @@
+{
+"slug": "easter-island-walking",
+"format": "wide",
+"voice": {
+"speaker": 6,
+"speed": 0.97
+},
+"parts": [
+"easter-island-walking/scene.js"
+],
+"overlay": "overlay-wide.js",
+"lines": [
+{
+"id": "a1",
+"text": "Night on a tiny island in the middle of the Pacific. A stone giant, as tall as a house and heavier than a truck, is moving.",
+"gap": 0.6
+},
+{
+"id": "a2",
+"text": "Nobody is carrying it. No wheels, no animals pulling it. It rocks, left, right, left, and it walks.",
+"gap": 0.6
+},
+{
+"id": "a3",
+"text": "For three hundred years, outsiders couldn't explain how the statues of Easter Island got where they are. The islanders had an answer all along. The statues walked.",
+"gap": 0.6
+},
+{
+"id": "a4",
+"text": "This is how a few hundred people on one of the most remote islands on Earth carved almost a thousand giants, and moved them across the island.",
+"gap": 0.6
+},
+{
+"id": "a4b",
+"text": "Let's go back to the beginning.",
+"gap": 0.6
+},
+{
+"id": "b1",
+"text": "Easter Island, Rapa Nui to its people, is a speck of volcanic rock in the South Pacific. It's about twenty four kilometers long.",
+"gap": 0.6
+},
+{
+"id": "b2",
+"text": "The nearest inhabited island is about two thousand kilometers away. South America is even farther.",
+"gap": 0.6
+},
+{
+"id": "b2b",
+"text": "From the air it's a rough triangle of grass and old volcanoes, with a crater at each corner.",
+"gap": 0.6
+},
+{
+"id": "b3",
+"text": "Polynesian sailors found it in double hulled canoes, navigating by stars, waves and birds. Most researchers now think they arrived around eight hundred to a thousand years ago.",
+"gap": 0.6
+},
+{
+"id": "b3b",
+"text": "It was one of the very last places on Earth that people reached.",
+"gap": 0.6
+},
+{
+"id": "b4",
+"text": "They brought chickens, sweet potatoes, taro and bananas. And, almost certainly without meaning to, they brought the Polynesian rat.",
+"gap": 0.6
+},
+{
+"id": "b5",
+"text": "The island they found was covered in giant palm trees. That detail will matter later.",
+"gap": 0.6
+},
+{
+"id": "b6",
+"text": "Over the next centuries the Rapa Nui built farms, villages of boat shaped houses, and something no other Polynesian island ever made in such numbers.",
+"gap": 0.6
+},
+{
+"id": "c1",
+"text": "Moai. Stone statues of ancestors, with long faces, heavy brows and arms carved against their bodies.",
+"gap": 0.6
+},
+{
+"id": "c2",
+"text": "Almost every one of them came from a single place: Rano Raraku, an old volcanic crater on the east side of the island.",
+"gap": 0.6
+},
+{
+"id": "c3",
+"text": "Its rock is tuff, compressed volcanic ash. It's soft enough to carve with stone tools, called toki, made of harder basalt.",
+"gap": 0.6
+},
+{
+"id": "c4",
+"text": "Carvers cut the statue straight out of the crater wall, lying on its back. First the face and front, then the sides, leaving a thin keel of rock underneath.",
+"gap": 0.6
+},
+{
+"id": "c4b",
+"text": "Teams worked on several statues at the same time. A single moai could take a group of carvers many months.",
+"gap": 0.6
+},
+{
+"id": "c5",
+"text": "Finally they chipped through the keel and slid the statue down the slope, where it was stood up in a pit so its back could be finished.",
+"gap": 0.6
+},
+{
+"id": "c5b",
+"text": "Many were left standing on the slopes, and over the centuries soil washed down and buried them up to their necks. That's why so many famous photos show only heads. Under the ground, they have full bodies.",
+"gap": 0.6
+},
+{
+"id": "c6",
+"text": "Researcher Jo Anne Van Tilburg spent years counting and measuring them. Her team recorded eight hundred and eighty seven moai.",
+"gap": 0.6
+},
+{
+"id": "c7",
+"text": "Three hundred and ninety seven of them never left Rano Raraku. Some are still lying in the rock, half carved.",
+"gap": 0.6
+},
+{
+"id": "c8",
+"text": "The biggest is called El Gigante. It's more than twenty one meters long, and would have weighed well over a hundred and fifty tons. It was never finished, and it never moved.",
+"gap": 0.6
+},
+{
+"id": "c9",
+"text": "The average moai is about four meters tall and weighs around twelve and a half tons. The tallest one that was ever stood up on a platform, called Paro, is nearly ten meters and about seventy four tons.",
+"gap": 0.6
+},
+{
+"id": "d1",
+"text": "And that's the problem. The platforms, called ahu, are mostly along the coast, often many kilometers from the quarry.",
+"gap": 0.6
+},
+{
+"id": "d2",
+"text": "The islanders had no wheels, no metal, and no large animals. No horses, no oxen.",
+"gap": 0.6
+},
+{
+"id": "d3",
+"text": "So how do you move a twelve ton statue across ten kilometers of rough volcanic ground?",
+"gap": 0.6
+},
+{
+"id": "d4",
+"text": "For a long time, the favorite answer was wooden sledges and log rollers. Lay the statue on its back, and drag it over tree trunks.",
+"gap": 0.6
+},
+{
+"id": "d4b",
+"text": "Others imagined them lying on wooden frames, hauled by hundreds of people.",
+"gap": 0.6
+},
+{
+"id": "d5",
+"text": "That idea came with a dark story attached. To make rollers, you need trees. Lots of them.",
+"gap": 0.6
+},
+{
+"id": "d6",
+"text": "When the Dutch explorer Jacob Roggeveen arrived on Easter Sunday, seventeen twenty two, he found an island with no tall trees at all.",
+"gap": 0.6
+},
+{
+"id": "d7",
+"text": "So the story went like this. The islanders cut down their forest to move statues, their society collapsed, and they destroyed themselves. It became a famous warning about the environment.",
+"gap": 0.6
+},
+{
+"id": "d8",
+"text": "But the evidence on the ground tells a different story. And it starts with the roads.",
+"gap": 0.6
+},
+{
+"id": "e1",
+"text": "Archaeologists have mapped ancient roads leading out of Rano Raraku, toward different parts of the coast.",
+"gap": 0.6
+},
+{
+"id": "e2",
+"text": "They're about four and a half meters wide, and slightly curved in the middle, like a shallow trough.",
+"gap": 0.6
+},
+{
+"id": "e3",
+"text": "Along these roads lie dozens of moai that never arrived. Researchers call them road moai.",
+"gap": 0.6
+},
+{
+"id": "e4",
+"text": "And they're not lying randomly. On stretches of road that climb uphill, many have fallen on their backs. Where the road goes downhill, many have fallen on their faces.",
+"gap": 0.6
+},
+{
+"id": "e4b",
+"text": "Some broke when they fell, and nobody tried to repair them. They were simply left where they landed.",
+"gap": 0.6
+},
+{
+"id": "e5",
+"text": "That's what you'd expect if they were moving upright, and toppled while walking.",
+"gap": 0.6
+},
+{
+"id": "e6",
+"text": "Then look at their shape. Road moai have wide bases, shaped like the letter D, and they lean forward, somewhere between five and fifteen degrees.",
+"gap": 0.6
+},
+{
+"id": "e7",
+"text": "A statue that leans forward, with a rounded base, can be rocked from side to side. Each rock swings one edge of the base forward.",
+"gap": 0.6
+},
+{
+"id": "e7b",
+"text": "The roads help too. Their curved middle keeps a rocking statue centered, a bit like a gutter.",
+"gap": 0.6
+},
+{
+"id": "e8",
+"text": "It's the same trick you'd use to move a heavy fridge by yourself. Walk one corner, then the other.",
+"gap": 0.6
+},
+{
+"id": "f1",
+"text": "In {2012|twenty twelve}, archaeologists Carl Lipo and Terry Hunt decided to test it.",
+"gap": 0.6
+},
+{
+"id": "f2",
+"text": "They built a concrete replica of a road moai, about three meters tall and weighing around four and a half tons, with the same lean and the same D shaped base.",
+"gap": 0.6
+},
+{
+"id": "f3",
+"text": "They tied three ropes to its head. One team on the left, one team on the right, and one rope behind to stop it from falling on its face.",
+"gap": 0.6
+},
+{
+"id": "f4",
+"text": "The side teams pulled in turn. The statue rocked onto one edge, pivoted forward, rocked onto the other, and stepped again.",
+"gap": 0.6
+},
+{
+"id": "f4b",
+"text": "Picture it. The statue tips, one corner swings forward, the team on the other side pulls, and the giant takes another step, its face leaning into the walk.",
+"gap": 0.6
+},
+{
+"id": "f5",
+"text": "After some practice, eighteen people moved it about a hundred meters in roughly forty minutes. No rollers. No logs.",
+"gap": 0.6
+},
+{
+"id": "f5b",
+"text": "A bigger statue would need a bigger team and more practice, but the same idea.",
+"gap": 0.6
+},
+{
+"id": "f6",
+"text": "And the islanders' own oral tradition had always said the same thing. The moai walked to their places, moved by mana, a spiritual power.",
+"gap": 0.6
+},
+{
+"id": "f7",
+"text": "Not everyone agrees. Van Tilburg called the walking demonstration a stunt, not an experiment, and other researchers still argue for sledges.",
+"gap": 0.6
+},
+{
+"id": "f8",
+"text": "But in {2025|twenty twenty five}, Lipo and Hunt published a larger study of nearly a thousand moai, and the case for walking has only grown stronger.",
+"gap": 0.6
+},
+{
+"id": "g1",
+"text": "When a walking moai reached its ahu, the work changed.",
+"gap": 0.6
+},
+{
+"id": "g2",
+"text": "The ahu were long stone platforms, some with carefully fitted walls. Most moai stood on them facing inland, with their backs to the sea, looking over the villages.",
+"gap": 0.6
+},
+{
+"id": "g2b",
+"text": "Many ahu also held the bones of the dead. These were sacred places, built for the ancestors.",
+"gap": 0.6
+},
+{
+"id": "g3",
+"text": "Here the base could be carved flat, so the statue no longer leaned, and it was raised upright on the platform, probably with ramps of stone and earth.",
+"gap": 0.6
+},
+{
+"id": "g4",
+"text": "Some received a pukao, a huge cylinder of red volcanic rock placed on the head like a topknot or a hat, some weighing more than ten tons.",
+"gap": 0.6
+},
+{
+"id": "g5",
+"text": "And some had eyes. In {1978|nineteen seventy eight}, archaeologists found a white coral eye with a red stone pupil at Anakena beach. With eyes in place, the ancestor was awake.",
+"gap": 0.6
+},
+{
+"id": "g5b",
+"text": "Imagine walking into a village at dusk and seeing a row of stone giants looking back at you.",
+"gap": 0.6
+},
+{
+"id": "h1",
+"text": "So what happened to the people who built all this?",
+"gap": 0.6
+},
+{
+"id": "h2",
+"text": "The old story said they cut down every tree and starved. But the palm forest likely had another enemy too: rats.",
+"gap": 0.6
+},
+{
+"id": "h3",
+"text": "Nearly every ancient palm nut found on the island shows gnaw marks. With rats eating the seeds, the forest couldn't grow back, no matter what people did.",
+"gap": 0.6
+},
+{
+"id": "h4",
+"text": "And the Rapa Nui adapted. They built thousands of stone garden circles and rock mulch fields to grow food in poor, windy soil.",
+"gap": 0.6
+},
+{
+"id": "h4b",
+"text": "Farming like this may have fed a few thousand people for centuries.",
+"gap": 0.6
+},
+{
+"id": "h5",
+"text": "When Roggeveen arrived in {1722|seventeen twenty two}, there were still a few thousand people on the island. The real collapse came later, and it came from outside.",
+"gap": 0.6
+},
+{
+"id": "h6",
+"text": "In {1862|eighteen sixty two}, slave raiders from Peru kidnapped around a thousand or more islanders. Disease followed. By {1877|eighteen seventy seven}, only one hundred and eleven Rapa Nui were left.",
+"gap": 0.6
+},
+{
+"id": "h7",
+"text": "Along the way, every moai on every ahu was pulled down. The reasons are still debated. Conflict, changing beliefs, or both.",
+"gap": 0.6
+},
+{
+"id": "h7b",
+"text": "Many statues were found lying face down in front of their platforms, some with their necks broken.",
+"gap": 0.6
+},
+{
+"id": "i1",
+"text": "Today many have been stood up again. At Ahu Tongariki, fifteen moai stand in a row, restored in the {1990s|nineteen nineties} after a tsunami had scattered them.",
+"gap": 0.6
+},
+{
+"id": "i2",
+"text": "Rapa Nui became a UNESCO World Heritage Site in {1995|nineteen ninety five}, and the Rapa Nui community now helps protect it.",
+"gap": 0.6
+},
+{
+"id": "i3",
+"text": "Hundreds of statues are still waiting in the quarry, half buried in the slopes, only their heads above the grass.",
+"gap": 0.6
+},
+{
+"id": "i3b",
+"text": "Visitors aren't allowed to touch them, and climbing on a moai is strictly forbidden.",
+"gap": 0.6
+},
+{
+"id": "i4",
+"text": "Maybe they're not abandoned. Maybe they're just waiting for someone to pick up the ropes again.",
+"gap": 0.6
+},
+{
+"id": "j1",
+"text": "A few hundred people, stone tools, rope, and an idea simple enough to work. They didn't drag their ancestors across the island. They walked them.",
+"gap": 0.6
+},
+{
+"id": "j1b",
+"text": "The real mystery was never aliens or lost giants. It's how clever ordinary people can be.",
+"gap": 0.6
+},
+{
+"id": "j2",
+"text": "If you had been there, would you have held a rope? Tell me in the comments.",
+"gap": 0.6
+}
+]
+}

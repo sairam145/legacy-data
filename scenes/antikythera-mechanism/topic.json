@@ -1,0 +1,43 @@
+{
+"slug": "antikythera-mechanism",
+"voice": {
+"speaker": 6,
+"speed": 1.03
+},
+"parts": [
+"antikythera-mechanism/scene.js"
+],
+"overlay": "overlay-shots.js",
+"lines": [
+{
+"id": "hook",
+"text": "In {1900|nineteen hundred}, sponge divers in Greece found a shipwreck full of statues. Inside it was something that should not exist.",
+"gap": 0.35
+},
+{
+"id": "dive",
+"text": "The ship sank around {65|sixty five} B.C., forty five meters down. The divers had copper helmets and air pumped from the surface. One of them died.",
+"gap": 0.3
+},
+{
+"id": "lump",
+"text": "Among the bronze statues was a lump of corroded bronze the size of a shoebox. Nobody paid attention, until someone spotted a gear wheel inside.",
+"gap": 0.3
+},
+{
+"id": "gears",
+"text": "Scans later revealed more than thirty bronze gears, with teeth about a millimeter long, all cut by hand.",
+"gap": 0.3
+},
+{
+"id": "what",
+"text": "Turn a handle, and it showed where the sun, moon and planets would be. It predicted eclipses, and even counted down to the Olympic Games.",
+"gap": 0.3
+},
+{
+"id": "end",
+"text": "A two thousand year old computer, built by hand. What else did the ancient world know that we've forgotten?",
+"gap": 0.6
+}
+]
+}

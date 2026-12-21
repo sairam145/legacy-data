@@ -1,0 +1,30 @@
+{
+"slug": "antikythera-mechanism",
+"title": "A 2,000-year-old computer found in a shipwreck",
+"description": "In 1900, Greek sponge divers found a Roman-era shipwreck off the island of Antikythera. Among the statues was a corroded lump of bronze with a gear wheel inside.\n\nScans later revealed more than 30 hand-cut bronze gears. Turn the handle and it showed the positions of the sun, moon and planets, predicted eclipses, and tracked the dates of the Olympic Games.\n\nThe ship sank around 70 to 60 BC. The mechanism itself may be older. This is a 3D reconstruction; the box layout is simplified.\n\nWhat else did the ancient world know that we've forgotten?",
+"hashtags": [
+"History",
+"AncientGreece",
+"Antikythera",
+"Shorts"
+],
+"tags": [
+"antikythera mechanism",
+"ancient computer",
+"ancient greece",
+"shipwreck",
+"ancient technology",
+"history shorts",
+"archaeology",
+"greek gears",
+"oldest computer",
+"history mystery"
+],
+"slot": "morning",
+"sources": [
+"https://www.computerhistory.org/revolution/calculators/1/42",
+"https://www.history.com/articles/antikythera-mechanism-ancient-computer-secrets",
+"https://scientificamerican.com/article/an-ancient-greek-astronomical-calculation-machine-reveals-new-secrets"
+],
+"realistic_ai": false
+}

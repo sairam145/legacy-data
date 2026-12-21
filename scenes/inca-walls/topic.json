@@ -1,0 +1,43 @@
+{
+"slug": "inca-walls",
+"voice": {
+"speaker": 6,
+"speed": 1.03
+},
+"parts": [
+"inca-walls/scene.js"
+],
+"overlay": "overlay-shots.js",
+"lines": [
+{
+"id": "hook",
+"text": "Try to slide a knife between these stones. You can't. And there's no cement holding them together.",
+"gap": 0.35
+},
+{
+"id": "where",
+"text": "This is Sacsayhuaman, above Cusco in Peru, built by the Inca in the {1400s|fourteen hundreds}, almost four kilometers above the sea.",
+"gap": 0.3
+},
+{
+"id": "size",
+"text": "Some of these stones weigh more than a hundred tons. The Inca had no iron tools, no wheels, and no horses.",
+"gap": 0.3
+},
+{
+"id": "how",
+"text": "So they pounded the stone with harder hammerstones, tried each block in place, lifted it, trimmed it, and tried again, until every edge matched its neighbors.",
+"gap": 0.3
+},
+{
+"id": "quake",
+"text": "And here's the clever part. When an earthquake hits, the stones shake, and then settle back into place. These walls have survived five hundred years of earthquakes.",
+"gap": 0.3
+},
+{
+"id": "end",
+"text": "No machines. Just patience, and stone. Could you build a wall like this?",
+"gap": 0.6
+}
+]
+}
