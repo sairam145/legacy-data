@@ -1,0 +1,15 @@
+{
+"slug": "hannibal-elephants-alps",
+"voice": {"speaker": 6, "speed": 1.03},
+"lines": [
+{"id": "hook", "text": "{37|Thirty seven} elephants climbed the Alps. In the snow.", "gap": 0.35},
+{"id": "army", "text": "More than two thousand years ago, Hannibal of Carthage marched out of Spain to invade Italy, over the mountains, as winter came.", "gap": 0.35},
+{"id": "count", "text": "At the foot of the Alps, he had about {46,000|forty six thousand} men.", "gap": 0.35},
+{"id": "attack", "text": "Mountain tribes rolled rocks down on them. Pack animals slipped off the narrow paths, loads and all.", "gap": 0.35},
+{"id": "snow", "text": "Near the top, fresh snow covered the old ice. Then a landslide blocked the only way down.", "gap": 0.35},
+{"id": "wine", "text": "The Roman historian Livy says they lit fires against the rock, poured sour wine on it, and cracked it apart. Historians still argue about that.", "gap": 0.35},
+{"id": "italy", "text": "After fifteen days, they came down into Italy. Only about {26,000|twenty six thousand} were left.", "gap": 0.35},
+{"id": "eleph", "text": "And the elephants? After their first battle with Rome, the winter cold killed all but one.", "gap": 0.35},
+{"id": "end", "text": "Nobody knows which pass they crossed. The path is still up there, under the snow.", "gap": 0.35}
+]
+}
