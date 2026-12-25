@@ -1,0 +1,30 @@
+{
+"slug": "pantheon-concrete",
+"title": "This 1,900-year-old Roman dome repairs its own cracks",
+"description": "The Pantheon's dome in Rome has no steel inside, and after almost 1,900 years it is still the largest unreinforced concrete dome in the world.\n\nIn 2023, researchers at MIT showed why: the little white lime lumps in Roman concrete, once blamed on sloppy mixing, come from hot mixing with quicklime. When a crack lets water in, the lime dissolves, flows into the crack and hardens again. In their test, cracked samples sealed themselves within two weeks.\n\nThis is a 3D reconstruction; the concrete samples are shown magnified.\n\nAnd yes, rain still falls through the 9-metre hole in the roof.",
+"hashtags": [
+"History",
+"AncientRome",
+"Pantheon",
+"Shorts"
+],
+"tags": [
+"pantheon",
+"roman concrete",
+"self healing concrete",
+"ancient rome",
+"pantheon dome",
+"oculus",
+"roman engineering",
+"ancient technology",
+"history shorts",
+"mit study"
+],
+"slot": "afternoon",
+"sources": [
+"https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
+"https://www.science.org/doi/10.1126/sciadv.add1602",
+"https://web.mit.edu/21h.405/www/Pantheon/Pantheon/Dome.html"
+],
+"realistic_ai": false
+}

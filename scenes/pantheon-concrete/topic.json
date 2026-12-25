@@ -1,0 +1,49 @@
+{
+"slug": "pantheon-concrete",
+"voice": {
+"speaker": 6,
+"speed": 1.03
+},
+"lines": [
+{
+"id": "hook",
+"text": "This roof has no steel inside it. It's almost two thousand years old, and still the biggest of its kind.",
+"gap": 0.35
+},
+{
+"id": "dome",
+"text": "The Pantheon in Rome. Its concrete dome is forty three meters across, with a nine meter hole at the top, open to the sky.",
+"gap": 0.35
+},
+{
+"id": "why",
+"text": "Modern concrete can crack and crumble within decades. So why is this one still standing?",
+"gap": 0.35
+},
+{
+"id": "lumps",
+"text": "Roman concrete is full of little white lumps. For years, experts called them sloppy mixing.",
+"gap": 0.35
+},
+{
+"id": "mit",
+"text": "In {2023|twenty twenty three}, scientists at MIT showed the lumps were the secret. The Romans mixed in quicklime, which gets hot as it reacts, and it left pockets of lime behind.",
+"gap": 0.35
+},
+{
+"id": "heal",
+"text": "When a crack opens and water seeps in, the lime dissolves, flows into the crack, and hardens back into stone.",
+"gap": 0.35
+},
+{
+"id": "test",
+"text": "They cracked a sample and ran water through it. Within two weeks, the crack had sealed itself.",
+"gap": 0.35
+},
+{
+"id": "end",
+"text": "Concrete that repairs itself, two thousand years ago. And that hole in the roof? Rain still falls straight through it. Look up.",
+"gap": 0.35
+}
+]
+}
