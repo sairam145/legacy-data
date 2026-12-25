@@ -5,3 +5,5 @@ __pycache__/
 token.json
 client_secrets.json
 .env
+node_modules
+*.wav
