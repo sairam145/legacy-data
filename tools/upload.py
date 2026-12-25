@@ -1,7 +1,7 @@
 """Runs in GitHub Actions. Uploads outbox/video.mp4 with its details. Needs the secret YT_TOKEN."""
 import json,os,sys,datetime as dt
 from zoneinfo import ZoneInfo
-TZ=ZoneInfo("America/New_York");HOUR={"morning":9,"afternoon":14}
+TZ=ZoneInfo("America/New_York");HOUR={"morning":10,"afternoon":14,"night":19}
 def when(slot,used,now):
     day=now.astimezone(TZ).date()
     while True:
@@ -9,7 +9,7 @@ def when(slot,used,now):
         if w>now+dt.timedelta(minutes=20) and w.isoformat() not in used:return w
         day+=dt.timedelta(days=1)
 def body(d,mode,w):
-    st={"privacyStatus":"private","selfDeclaredMadeForKids":False,"containsSyntheticMedia":bool(d.get("realistic_ai",False))}
+    st={"privacyStatus":"public" if mode=="public" else "private","selfDeclaredMadeForKids":False,"containsSyntheticMedia":bool(d.get("realistic_ai",False))}
     if mode=="scheduled":st["publishAt"]=w.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     return {"snippet":{"title":d["title"],"description":d["description"]+"\n\nSources: "+", ".join(d["sources"])+"\n\n"+" ".join("#"+h.strip("# ").replace(" ","") for h in d["hashtags"]),"tags":d["tags"],"categoryId":"27","defaultLanguage":"en"},"status":st}
 def main():

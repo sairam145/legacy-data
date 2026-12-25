@@ -18,7 +18,7 @@ Quality bar: the two Shorts in `examples/`. Publish nothing weaker. No video is 
 - `topic.json`: voice speaker 6, speed 1.03, and 7-9 lines with id, text, gap. Write numbers as `{560|five hundred and sixty}` (shown | spoken).
 - `scene.js`: define `terr(x,z)`, build the world with the kit, then `update(t)` and `graphics(t)`. See `scenes/_kit-test/scene.js` for a small one and `examples/*/scene_full.js` for complete ones with special models to borrow.
 - `sound.py`: starts with `from soundkit import *`, ends with `finish()`.
-- `details.json`: slug, title (under 70 characters), description (2-4 short paragraphs), hashtags (3-5), tags (8-12), slot ("morning" or "afternoon", given in your task), sources (2+ links), realistic_ai false.
+- `details.json`: slug, title (under 70 characters), description (2-4 short paragraphs), hashtags (3-5), tags (8-12), slot ("morning" = 10 AM, "afternoon" = 2 PM, "night" = 7 PM New York time, given in your task), sources (2+ links), realistic_ai false.
 
 ## Script
 - 125-155 words, 45-60 seconds. The first line is a "What if" or a surprising claim, under 4 seconds.
@@ -53,3 +53,14 @@ GitHub uploads it to YouTube. Change nothing in `.github`, `tools`, `config.json
 Also send the video to the user with SendUserFile and one line: title and slot.
 If the push fails, still send the video and say the push failed.
 If you cannot reach the quality bar, push nothing and say why in two sentences.
+
+## Daily schedule (fixed)
+- 10 AM: Short (slot "morning"). 2 PM: Short (slot "afternoon"). 7 PM: 10-minute video (slot "night").
+- Videos are uploaded scheduled to go public at their slot time. Every description ends with its hashtags.
+- Any topic is allowed if it can go viral: ancient history, mysteries, wars, and current geopolitics. For current events: two independent reputable sources for every claim, no opinion, no side-taking, no invented quotes, real modern people only as named facts (never voiced, never shown as 3D likenesses).
+
+## The 10-minute video (slot "night")
+- `topic.json` with `"format":"wide"`, speed 0.97, 60-80 lines, voice total 610-660 s (10 min 10 s at least). Chapters every 60-90 s.
+- `"overlay":"overlay-wide.js"`. `scene.js` defines `SH` (shots with `[start, camFrom, lookFrom, camTo, lookTo]`), `shotAt(t)`, `window.SHT`, `update(t,i)`, `graphics(t)` with `chapter(...)`, `counter`, `callouts`, and `window.thumb` for the thumbnail. See `scenes/easter-island-walking/` and `scenes/carpathia-rescue/`.
+- `film fresh`, then `wait` until every piece is done, `finish`, then `python3 tools/thumb.py <slug>` and copy `build/<slug>/thumbnail.jpg` to `outbox/thumbnail.jpg` (add it with `git add -f`).
+- Same quality rules: new world, new models, checked facts, LOOK at stills before the full render.
