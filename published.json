@@ -19,5 +19,12 @@
   "id": "0ofg3xGb6o8",
   "mode": "public",
   "publish": null
+ },
+ {
+  "slug": "pompeii-last-day",
+  "title": "Pompeii's Last Day, Hour by Hour (3D)",
+  "id": "7JuBAQjj_ik",
+  "mode": "scheduled",
+  "publish": "2026-12-25T19:00:00-05:00"
  }
 ]

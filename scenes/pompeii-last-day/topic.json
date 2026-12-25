@@ -1,0 +1,406 @@
+{
+ "slug": "pompeii-last-day",
+ "format": "wide",
+ "voice": {
+  "speaker": 6,
+  "speed": 0.97
+ },
+ "overlay": "overlay-wide.js",
+ "lines": [
+  {
+   "id": "a1",
+   "text": "This town has less than one day left. And almost nobody here knows it.",
+   "gap": 0.75
+  },
+  {
+   "id": "a2",
+   "text": "The bakers have lit their ovens. Someone is painting an election slogan on a wall. Up the road, the mountain is green with vineyards.",
+   "gap": 0.75
+  },
+  {
+   "id": "a3",
+   "text": "By tomorrow morning, all of it will be buried under almost three metres of stone and ash. Then it will wait, sealed and silent, for almost seventeen hundred years.",
+   "gap": 0.75
+  },
+  {
+   "id": "a4",
+   "text": "This is Pompeii, in the year {79|seventy-nine}. Let's live its last day hour by hour, and watch the ground rise.",
+   "gap": 0.75
+  },
+  {
+   "id": "a5",
+   "text": "And at the end, we will meet the people who live under the same mountain today. There are far more of them.",
+   "gap": 0.75
+  },
+  {
+   "id": "b1",
+   "text": "Pompeii sits on a low hill near the Bay of Naples, in southern Italy. Somewhere between ten and twenty thousand people live here.",
+   "gap": 1.3
+  },
+  {
+   "id": "b2",
+   "text": "Its streets are paved with big stone blocks, with raised stepping stones, so you can cross without walking through the mud and the mess.",
+   "gap": 0.75
+  },
+  {
+   "id": "b2b",
+   "text": "Carts have worn deep grooves into the paving stones over the years. You can still see those grooves today.",
+   "gap": 0.75
+  },
+  {
+   "id": "b3",
+   "text": "It has a forum, temples, public baths, bakeries with big stone mills, bars that sell hot food over the counter, and an amphitheatre for the games.",
+   "gap": 0.75
+  },
+  {
+   "id": "b3b",
+   "text": "Most houses show the street blank walls and little shops. Inside, the rooms open onto a courtyard with a pool that catches rain from the roof.",
+   "gap": 0.75
+  },
+  {
+   "id": "b4",
+   "text": "Rising behind the town is the mountain the people call Vesuvius. Its slopes are covered with farms and vines. The soil is black and very rich.",
+   "gap": 0.75
+  },
+  {
+   "id": "b5",
+   "text": "Nobody suspects where that rich soil came from. It is the ash of older eruptions, so old that no one remembers them.",
+   "gap": 0.75
+  },
+  {
+   "id": "b6",
+   "text": "There have been warnings. Seventeen years ago, on the fifth of February in the year {62|sixty-two}, a huge earthquake shook the whole bay.",
+   "gap": 0.75
+  },
+  {
+   "id": "b7",
+   "text": "Walls cracked and buildings fell. Even now, some of the town is still being repaired. There are builders at work today.",
+   "gap": 0.75
+  },
+  {
+   "id": "b8",
+   "text": "For several days there have been small tremors. But tremors are common here, so they don't worry anyone very much.",
+   "gap": 0.75
+  },
+  {
+   "id": "b9",
+   "text": "Even the date of this day is still debated. Old copies of the eyewitness letters say the twenty-fourth of August.",
+   "gap": 0.75
+  },
+  {
+   "id": "b10",
+   "text": "But in {2018|twenty eighteen}, archaeologists found a charcoal note on a wall dated to mid October. Many now think the eruption came in autumn.",
+   "gap": 0.75
+  },
+  {
+   "id": "c1",
+   "text": "Around one o'clock in the afternoon, the top of the mountain explodes.",
+   "gap": 1.3
+  },
+  {
+   "id": "c2",
+   "text": "A column of hot gas, ash and stone shoots straight up into the sky. Within hours, it is more than thirty kilometres high.",
+   "gap": 0.75
+  },
+  {
+   "id": "c2b",
+   "text": "It is not lava that will destroy Pompeii. No lava reaches the town at all. It will be buried by what falls from the sky, and by what rushes down the mountain.",
+   "gap": 0.75
+  },
+  {
+   "id": "c3",
+   "text": "That is about three times higher than a passenger jet flies today.",
+   "gap": 0.75
+  },
+  {
+   "id": "c4",
+   "text": "Across the bay, at the navy base of Misenum, a seventeen year old called Pliny is watching. Years later, he will write down what he saw.",
+   "gap": 0.75
+  },
+  {
+   "id": "c5",
+   "text": "He compares the cloud to an umbrella pine tree: a tall trunk that spreads out into branches at the top.",
+   "gap": 0.75
+  },
+  {
+   "id": "c6",
+   "text": "His letters are the only eyewitness account of the eruption that survives. Most of what we know about the timing comes from them.",
+   "gap": 0.75
+  },
+  {
+   "id": "c7",
+   "text": "In Pompeii, less than ten kilometres from the crater, people stop in the street and look up.",
+   "gap": 0.75
+  },
+  {
+   "id": "c8",
+   "text": "The wind is blowing toward them. Everything that cloud is carrying is about to come down on Pompeii.",
+   "gap": 0.75
+  },
+  {
+   "id": "d1",
+   "text": "First the light changes. Then small pale stones start to fall. This is pumice, rock full of gas bubbles, so light that it can float on water.",
+   "gap": 1.3
+  },
+  {
+   "id": "d2",
+   "text": "It falls at about fifteen centimetres every hour. It rattles on the roof tiles, fills the gutters, and covers the stepping stones.",
+   "gap": 0.75
+  },
+  {
+   "id": "d2b",
+   "text": "After a few hours, the stones get bigger and darker. White pumice gives way to grey.",
+   "gap": 0.75
+  },
+  {
+   "id": "d3",
+   "text": "By the middle of the afternoon, it is already above your ankles. The sky is black, though the sun has not set.",
+   "gap": 0.75
+  },
+  {
+   "id": "d4",
+   "text": "People have to choose. Run now, into the dark, with stones falling on your head? Or stay inside and wait for it to stop?",
+   "gap": 0.75
+  },
+  {
+   "id": "d5",
+   "text": "Those who run carry what they can. Coins, jewellery, keys, a little oil lamp.",
+   "gap": 0.75
+  },
+  {
+   "id": "d6",
+   "text": "Most of the town probably got out in these first hours. Archaeologists have found the remains of only about a thousand people here.",
+   "gap": 0.75
+  },
+  {
+   "id": "d7",
+   "text": "By nightfall, the pumice is almost a metre deep. Ground floor doors are getting blocked.",
+   "gap": 0.75
+  },
+  {
+   "id": "d8",
+   "text": "And the weight keeps growing. Flat roofs start to give way under the load. Staying inside is no longer safe.",
+   "gap": 0.75
+  },
+  {
+   "id": "d8b",
+   "text": "Several hundred of the victims would later be found in the pumice layer itself, many of them under fallen roofs and walls.",
+   "gap": 0.75
+  },
+  {
+   "id": "d9",
+   "text": "By midnight, the stones on the streets will be more than one and a half metres deep. And it still hasn't stopped.",
+   "gap": 0.75
+  },
+  {
+   "id": "e1",
+   "text": "Back at Misenum, young Pliny's uncle has seen the cloud too. He is Pliny the Elder, a famous writer, and the admiral of the Roman fleet.",
+   "gap": 1.3
+  },
+  {
+   "id": "e2",
+   "text": "A message arrives from a woman who lives below the mountain, asking for help. He orders the warships out, and sails straight toward the eruption.",
+   "gap": 0.75
+  },
+  {
+   "id": "e3",
+   "text": "Ash and pumice rain onto the decks. The shore is blocked by debris. So he turns south, to a friend's villa at Stabiae.",
+   "gap": 0.75
+  },
+  {
+   "id": "e4",
+   "text": "There, he bathes, eats dinner and goes to sleep, to calm everyone down. But the courtyard fills with so much pumice that they have to wake him up.",
+   "gap": 0.75
+  },
+  {
+   "id": "e4b",
+   "text": "To go outside, they tie pillows onto their heads with cloth, to protect themselves from the falling stones.",
+   "gap": 0.75
+  },
+  {
+   "id": "e5",
+   "text": "The next morning, on the beach, he collapses and dies. His body is found with no visible injuries. What killed him is still debated.",
+   "gap": 0.75
+  },
+  {
+   "id": "f1",
+   "text": "Late in the night, the eruption changes. The column has grown so heavy that it can no longer hold itself up.",
+   "gap": 1.3
+  },
+  {
+   "id": "f2",
+   "text": "Part of it collapses, and rushes down the mountain as a glowing avalanche of hot gas and ash. This is called a pyroclastic surge.",
+   "gap": 0.75
+  },
+  {
+   "id": "f2b",
+   "text": "A surge doesn't flow like water. It is a cloud heavier than air, hugging the ground and racing down the slopes.",
+   "gap": 0.75
+  },
+  {
+   "id": "f3",
+   "text": "It moves faster than anyone can run. And the first town in its path is Herculaneum, a small town by the sea.",
+   "gap": 0.75
+  },
+  {
+   "id": "f4",
+   "text": "Herculaneum got much less pumice than Pompeii. Many of its people were still there, waiting by the water, probably hoping for boats.",
+   "gap": 0.75
+  },
+  {
+   "id": "f5",
+   "text": "In the nineteen eighties, archaeologists dug down to the old shore and found about three hundred skeletons, crowded inside stone boat sheds.",
+   "gap": 0.75
+  },
+  {
+   "id": "f6",
+   "text": "Studies suggest the surge was hundreds of degrees hot. For the people inside, it was over in moments.",
+   "gap": 0.75
+  },
+  {
+   "id": "f7",
+   "text": "Herculaneum ended up under about twenty metres of volcanic rock. That is why its wooden beams, doors and even furniture survived.",
+   "gap": 0.75
+  },
+  {
+   "id": "f8",
+   "text": "Ten kilometres away, Pompeii is still in the dark. And the pumice is still falling.",
+   "gap": 0.75
+  },
+  {
+   "id": "g1",
+   "text": "Dawn on the second day. There is no sunrise, only a dim brown light. The pumice is about two and a half metres deep.",
+   "gap": 1.3
+  },
+  {
+   "id": "g2",
+   "text": "The streets are gone. Only the upper floors and the roofs stick out. A few people are still trying to cross the town, walking on top of the stones.",
+   "gap": 0.75
+  },
+  {
+   "id": "g3",
+   "text": "A little after seven in the morning, a surge finally reaches Pompeii. It pours over the walls and through the streets.",
+   "gap": 0.75
+  },
+  {
+   "id": "g4",
+   "text": "For anyone still here, there is no escape. Within minutes, the town is silent.",
+   "gap": 0.75
+  },
+  {
+   "id": "g5",
+   "text": "More surges follow. Then the eruption weakens. Pompeii is buried under {2.8|two point eight} metres of pumice, with more ash on top.",
+   "gap": 0.75
+  },
+  {
+   "id": "g5b",
+   "text": "The eruption has lasted around nineteen hours. The whole landscape has changed. Even the coastline has moved further out to sea.",
+   "gap": 0.75
+  },
+  {
+   "id": "g6",
+   "text": "Some survivors come back and dig tunnels to reach their homes and their valuables. But the town is never rebuilt.",
+   "gap": 0.75
+  },
+  {
+   "id": "g7",
+   "text": "Grass grows over the ash. Over the centuries, people forget exactly where Pompeii was.",
+   "gap": 0.75
+  },
+  {
+   "id": "h1",
+   "text": "Almost seventeen hundred years later, in {1748|seventeen forty-eight}, diggers start uncovering the buried town.",
+   "gap": 1.3
+  },
+  {
+   "id": "h1b",
+   "text": "Herculaneum was found first, by men digging a well. Digging there began in {1738|seventeen thirty-eight}.",
+   "gap": 0.75
+  },
+  {
+   "id": "h2",
+   "text": "As they dig, they find strange empty spaces inside the hardened ash. Shapes left behind by people, after their bodies had gone.",
+   "gap": 0.75
+  },
+  {
+   "id": "h3",
+   "text": "In the eighteen hundreds, archaeologists began pouring plaster into those spaces. When it set, they lifted out the shapes of the people of Pompeii.",
+   "gap": 0.75
+  },
+  {
+   "id": "h3b",
+   "text": "More than a thousand casts and bodies have now been recorded at Pompeii. Each one was a person who stayed too long, or could not leave.",
+   "gap": 0.75
+  },
+  {
+   "id": "h4",
+   "text": "For more than a century, guides told stories about them. A mother holding her child. Two sisters in an embrace.",
+   "gap": 0.75
+  },
+  {
+   "id": "h5",
+   "text": "Then, in {2024|twenty twenty-four}, scientists took DNA from bones inside some of the casts. The mother was an adult man, not related to the child.",
+   "gap": 0.75
+  },
+  {
+   "id": "h6",
+   "text": "And at least one of the two sisters was a man. The stories had come from the people looking at the casts, not from the evidence.",
+   "gap": 0.75
+  },
+  {
+   "id": "h7",
+   "text": "The same study found that many of them had ancestors from the eastern Mediterranean. Pompeii was a town of people from all over the Roman world.",
+   "gap": 0.75
+  },
+  {
+   "id": "h8",
+   "text": "Today, millions of visitors walk the same streets, under the same mountain. And large parts of the city are still buried.",
+   "gap": 0.75
+  },
+  {
+   "id": "i1",
+   "text": "Vesuvius did not stop. It has erupted many times since then. The last time was in {1944|nineteen forty-four}, during the Second World War.",
+   "gap": 1.3
+  },
+  {
+   "id": "i1b",
+   "text": "That eruption killed twenty one people, and wrecked whole villages on the slopes.",
+   "gap": 0.75
+  },
+  {
+   "id": "i2",
+   "text": "Today, the area that could be hit by surges like the ones that destroyed Pompeii has a name. The red zone.",
+   "gap": 0.75
+  },
+  {
+   "id": "i3",
+   "text": "It covers {25|twenty-five} towns and part of the city of Naples. More than seven hundred thousand people live inside it.",
+   "gap": 0.75
+  },
+  {
+   "id": "i4",
+   "text": "The official plan says it would take about three days, seventy two hours, to move all of them out. Scientists watch the mountain every day for warning signs.",
+   "gap": 0.75
+  },
+  {
+   "id": "i4b",
+   "text": "Each town in the red zone is paired with a region elsewhere in Italy that would take in its people.",
+   "gap": 0.75
+  },
+  {
+   "id": "i5",
+   "text": "The people of Pompeii had no plan. They didn't even know their mountain was a volcano. They had less than one day.",
+   "gap": 0.75
+  },
+  {
+   "id": "i6",
+   "text": "Now look at the mountain again. Green and quiet, with towns climbing up its sides.",
+   "gap": 0.75
+  },
+  {
+   "id": "i7",
+   "text": "If it woke up tomorrow, would you wait to see what happens? Or would you run in the very first hour?",
+   "gap": 1.0
+  }
+ ]
+}
