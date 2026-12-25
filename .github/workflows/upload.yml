@@ -18,10 +18,18 @@ jobs:
           git fetch origin main
           git checkout origin/main -- published.json config.json tools
       - run: pip install -q google-api-python-client google-auth
+      - name: Load the saved sign-in
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/yt
+          key: yt-token-none
+          restore-keys: yt-token-
       - name: Upload
         env:
-          YT_TOKEN: ${{ secrets.YT_TOKEN }}
-        run: python tools/upload.py
+          YT_SECRET: ${{ secrets.YT_TOKEN }}
+        run: |
+          export YT_TOKEN="${YT_SECRET:-$(cat ~/yt/token.json 2>/dev/null)}"
+          python tools/upload.py
       - name: Save the log and scene on main, remove the video branch
         run: |
           set -e

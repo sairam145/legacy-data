@@ -1,0 +1,33 @@
+name: Save YouTube sign-in
+on:
+  push:
+    branches: [main]
+    paths: ["auth/request.json"]
+permissions:
+  contents: write
+jobs:
+  token:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exchange the one-time code for a lasting sign-in
+        run: |
+          mkdir -p ~/yt
+          python3 - <<'PY'
+          import json,urllib.request,urllib.parse,os
+          r=json.load(open("auth/request.json"))
+          data=urllib.parse.urlencode({"code":r["code"],"client_id":r["client_id"],"client_secret":r["client_secret"],"redirect_uri":"http://localhost","grant_type":"authorization_code","code_verifier":r["verifier"]}).encode()
+          t=json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token",data))
+          if "refresh_token" not in t: raise SystemExit("Google gave no refresh token")
+          tok={"token":t["access_token"],"refresh_token":t["refresh_token"],"token_uri":"https://oauth2.googleapis.com/token","client_id":r["client_id"],"client_secret":r["client_secret"],"scopes":["https://www.googleapis.com/auth/youtube.upload"]}
+          p=os.path.expanduser("~/yt/token.json");open(p,"w").write(json.dumps(tok));os.chmod(p,0o600)
+          print("Sign-in saved.")
+          PY
+      - uses: actions/cache/save@v4
+        with:
+          path: ~/yt
+          key: yt-token-${{ github.run_id }}
+      - name: Remove the used request file
+        run: |
+          git config user.name "legacy-data-bot" && git config user.email "bot@users.noreply.github.com"
+          git rm -q auth/request.json && git commit -m "Remove used sign-in request" && git push origin HEAD:main
