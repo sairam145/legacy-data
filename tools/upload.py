@@ -14,6 +14,7 @@ def body(d,mode,w):
     return {"snippet":{"title":d["title"],"description":d["description"]+"\n\nSources: "+", ".join(d["sources"])+"\n\n"+" ".join("#"+h.strip("# ").replace(" ","") for h in d["hashtags"]),"tags":d["tags"],"categoryId":"27","defaultLanguage":"en"},"status":st}
 def main():
     log=json.load(open("published.json"));d=json.load(open("outbox/details.json"));mode=json.load(open("config.json"))["mode"]
+    if d.get("publish_now"):mode="public"  # one-off: go public at once instead of waiting for the slot
     if any(p["slug"]==d["slug"] for p in log):return print("Already uploaded:",d["slug"])
     if not os.environ.get("YT_TOKEN"):sys.exit("YouTube sign-in is not set up: add the YT_TOKEN secret, then re-run this job. The video is safe in this branch.")
     w=when(d["slot"],{p.get("publish") for p in log},dt.datetime.now(dt.timezone.utc))
@@ -24,7 +25,6 @@ def main():
     c=Credentials.from_authorized_user_info(json.loads(os.environ["YT_TOKEN"]),["https://www.googleapis.com/auth/youtube.upload"]);c.refresh(Request())
     r=build("youtube","v3",credentials=c).videos().insert(part="snippet,status",body=body(d,mode,w),media_body=MediaFileUpload("outbox/video.mp4",chunksize=8<<20,resumable=True));res=None
     while res is None:_,res=r.next_chunk(num_retries=5)
-    import os
     if os.path.exists("outbox/thumbnail.jpg"):
         try:build("youtube","v3",credentials=c).thumbnails().set(videoId=res["id"],media_body=MediaFileUpload("outbox/thumbnail.jpg")).execute()
         except Exception as e:print("thumbnail not set:",e)
