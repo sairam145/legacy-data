@@ -24,5 +24,9 @@ def main():
     c=Credentials.from_authorized_user_info(json.loads(os.environ["YT_TOKEN"]),["https://www.googleapis.com/auth/youtube.upload"]);c.refresh(Request())
     r=build("youtube","v3",credentials=c).videos().insert(part="snippet,status",body=body(d,mode,w),media_body=MediaFileUpload("outbox/video.mp4",chunksize=8<<20,resumable=True));res=None
     while res is None:_,res=r.next_chunk(num_retries=5)
+    import os
+    if os.path.exists("outbox/thumbnail.jpg"):
+        try:build("youtube","v3",credentials=c).thumbnails().set(videoId=res["id"],media_body=MediaFileUpload("outbox/thumbnail.jpg")).execute()
+        except Exception as e:print("thumbnail not set:",e)
     log.append({"slug":d["slug"],"title":d["title"],"id":res["id"],"mode":mode,"publish":w.isoformat() if mode=="scheduled" else None});json.dump(log,open("published.json","w"),indent=1);print("UPLOADED https://youtu.be/"+res["id"],mode,w)
 if __name__=="__main__":main()
