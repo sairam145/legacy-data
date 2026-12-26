@@ -1,0 +1,15 @@
+{
+"slug": "stonehenge-altar-stone",
+"voice": {"speaker": 6, "speed": 1.03},
+"lines": [
+{"id": "hook", "text": "One stone at Stonehenge came from Scotland.", "gap": 0.35},
+{"id": "plain", "text": "Salisbury Plain, England, about {4,500|forty five hundred} years ago. The giant stones are going up.", "gap": 0.35},
+{"id": "sarsen", "text": "These sarsens weigh about {25|twenty five} tonnes each. They were dragged from woods about {25|twenty five} kilometres north.", "gap": 0.35},
+{"id": "blue", "text": "The smaller bluestones came farther, from hills in Wales, more than {200|two hundred} kilometres west.", "gap": 0.35},
+{"id": "altar", "text": "But look down. In the middle lies the Altar Stone, about five metres long and six tonnes.", "gap": 0.35},
+{"id": "test", "text": "For about a century, people thought it came from Wales too. Then in {2024|twenty twenty four}, scientists dated its tiny crystals.", "gap": 0.35},
+{"id": "far", "text": "They matched rocks in northeast Scotland, at least {700|seven hundred} kilometres away. The longest known journey for any monument stone of that age.", "gap": 0.35},
+{"id": "how", "text": "Dragged over mountains, or rowed down the coast? Still debated.", "gap": 0.35},
+{"id": "end", "text": "Today it lies broken, under two fallen giants. Next time you see Stonehenge, look for the stone nobody photographs.", "gap": 0.6}
+]
+}

@@ -138,3 +138,42 @@ function qaitbay(x0=0,z0=0,G=0){const st=wallM('.76,.66,.50','.90,.82,.66',['.55
  for(const[a,b]of[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]])P.push([cyl(5,5.5,12,a*W,6,b*W,20),w]);
  const m=mesh(merge(P),st,0,0,0,g);mesh(new T.BoxGeometry(3.4,5,.8),LM('#2a221b'),0,2.5,W+1.2,g);mesh(new T.BoxGeometry(2.6,4,.8),LM('#2a221b'),0,2,15.2,g);
  {const D=[];for(const s of[-1,1])for(let k=-2;k<=2;k++)D.push([k*5,11,s*15.1,.8,1.6,.4,0],[s*15.1,11,k*5,.8,1.6,.4,Math.PI/2]);instIn(g,box,LM('#2a221b'),D)}g.userData.m=st;return g}
+// ---------- made for stonehenge-altar-stone ----------
+// weathered standing-stone geometry: unit box (base at y=0, height 1) with rounded, lumpy faces. sd = seed, tp = taper toward the top
+function roughStone(sd=1,tp=.14){const g=new T.BoxGeometry(1,1,1,5,9,3),p=g.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i)+.5,z=p.getZ(i);
+ const n=Math.sin(x*7.1+sd)*Math.sin(y*5.3+sd*2.1)*.5+Math.sin(z*9.3+y*3.7+sd*3.3)*.35+Math.sin((x+z)*13+y*11+sd)*.15;const cr=Math.pow(Math.max(Math.abs(x)*2,Math.abs(z)*2),6)*Math.pow(Math.max(0,y*1.25-.2),4);
+ const k=(1+.07*n)*(1-tp*y)*(1-.10*cr)*(y>.97?1-.18*(Math.abs(x)+Math.abs(z)):1);p.setXYZ(i,x*k,Math.min(1,y*(1+.025*n))-(Math.abs(x)>.45&&y>.95?.06:0),z*k)}g.computeVertexNormals();return g}
+// stone material with grain, pits and pale lichen on top faces (grey sarsen / bluestone / sandstone via instance or mesh colour)
+const SBODY=`float D=length(wp-cameraPosition);float nr=1.-smoothstep(25.,180.,D);vec3 n=normalize(cross(dFdx(wp),dFdy(wp)));
+ float g=fb(vec2(wp.x*1.7+wp.z*1.3,wp.y*2.3))*.6+fb(wp.xz*4.+wp.y*5.)*.4;float pit=smoothstep(.62,.75,fb(vec2(wp.x+wp.z,wp.y)*6.));
+ float li=smoothstep(.55,.72,fb(vec2(wp.x-wp.z,wp.y*1.4)*1.3+3.))*(.4+.6*smoothstep(.2,.9,abs(n.y)));
+ vec3 c=diffuseColor.rgb*(.78+.4*g)*mix(1.,.7,pit*nr);c=mix(c,c*vec3(1.05,1.08,.78)+vec3(.04,.05,.0),li*.6);float mo=smoothstep(.45,.0,lp.y)*smoothstep(.5,.8,fb(wp.xz*2.+wp.y));c=mix(c,vec3(.27,.33,.16),mo*.45);diffuseColor.rgb=c*(.86+.14*smoothstep(-.3,.3,n.y));`;const sarsenM=mat({color:'#ffffff'},SBODY),sarsenM2=mat({color:'#837e71'},SBODY);
+// Stonehenge as finished about 2500 BC, centre x0,z0, entrance (the Avenue) toward +z. Real sizes: sarsen circle ~33 m across, uprights ~4.1 m,
+// trilithons 6-7.3 m. skip = angles (deg) of sarsen slots left empty; returns {great:[left upright group, lintel], altar:[half A, half B], R}
+function stonehenge(x0=0,z0=0,G=0,skip=[]){const R=15.6,up=roughStone(3,.12),up2=roughStone(7,.1),bl=roughStone(11,.2),lin=roughStone(5,0);const sar=(i,b=1)=>{const k=.82+.3*hash(i,1);return CO.setRGB(.50*k*b,.48*k*b,.43*k*b)};
+ const U=[],U2=[],LI=[],BL=[];const sk=a=>skip.some(s=>Math.abs(((a-s+540)%360)-180)<7);
+ for(let i=0;i<30;i++){const a=i*12+6;if(sk(a))continue;const r=a*Math.PI/180;(i%2?U2:U).push([x0+R*Math.sin(r),G-.4,z0+R*Math.cos(r),2.1*(.92+.16*hash(i,3)),4.5+.25*hash(i,4),1.1,r+(hash(i,5)-.5)*.06])}
+ for(let j=0;j<30;j++){const a=j*12+12;if(sk(a-6)||sk(a+6))continue;const r=a*Math.PI/180;LI.push([x0+R*Math.cos(0)*Math.sin(r),G+4.08,z0+R*Math.cos(r),3.32,.8,1.0,r])}
+ for(let i=0;i<46;i++){const a=i*360/46+3.9,r=a*Math.PI/180;if(sk(a)||sk(a-8)||sk(a+8))continue;const h=1.5+.7*hash(i,7);BL.push([x0+11.8*Math.sin(r),G-.3,z0+11.8*Math.cos(r),.75+.2*hash(i,8),h+.3,.5+.15*hash(i,9),r+(hash(i,10)-.5)*.4])}
+ const tri=[[180,7.3],[128,6.6],[-128,6.6],[78,6.1],[-78,6.1]],ex=a=>[x0+6.9*Math.sin(a*Math.PI/180),z0+8*Math.cos(a*Math.PI/180)-1];let great=null;
+ for(const[a,h]of tri){const[cx,cz]=ex(a),r=Math.atan2(cx-x0,cz-z0+1),tx=Math.cos(r),tz=-Math.sin(r);
+  if(a==180){const g=new T.Group();g.position.set(cx-1.28*tx,G,cz-1.28*tz+.6);S.add(g);const s=mesh(up,sarsenM2,0,-.4,-.6,g);s.scale.set(2.2,h+.4,1.2);s.rotation.y=r;
+   const l=mesh(lin,sarsenM2,1.28*tx,h-.05,-.6+1.28*tz,g);l.scale.set(4.9,1.05,1.15);l.rotation.y=r;U.push([cx+1.28*tx,G-.4,cz+1.28*tz,2.2,h+.4,1.2,r]);great=[g,l];continue}
+  for(const s of[-1,1])U.push([cx+s*1.28*tx,G-.4,cz+s*1.28*tz,2.2,h+.4,1.2,r]);LI.push([cx,G+h-.05,cz,4.8,1.05,1.15,r])}
+ for(let i=0;i<19;i++){const a=62+i*236/18,r=a*Math.PI/180;BL.push([x0+4.6*Math.sin(r),G-.3,z0+5.4*Math.cos(r)-1.5,.62,1.9+.5*(1-Math.abs(i-9)/9)+.3,.48,r])}
+ const all=[...U,...U2];inst(up,sarsenM,U,(i)=>sar(i));inst(up2,sarsenM,U2,(i)=>sar(i+40));inst(lin,sarsenM,LI,(i)=>sar(i+80,.97));inst(bl,sarsenM,BL,(i)=>CO.setRGB(.36+.06*hash(i,4),.40+.06*hash(i,4),.45+.05*hash(i,5)));
+ // the Altar Stone: grey-green sandstone ~4.9 x 1 x 0.5 m lying across the axis in front of the great trilithon, in two halves
+ const aM=mat({color:'#8f9a84'},`float g=fb(vec2(wp.x*2.2,wp.z*3.+wp.y*6.));float bd=.5+.5*sin(wp.y*28.+fb(wp.xz*3.)*5.);diffuseColor.rgb*=(.8+.35*g)*(.92+.1*bd);`);
+ const A=mesh(roughStone(13,0),aM,x0-1.85,G-.2,z0-4.6);A.scale.set(2.42,.62,1.0);const B=mesh(roughStone(17,0),aM,x0+.62,G-.2,z0-4.6);B.scale.set(2.42,.6,1.0);
+ return{great,altar:[A,B],R,ex}}
+// Neolithic hauling sledge with a lying stone (faces +z, base on y=0): stone length L. Returns a Group
+function sledge(L=5.5,w=2,hgt=1.1,stoneMat=sarsenM2){const g=new T.Group();const P=[];for(const s of[-1,1])P.push([new T.BoxGeometry(.32,.32,L+1.4).translate(s*.85,.16,0),'#6a4a2c']);
+ for(let k=-L/2;k<=L/2;k+=.9)P.push([cyl(.13,.13,2.3,0,.42,k,7).rotateZ(Math.PI/2).translate(0,.42,0),'#7d5a36']);P.push([new T.BoxGeometry(2.1,.25,.3).translate(0,.3,L/2+.55),'#5a3d24']);mesh(merge(P),vcM,0,0,0,g);
+ const st=mesh(roughStone(21,.05),stoneMat,0,.55,-L/2,g);st.rotation.x=Math.PI/2;st.scale.set(w,L,hgt);return g}
+// dugout twin-log boat with plank deck and a cargo stone (faces +x). Returns {g, paddles:[...]} ; call with a time to row: rowLog(b,t)
+function logBoat(stoneMat){const g=new T.Group();const P=[];for(const s of[-1,1]){P.push([new T.CylinderGeometry(.42,.42,8.5,10).rotateZ(Math.PI/2).scale(1,.75,1).translate(0,.05,s*1.05),'#5b3e24']);P.push([new T.SphereGeometry(.42,10,8).scale(1.6,.75,1).translate(4.25,.05,s*1.05),'#5b3e24'])}
+ for(let k=-3.6;k<=3.6;k+=.6)P.push([new T.BoxGeometry(.5,.08,2.9).translate(k,.36,0),k%1.2?'#8a6a44':'#7a5a38']);mesh(merge(P),vcM,0,0,0,g);
+ const st=mesh(roughStone(23,0),stoneMat,-2.4,.4,0,g);st.rotation.z=-Math.PI/2;st.scale.set(.95,4.9,1.0);const pad=[];
+ for(let i=0;i<8;i++){const x=-3+(i>>1)*2.1,s=i%2?1:-1;const p=new T.Group();p.position.set(x,.95,s*1.55);mesh(merge([[cyl(.03,.03,2.4,0,0,0,5),'#6a4a2c'],[new T.BoxGeometry(.05,.6,.22).translate(0,-1.3,0),'#6a4a2c']]),vcM,0,0,0,p);g.add(p);pad.push([p,s,i])}
+ S.add(g);return{g,pad}}
+function rowLog(b,t){for(const[p,s,i]of b.pad){const a=t*2.6+(i>>1)*.15;p.rotation.set(s*(.5+.25*Math.sin(a)),0,.6*Math.cos(a))}}
