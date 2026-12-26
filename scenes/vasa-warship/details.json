@@ -1,0 +1,20 @@
+{
+ "slug": "vasa-warship",
+ "title": "The Warship That Sank After 1,300 Metres (Vasa, 3D)",
+ "description": "On 10 August 1628, Sweden's mighty new warship Vasa set sail in Stockholm harbour with 64 cannons on board. It sailed about 1,300 metres, heeled over in a gust and sank in 32 metres of water. This is the whole story in 3D: the king's order, the shipyard, the stability test that went wrong, the maiden voyage minute by minute, the inquiry where nobody was punished, 333 years under water, the 1961 raising, and why it really sank.\n\nWhether the mixed rulers in Swedish and Amsterdam feet helped sink the ship is still debated. This is a 3D reconstruction; Stockholm and the ship are simplified.\n\n0:00 The last half hour\n0:48 The king's order\n1:45 The shipyard\n3:05 The test\n4:10 The voyage\n5:46 Who is to blame?\n6:28 333 years down\n7:23 The raising\n8:41 Why it sank\n9:38 Today\n\nWould you have stepped aboard after watching thirty men run across the deck?\n\n#History #Vasa #Shipwreck #Sweden",
+ "hashtags": ["History", "Vasa", "Shipwreck", "Sweden"],
+ "tags": ["vasa ship", "vasa warship", "vasa museum", "why the vasa sank", "stockholm 1628", "swedish warship", "shipwreck history", "maritime history", "history documentary", "vasa 3d", "gustav ii adolf", "ship salvage"],
+ "slot": "night",
+ "sources": [
+  "https://www.vasamuseet.se/en/vasa-history/disaster",
+  "https://www.vasamuseet.se/en/vasa-history/inquest",
+  "https://www.vasamuseet.se/en/vasa-history/salvage",
+  "https://www.vasamuseet.se/en/vasa-history/timeline",
+  "https://en.wikipedia.org/wiki/Vasa_(ship)",
+  "https://www.smithsonianmag.com/smart-news/bizarre-story-vasa-ship-keeps-giving-180964328/",
+  "https://theworld.org/stories/2013/08/15/swedish-preservationists-document-likely-cause-sinking-ancient-sailing-ship",
+  "https://www.irishtimes.com/world/europe/2023/05/16/the-vasa-was-one-of-the-most-powerful-ships-in-the-world-for-about-20-minutes",
+  "https://guinnessworldrecords.com/world-records/724007-most-intact-sailing-warship-salvaged"
+ ],
+ "realistic_ai": false
+}

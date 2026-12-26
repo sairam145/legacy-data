@@ -1,0 +1,376 @@
+{
+ "slug": "vasa-warship",
+ "format": "wide",
+ "voice": {
+  "speaker": 6,
+  "speed": 0.97
+ },
+ "overlay": "overlay-wide.js",
+ "lines": [
+  {
+   "id": "a1",
+   "text": "This is one of the most powerful warships in the world. And it has less than half an hour left.",
+   "gap": 0.75
+  },
+  {
+   "id": "a2",
+   "text": "Sunday, the tenth of August, {1628|sixteen twenty-eight}. Stockholm. The King's new ship is about to sail for the very first time, right in the middle of the city.",
+   "gap": 0.75
+  },
+  {
+   "id": "a3",
+   "text": "It carries sixty-four cannons. Its tallest mast rises more than fifty metres above the keel. Its sides are covered in hundreds of carved and painted sculptures.",
+   "gap": 0.75
+  },
+  {
+   "id": "a4",
+   "text": "It will sail about {1,300|one thousand three hundred} metres. Then it will roll over and sink, in the middle of the harbour.",
+   "gap": 0.75
+  },
+  {
+   "id": "a5",
+   "text": "And it will lie in the mud for three hundred and thirty-three years, until it comes back up, almost whole.",
+   "gap": 0.75
+  },
+  {
+   "id": "a6",
+   "text": "This is the Vasa. Let's follow it from the first oak beam to the bottom of the sea, metre by metre, and then all the way back up.",
+   "gap": 0.75
+  },
+  {
+   "id": "b1",
+   "text": "In {1625|sixteen twenty-five}, Sweden is a rising power around the Baltic Sea. Its king, Gustav the Second Adolf, is at war with Poland.",
+   "gap": 1.3
+  },
+  {
+   "id": "b2",
+   "text": "Wars around the Baltic are won with ships. So in January of that year, the King signs a contract for new warships with a Dutch-born master shipbuilder in Stockholm, Henrik Hybertsson.",
+   "gap": 0.75
+  },
+  {
+   "id": "b3",
+   "text": "One of those ships will become the Vasa, named after the King's own royal family.",
+   "gap": 0.75
+  },
+  {
+   "id": "b4",
+   "text": "And the King wants something new. Not one deck of heavy guns, but two, one above the other. The master shipbuilder has never built a ship like that.",
+   "gap": 0.75
+  },
+  {
+   "id": "b5",
+   "text": "The King follows the work from far away. He sends orders about the guns and about the timing. He wants the ship ready, and he wants it soon.",
+   "gap": 0.75
+  },
+  {
+   "id": "b6",
+   "text": "But there is a problem nobody can see yet. In the sixteen hundreds, nobody can calculate how stable a ship will be. Shipbuilders work from experience, rules of thumb, and the eye.",
+   "gap": 0.75
+  },
+  {
+   "id": "c1",
+   "text": "Early in {1626|sixteen twenty-six}, the keel is laid at the navy shipyard in Stockholm, just across the water from the royal castle.",
+   "gap": 1.3
+  },
+  {
+   "id": "c2",
+   "text": "First comes the backbone, a long keel of oak. Then the ribs rise from it, one frame after another, like the skeleton of a giant animal.",
+   "gap": 0.75
+  },
+  {
+   "id": "c3",
+   "text": "It takes a forest to build. Hundreds of oak trees are cut down and brought to the yard, to be sawn, shaped and fitted, mostly by hand.",
+   "gap": 0.75
+  },
+  {
+   "id": "c4",
+   "text": "Then, in the spring of {1627|sixteen twenty-seven}, the master shipbuilder dies. He had been ill for more than a year. He never sees his ship finished.",
+   "gap": 0.75
+  },
+  {
+   "id": "c5",
+   "text": "Another shipwright, Hein Jacobsson, takes over. He now has to finish a ship that someone else designed, for a king who does not like to wait.",
+   "gap": 0.75
+  },
+  {
+   "id": "c6",
+   "text": "The hull is launched into the water, and the work moves upward: the decks, the gun ports, the masts, the rigging, and the carvings.",
+   "gap": 0.75
+  },
+  {
+   "id": "c7",
+   "text": "Sculptors cover the stern and the sides with hundreds of figures. There are lions everywhere. Many are painted in bright colours, some with gold.",
+   "gap": 0.75
+  },
+  {
+   "id": "c8",
+   "text": "This ship is a weapon, but it is also a message. It tells every enemy across the sea exactly who wants to rule the Baltic.",
+   "gap": 0.75
+  },
+  {
+   "id": "c9",
+   "text": "Down in the hold, workers load about one hundred and twenty tonnes of stone as ballast, to keep the ship upright. It will not be enough.",
+   "gap": 0.75
+  },
+  {
+   "id": "d1",
+   "text": "By the summer of {1628|sixteen twenty-eight}, the Vasa is moored near the royal castle, almost ready. Sixty-four cannons are on board, most of them heavy bronze guns.",
+   "gap": 1.3
+  },
+  {
+   "id": "d2",
+   "text": "The ship is sixty-nine metres long from the tip of the bowsprit to the stern, and it weighs more than twelve hundred tonnes.",
+   "gap": 0.75
+  },
+  {
+   "id": "d3",
+   "text": "One day that summer, the captain invites an important guest to come and see it: the vice admiral of the navy, Klas Fleming.",
+   "gap": 0.75
+  },
+  {
+   "id": "d4",
+   "text": "The captain wants to show how steady the ship is. So he orders thirty men to run together across the upper deck, from one side to the other.",
+   "gap": 0.75
+  },
+  {
+   "id": "d5",
+   "text": "Thirty men run across. The ship leans. They run back. It leans the other way, further.",
+   "gap": 0.75
+  },
+  {
+   "id": "d6",
+   "text": "After only a few runs, it is rolling so badly that the test is stopped, before the ship can tip over right there at the quay.",
+   "gap": 0.75
+  },
+  {
+   "id": "d7",
+   "text": "It is the clearest warning anyone could ask for. But the King is away at the war, and he wants his ship. Nobody stops the sailing.",
+   "gap": 0.75
+  },
+  {
+   "id": "d8",
+   "text": "The vice admiral is later recorded saying only this: if only His Majesty were at home.",
+   "gap": 0.75
+  },
+  {
+   "id": "e1",
+   "text": "Sunday, the tenth of August. In the afternoon, the Vasa casts off from the quay below the castle.",
+   "gap": 1.3
+  },
+  {
+   "id": "e2",
+   "text": "On board are the sailors and some invited guests, including women. The three hundred soldiers who will fight on board are supposed to join later, further out.",
+   "gap": 0.75
+  },
+  {
+   "id": "e3",
+   "text": "There is little wind here, under the high cliffs of the south shore. The great ship moves very slowly along the waterfront.",
+   "gap": 0.75
+  },
+  {
+   "id": "e4",
+   "text": "Then the sailors set four of the ten sails. The canvas fills, and the Vasa starts to move on its own.",
+   "gap": 0.75
+  },
+  {
+   "id": "e5",
+   "text": "Two hundred metres. Four hundred. The gun ports on both decks are wide open. The cannons look out over the water.",
+   "gap": 0.75
+  },
+  {
+   "id": "e6",
+   "text": "Then a light gust comes over the cliffs. The Vasa leans hard over to the left, to port. Slowly, it rights itself again.",
+   "gap": 0.75
+  },
+  {
+   "id": "e7",
+   "text": "Everyone on deck feels it. But the ship sails on. Past six hundred metres. Past eight hundred. A thousand.",
+   "gap": 0.75
+  },
+  {
+   "id": "e8",
+   "text": "Near a gap in the cliffs, at a place called Tegelviken, a much stronger gust hits. This time, the Vasa leans over and does not come back.",
+   "gap": 0.75
+  },
+  {
+   "id": "e9",
+   "text": "The lower gun ports dip under the surface. Water pours in through every open port, flooding the lower gun deck.",
+   "gap": 0.75
+  },
+  {
+   "id": "e10",
+   "text": "{1,300|One thousand three hundred} metres from where it started, one of the most powerful warships in the world goes down, with its sails still set.",
+   "gap": 0.75
+  },
+  {
+   "id": "e11",
+   "text": "It sinks in just a few minutes, in thirty-two metres of water. The tops of its masts are still sticking out above the surface.",
+   "gap": 0.75
+  },
+  {
+   "id": "e12",
+   "text": "Boats rush out to pull people from the water. About thirty people die. Some letters from that time say even more.",
+   "gap": 0.75
+  },
+  {
+   "id": "f1",
+   "text": "The news reaches the King far away, in Poland. He demands to know who is to blame.",
+   "gap": 1.3
+  },
+  {
+   "id": "f2",
+   "text": "In September, a commission of seventeen councillors and naval officers meets at the royal castle.",
+   "gap": 0.75
+  },
+  {
+   "id": "f3",
+   "text": "They question the captain, the crew and the builders. Was the ship badly sailed? Or was it badly built?",
+   "gap": 0.75
+  },
+  {
+   "id": "f4",
+   "text": "The builders say they built what the King had approved. And the man who designed it is already dead.",
+   "gap": 0.75
+  },
+  {
+   "id": "f5",
+   "text": "In the end, nobody is punished. Most of the blame falls quietly on the dead master shipbuilder, who cannot answer back.",
+   "gap": 0.75
+  },
+  {
+   "id": "f6",
+   "text": "And the ship that was meant to frighten the Baltic stays at the bottom of Stockholm's harbour, right in the middle of the city.",
+   "gap": 0.75
+  },
+  {
+   "id": "g1",
+   "text": "Down at thirty-two metres, it is dark, cold and still. And down here, something strange happens. The ship does not rot away.",
+   "gap": 1.3
+  },
+  {
+   "id": "g2",
+   "text": "In warmer, saltier seas, tiny shipworms bore into wooden wrecks and eat them. But the Baltic is cold and only a little salty, and the shipworm cannot live here.",
+   "gap": 0.75
+  },
+  {
+   "id": "g3",
+   "text": "About thirty-five years after the sinking, divers come back for the bronze cannons, which are worth a fortune.",
+   "gap": 0.75
+  },
+  {
+   "id": "g4",
+   "text": "They go down in a diving bell: a heavy bell, open at the bottom, with air trapped inside. They work in the cold and the dark with simple tools.",
+   "gap": 0.75
+  },
+  {
+   "id": "g5",
+   "text": "Somehow, they bring up almost all of the cannons, and sell them abroad. After that, the Vasa is slowly forgotten.",
+   "gap": 0.75
+  },
+  {
+   "id": "g6",
+   "text": "The city's dirty water flows over it, and even that helps, because it kills most of the creatures that eat wood. Mud fills its decks. Decade after decade. Century after century.",
+   "gap": 0.75
+  },
+  {
+   "id": "h1",
+   "text": "Then, in {1956|nineteen fifty-six}, after years of searching, a private researcher pulls up a small plug of black oak from the harbour floor. Divers go down to look. The Vasa is still there.",
+   "gap": 1.3
+  },
+  {
+   "id": "h2",
+   "text": "Raising it will be one of the boldest salvage jobs ever tried. Over two years, divers dig six tunnels under the hull, through the mud.",
+   "gap": 0.75
+  },
+  {
+   "id": "h3",
+   "text": "Steel cables are pulled through the tunnels and fixed to two big lifting pontoons on the surface.",
+   "gap": 0.75
+  },
+  {
+   "id": "h4",
+   "text": "The pontoons are filled with water. The cables are tightened. Then the water is pumped out, and as the pontoons rise, the ship rises with them, a little less than a metre at a time.",
+   "gap": 0.75
+  },
+  {
+   "id": "h5",
+   "text": "In eighteen careful steps, the Vasa is carried along the bottom into shallower water.",
+   "gap": 0.75
+  },
+  {
+   "id": "h6",
+   "text": "And on the morning of the twenty-fourth of April, {1961|nineteen sixty-one}, just after nine o'clock, its old timbers break the surface for the first time in three hundred and thirty-three years.",
+   "gap": 0.75
+  },
+  {
+   "id": "h7",
+   "text": "Inside, the mud is full of things the crew carried with them: clothes, shoes, belongings, and the remains of at least fifteen people.",
+   "gap": 0.75
+  },
+  {
+   "id": "h8",
+   "text": "Now the old wood has to be saved before it dries out and cracks. For seventeen years, the ship is sprayed with a waxy liquid that slowly takes the place of the water inside the wood.",
+   "gap": 0.75
+  },
+  {
+   "id": "i1",
+   "text": "So why did the Vasa really sink? Today's researchers mostly agree: there was too much ship above the water, and too little below it.",
+   "gap": 1.3
+  },
+  {
+   "id": "i2",
+   "text": "Two heavy gun decks, the tall masts, and all that carved decoration sat high up. The hull under the water was too small to balance them.",
+   "gap": 0.75
+  },
+  {
+   "id": "i3",
+   "text": "Then researchers measured every piece of wood in the ship, and found something else. There is more ship on the left side of the hull than on the right.",
+   "gap": 0.75
+  },
+  {
+   "id": "i4",
+   "text": "And among the things found on board were four wooden rulers. Two measure in Swedish feet, with twelve inches each. The other two measure in Amsterdam feet, with only eleven inches.",
+   "gap": 0.75
+  },
+  {
+   "id": "i5",
+   "text": "Swedish and Dutch carpenters worked side by side. If one team's inch was not the same as the other team's inch, the two sides could come out different.",
+   "gap": 0.75
+  },
+  {
+   "id": "i6",
+   "text": "Did a mix-up of rulers help sink the Vasa? That is still debated. But it is a strange reminder that even a single inch can matter.",
+   "gap": 0.75
+  },
+  {
+   "id": "j1",
+   "text": "Today, the Vasa stands in its own museum in Stockholm, only a short way from where it sank.",
+   "gap": 1.3
+  },
+  {
+   "id": "j2",
+   "text": "More than ninety-eight percent of it is original. Guinness World Records lists it as the most intact sailing warship ever salvaged.",
+   "gap": 0.75
+  },
+  {
+   "id": "j3",
+   "text": "More than a million people come to see it every year.",
+   "gap": 0.75
+  },
+  {
+   "id": "j4",
+   "text": "They walk around a ship that sailed for about twenty minutes, and has now been famous for almost four hundred years.",
+   "gap": 0.75
+  },
+  {
+   "id": "j5",
+   "text": "Its builders wanted the world to remember the Vasa forever. In a strange way, they got exactly what they wanted. Just not the way they planned.",
+   "gap": 0.75
+  },
+  {
+   "id": "j6",
+   "text": "So if you had been standing on that quay in {1628|sixteen twenty-eight}, after watching thirty men run across the deck, would you have stepped aboard?",
+   "gap": 1.5
+  }
+ ]
+}
