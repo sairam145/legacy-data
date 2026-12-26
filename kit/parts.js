@@ -80,3 +80,61 @@ const millG=(()=>{const b=new T.LatheGeometry([[0,0],[.62,0],[.62,.5],[.44,.55],
  return merge([[b,'#4a4642'],[c,'#3d3a37'],[new T.BoxGeometry(1.7,.12,.14).translate(0,1.2,0),'#6b4a2a']])})();
 // Roman two-wheeled cart with spoked wheels (box bed, shafts)
 const cartG=(()=>{const P=[[new T.BoxGeometry(1.5,.5,2.4).translate(0,1.05,0),'#7a5532'],[new T.BoxGeometry(1.6,.08,2.5).translate(0,.8,0),'#5e3f22']];for(const s of[-1,1]){P.push([new T.TorusGeometry(.55,.05,6,20).rotateY(Math.PI/2).translate(s*.88,.58,0),'#4a3420'],[cyl(.1,.1,.2,0,0,0,8).rotateZ(Math.PI/2).translate(s*.88,.58,0),'#3a2a18']);for(let k=0;k<8;k++)P.push([new T.BoxGeometry(.04,1.08,.04).rotateX(k*Math.PI/8).translate(s*.88,.58,0),'#5a4028']);P.push([new T.BoxGeometry(.08,.08,2.6).translate(s*.45,.9,2.5),'#6b4a2a'])}return merge(P)})();
+// ---------- made for pharos-lighthouse ----------
+// add an instanced mesh to a group instead of the scene
+const instIn=(p,g,m,list)=>{const k=new T.InstancedMesh(g,m,list.length);list.forEach((a,i)=>put(k,i,...a));k.castShadow=k.receiveShadow=true;k.computeBoundingSphere();p.add(k);return k};
+// Triton statue blowing a conch, fish tail curled behind (about 4.6 m tall, faces +z). Use mesh(tritonG,bronzeMaterial,...)
+const tritonG=(()=>{const cv=new T.CatmullRomCurve3([[0,1.9,0],[0,1.1,-.25],[0,.45,-.55],[0,.3,-1.2],[0,.75,-1.6],[0,1.35,-1.45]].map(p=>new T.Vector3(...p)));const tg=new T.TubeGeometry(cv,24,1,9);const p=tg.attributes.position,q=new T.Vector3();for(let i=0;i<=24;i++){cv.getPointAt(i/24,q);const k=mix(.42,.07,i/24);for(let j=0;j<=9;j++){const n=i*10+j;p.setXYZ(n,q.x+(p.getX(n)-q.x)*k,q.y+(p.getY(n)-q.y)*k,q.z+(p.getZ(n)-q.z)*k)}}tg.computeVertexNormals();
+ const fin=new T.ConeGeometry(.5,.9,3).scale(1,1,.25).rotateX(-.4).translate(0,1.7,-1.4);
+ return merge([[tg,'#fff'],[fin,'#fff'],[cyl(.42,.36,1.5,0,2.6,0,12).scale(1,1,.8),'#fff'],[new T.SphereGeometry(.47,12,9).scale(1.2,.7,.85).translate(0,3.35,0),'#fff'],[cyl(.14,.17,.3,0,3.65,0,8),'#fff'],[new T.SphereGeometry(.3,12,10).translate(0,3.98,0),'#fff'],[new T.SphereGeometry(.33,10,6,0,7,0,1.5).translate(0,4.02,-.04),'#fff'],
+  [cyl(.11,.09,1,-.42,3.6,.3,7).rotateX(-1.1).translate(0,.9,-.9),'#fff'],[cyl(.11,.09,1,.42,3.6,.3,7).rotateX(-1.1).translate(0,.9,-.9),'#fff'],[new T.ConeGeometry(.2,1.1,10).rotateX(Math.PI/2).translate(0,3.95,.95),'#fff']])})();
+// pack donkey with baskets and a bundle of fuel (faces +z, legs swing with manM like people). Use as crowd geometry or InstancedMesh with an 'ph' attribute
+const donkeyG=(()=>{const g='#7d746b',b='#5a524b',P=[];for(const[x,z,l]of[[-.15,.4,1],[.15,.4,-1],[-.15,-.42,-1],[.15,-.42,1]])P.push([cyl(.065,.05,.86,x,.43,z,7),b,l]);
+ P.push([new T.SphereGeometry(.3,14,10).scale(.95,1,2.05).translate(0,1.0,0),g],[cyl(.11,.16,.6,0,0,0,8).rotateX(.9).translate(0,1.28,.62),g],[new T.SphereGeometry(.14,10,8).scale(1,1.05,2.1).rotateX(.5).translate(0,1.42,.92),g],[new T.SphereGeometry(.09,8,6).translate(0,1.29,1.12),'#cfc6b8'],
+  [new T.ConeGeometry(.05,.32,5).translate(-.07,1.68,.78),b],[new T.ConeGeometry(.05,.32,5).translate(.07,1.68,.78),b],[cyl(.03,.015,.6,0,.86,-.66,5).rotateX(-.35),b],
+  [new T.BoxGeometry(.24,.42,.6).translate(-.38,1.0,0),'#a7864c'],[new T.BoxGeometry(.24,.42,.6).translate(.38,1.0,0),'#a7864c'],[new T.BoxGeometry(.9,.06,.55).translate(0,1.29,0),'#6b4a2a']);
+ for(let i=0;i<5;i++)P.push([cyl(.055,.055,.95,0,0,0,6).rotateZ(Math.PI/2).translate(0,1.38+(i%2)*.1,-.2+i*.1),'#5a3c22']);return merge(P)})();
+// Lighthouse of Alexandria at real size (estimates): podium 4 m, square tier 30 m wide to 70 m, cornice, eight-sided tier to 89 m,
+// round tier, lantern with the fire at about 100 m, dome and statue on top (113 m). Arched entrance ramp faces +z, door at 16 m.
+// Returns {g,sq,oct,top,fire,mirror,mats,hw}: groups to animate; heights are above ground G. hw(y) = half width of the square tier.
+function pharos(x0=0,z0=0,G=0){const stone=wallM('.78,.71,.58','.94,.90,.81',['.42','.85']),bronze=LM('#a07a3e',{emissive:'#3a250c'}),dk=LM('#2a221b'),mats=[stone,bronze,dk];
+ const flat=g=>{g=g.toNonIndexed();g.computeVertexNormals();return g};const g=new T.Group();g.position.set(x0,G,z0);S.add(g);const sq=new T.Group(),oct=new T.Group(),top=new T.Group();g.add(sq);sq.add(oct);oct.position.y=71.2;oct.add(top);top.position.y=18.6;
+ const hw=y=>15-2*(y-4)/66,M=(geo,m,x,y,z,p)=>mesh(geo,m,x,y,z,p);
+ M(new T.BoxGeometry(44,4,44),stone,0,2,0,sq);{const P=[];for(const s of[-1,1]){P.push([new T.BoxGeometry(44,1,.7).translate(0,4.5,s*21.65),'#fff'],[new T.BoxGeometry(.7,1,44).translate(s*21.65,4.5,0),'#fff'])}M(merge(P),stone,0,0,0,sq)}
+ M(flat(new T.CylinderGeometry(13*Math.SQRT2,15*Math.SQRT2,66,4,1).rotateY(Math.PI/4).translate(0,37,0)),stone,0,0,0,sq);
+ {const P=[];for(const y of[26,48])P.push([flat(new T.CylinderGeometry((hw(y)+.35)*Math.SQRT2,(hw(y)+.35)*Math.SQRT2,.8,4,1).rotateY(Math.PI/4).translate(0,y,0)),'#fff']);
+  P.push([new T.BoxGeometry(31.6,1.2,31.6).translate(0,70.6,0),'#fff']);for(let i=0;i<4;i++){const a=i*Math.PI/2;for(let k=-7;k<=7;k++){if(Math.abs(k)>6)continue;P.push([new T.BoxGeometry(1.1,.9,.6).translate(k*2.1,71.65,15.4).rotateY(a),'#fff'])}}M(merge(P),stone,0,0,0,sq)}
+ {const W=[];for(let f=0;f<4;f++){const a=f*Math.PI/2;for(let y=14;y<67;y+=6.5)for(const u of[-8.5,-3,3,8.5]){if(f==0&&Math.abs(u)<4&&(y<26||y>52))continue;const d=hw(y)-.08;W.push([Math.sin(a)*d+Math.cos(a)*u,y,Math.cos(a)*d-Math.sin(a)*u,.9,1.8,.4,a])}}instIn(sq,box,dk,W)}
+ // door and the arched entrance ramp
+ M(new T.BoxGeometry(3,4.4,.6),dk,0,18.2,hw(18)-.15,sq);M(new T.CylinderGeometry(1.5,1.5,.6,16).rotateX(Math.PI/2),dk,0,20.4,hw(20.4)-.15,sq);
+ {const Lr=52,Hr=16,sh=new T.Shape([new T.Vector2(0,-1),new T.Vector2(Lr,-1),new T.Vector2(Lr,0),new T.Vector2(0,Hr)]);const vd=u=>Hr-Hr*u/Lr;
+  for(let uc=9;uc<48;uc+=5.5){const tp=vd(uc+1.7)-1.2,sp=tp-1.7,bs=uc<8.5?4:-.2;if(sp-bs<.8)continue;const h=new T.Path();h.moveTo(uc-1.7,bs);h.lineTo(uc-1.7,sp);h.absarc(uc,sp,1.7,Math.PI,0,true);h.lineTo(uc+1.7,bs);h.lineTo(uc-1.7,bs);sh.holes.push(h)}
+  const rg=new T.ExtrudeGeometry(sh,{depth:5,bevelEnabled:false,curveSegments:10});rg.rotateY(-Math.PI/2);rg.translate(2.5,0,hw(16)-.2);M(rg,stone,0,0,0,sq);
+  const ang=Math.atan(Hr/Lr),len=Math.hypot(Lr,Hr);for(const s of[-1,1]){const p=M(new T.BoxGeometry(.4,.9,len),stone,s*2.3,Hr/2+.45,hw(16)+Lr/2,sq);p.rotation.x=ang}}
+ // Tritons on the corners
+ for(const[a,b]of[[1,1],[-1,1],[1,-1],[-1,-1]]){const m=mesh(tritonG,bronze,a*14.2,71.2,b*14.2,sq);m.rotation.y=Math.atan2(a,b)}
+ // eight-sided tier with windows and cornice, terrace parapet
+ M(flat(new T.CylinderGeometry(8.12,8.88,17.8,8,1).rotateY(Math.PI/8).translate(0,8.9,0)),stone,0,0,0,oct);
+ {const W=[];for(let f=0;f<8;f++){const a=f*Math.PI/4;for(const y of[4,10.5,15]){const d=8.2-(y/17.8)*.7;W.push([Math.sin(a)*d,y,Math.cos(a)*d,.8,1.6,.4,a])}}instIn(oct,box,dk,W)}
+ M(new T.CylinderGeometry(9.5,9.2,.8,8).rotateY(Math.PI/8).translate(0,18.2,0),stone,0,0,0,oct);
+ // round tier, lantern, dome and statue
+ M(new T.CylinderGeometry(4.2,4.4,8.8,28).translate(0,4.4,0),stone,0,0,0,top);M(new T.CylinderGeometry(4.9,4.9,.5,28).translate(0,9.05,0),stone,0,0,0,top);
+ {const P=[];for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;P.push([cyl(.28,.32,5.4,Math.sin(a)*4.1,12,Math.cos(a)*4.1,10),'#fff'])}P.push([new T.CylinderGeometry(4.8,4.8,.7,28).translate(0,15,0),'#fff'],[cyl(1.3,1.6,1.6,0,10.1,0,14),'#fff']);M(merge(P),stone,0,0,0,top)}
+ M(new T.SphereGeometry(4.7,28,12,0,Math.PI*2,0,Math.PI/2).scale(1,.5,1).translate(0,15.3,0),stone,0,0,0,top);
+ {const st=mesh(person('#fff',true),bronze,0,17.6,0,top);st.scale.setScalar(3.6);mesh(cyl(.1,.1,8,1.15*3.6*.3,21.5,.1,7),bronze,0,0,0,top);M(cyl(1.1,1.3,1.3,0,17,0,12),stone,0,0,0,top)}
+ // the fire: flames, glow and light (local origin on the fire bowl, about 100 m up)
+ const fire=new T.Group();fire.position.y=10.9;top.add(fire);fire.userData.fl=[];for(let i=0;i<9;i++){const m=new T.Mesh(new T.ConeGeometry(.45+.2*hash(i,1),1.8+hash(i,2),7),new T.MeshBasicMaterial({color:i%2?'#ffb02e':'#ff6a1a',transparent:true,opacity:.9,blending:T.AdditiveBlending,depthWrite:false}));m.position.set((hash(i,3)-.5)*1.4,.9,(hash(i,4)-.5)*1.4);fire.add(m);fire.userData.fl.push(m)}
+ const gw=new T.Sprite(new T.SpriteMaterial({map:glowT,color:'#ffa040',blending:T.AdditiveBlending,depthWrite:false,opacity:.9}));gw.scale.setScalar(13);gw.position.y=1.2;fire.add(gw);fire.userData.gw=gw;const pl=new T.PointLight('#ff9a40',30,40,1.3);pl.position.y=1.5;fire.add(pl);fire.userData.pl=pl;
+ // bronze mirror on a turning frame inside the lantern
+ const mirror=new T.Group();mirror.position.y=10.2;top.add(mirror);const mm=LM('#e8c070',{emissive:'#6a4a14'});mats.push(mm);mesh(new T.CylinderGeometry(1.5,1.5,.12,30).rotateX(Math.PI/2).translate(0,1.6,-2.6),mm,0,0,0,mirror);mesh(new T.TorusGeometry(1.5,.1,6,30).translate(0,1.6,-2.62),bronze,0,0,0,mirror);mesh(cyl(.08,.1,1.6,0,.3,-2.7,6),bronze,0,0,0,mirror);mirror.userData.m=mm;
+ return{g,sq,oct,top,fire,mirror,mats,hw}}
+// Citadel of Qaitbay (built 1477 on the lighthouse's foundations): keep with round corner towers and a small minaret, inside a walled court with round towers. Returns the group (centre at ground G); gate faces +z.
+function qaitbay(x0=0,z0=0,G=0){const st=wallM('.76,.66,.50','.90,.82,.66',['.55','1.1']),g=new T.Group();g.position.set(x0,G,z0);S.add(g);const P=[],w='#fff';
+ const mer=(x,z,len,y,rot)=>{const n=Math.floor(len/1.6);for(let i=0;i<n;i+=2){const o=(i+.5)/n*len-len/2;P.push([new T.BoxGeometry(len/n,1.1,1.2).rotateY(rot).translate(x+Math.cos(rot)*o,y+.55,z-Math.sin(rot)*o),w])}};
+ P.push([new T.BoxGeometry(30,17,30).translate(0,8.5,0),w]);for(const s of[-1,1]){mer(0,s*14.6,30,17,0);mer(s*14.6,0,30,17,Math.PI/2)}
+ for(const a of[-1,1])for(const b of[-1,1]){P.push([cyl(4.6,5,20,a*15,10,b*15,24),w]);for(let i=0;i<12;i+=2){const an=i/12*6.283;P.push([new T.BoxGeometry(1.5,1.1,.9).rotateY(an).translate(a*15+Math.sin(an)*4.3,20.55,b*15+Math.cos(an)*4.3),w])}}
+ P.push([cyl(1.8,2.1,10,0,22,0,14),w],[cyl(2.4,2.4,.6,0,27.2,0,14),w],[cyl(1.2,1.4,4,0,29.5,0,12),w],[new T.SphereGeometry(1.4,12,8,0,7,0,1.6).translate(0,31.4,0),w]);
+ const W=48,HW=9;for(const s of[-1,1]){P.push([new T.BoxGeometry(W*2,HW,3).translate(0,HW/2,s*W),w],[new T.BoxGeometry(3,HW,W*2).translate(s*W,HW/2,0),w]);mer(0,s*W,W*2,HW,0);mer(s*W,0,W*2,HW,Math.PI/2)}
+ for(const[a,b]of[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]])P.push([cyl(5,5.5,12,a*W,6,b*W,20),w]);
+ const m=mesh(merge(P),st,0,0,0,g);mesh(new T.BoxGeometry(3.4,5,.8),LM('#2a221b'),0,2.5,W+1.2,g);mesh(new T.BoxGeometry(2.6,4,.8),LM('#2a221b'),0,2,15.2,g);
+ {const D=[];for(const s of[-1,1])for(let k=-2;k<=2;k++)D.push([k*5,11,s*15.1,.8,1.6,.4,0],[s*15.1,11,k*5,.8,1.6,.4,Math.PI/2]);instIn(g,box,LM('#2a221b'),D)}g.userData.m=st;return g}

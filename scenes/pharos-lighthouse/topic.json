@@ -1,0 +1,54 @@
+{
+"slug": "pharos-lighthouse",
+"voice": {
+"speaker": 6,
+"speed": 1.03
+},
+"lines": [
+{
+"id": "hook",
+"text": "This tower was so famous, its name became the word for lighthouse.",
+"gap": 0.35
+},
+{
+"id": "base",
+"text": "Alexandria, Egypt, about {2,300|twenty three hundred} years ago, on the island of Pharos.",
+"gap": 0.35
+},
+{
+"id": "square",
+"text": "First, a square tower, with a ramp inside wide enough for two pack animals. It rose about {70|seventy} metres.",
+"gap": 0.35
+},
+{
+"id": "upper",
+"text": "Then an eight sided tower, a round one, and a fire burning all night.",
+"gap": 0.35
+},
+{
+"id": "top",
+"text": "At about {100|one hundred} metres, sailors saw it from around {50|fifty} kilometres out at sea.",
+"gap": 0.35
+},
+{
+"id": "mirror",
+"text": "Later writers claimed a giant mirror up here set enemy ships on fire. Almost certainly a legend.",
+"gap": 0.35
+},
+{
+"id": "name",
+"text": "One ancient writer says a man named Sostratus carved his own name in the stone, hid it under plaster, and wrote the king's name on top. The plaster fell away. His name stayed.",
+"gap": 0.35
+},
+{
+"id": "fall",
+"text": "It stood for more than {1,500|fifteen hundred} years, until earthquakes brought it down.",
+"gap": 0.35
+},
+{
+"id": "end",
+"text": "Today a fort stands on its foundations, built with its stones. But every faro and phare still carries its name.",
+"gap": 0.6
+}
+]
+}

@@ -26,5 +26,12 @@
   "id": "7JuBAQjj_ik",
   "mode": "scheduled",
   "publish": "2026-12-25T19:00:00-05:00"
+ },
+ {
+  "slug": "pharos-lighthouse",
+  "title": "This lighthouse was so famous its name became the word",
+  "id": "uCmuNJbT_VA",
+  "mode": "scheduled",
+  "publish": "2026-12-26T10:00:00-05:00"
  }
 ]
