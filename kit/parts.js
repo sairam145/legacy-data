@@ -146,3 +146,37 @@ const diverG=merge([[cyl(.09,.08,.85,-.12,.43,0,7),'#c8c0ae',1],[cyl(.09,.08,.85
 // windmill tower with conical cap (about 12 m); windmill sails (spin with rotation.z, place 9 m up and 3 m in front): mesh(windmG,vcM,...), mesh(sailG,vcM,...)
 const windmG=merge([[cyl(2.2,2.8,9,0,4.5,0,8),'#d8cdb6'],[new T.ConeGeometry(3,3.2,8).translate(0,10.6,0),'#5a4434'],[cyl(.3,.3,1.6,0,9,2.6,6).rotateX(Math.PI/2).translate(0,9,-9),'#4a3828']]);
 const sailG=merge([0,1,2,3].map(k=>[new T.BoxGeometry(1.6,9,.15).translate(0,4.5,0).rotateZ(k*Math.PI/2),'#efe3c6']));
+// ---------- made for gobekli-tepe-older-than-farming ----------
+// carved relief from a 2D outline [[u,v],...] (about 1 m across at s=1), raised d off a flat face. face: 'x+','x-' (side faces, u runs along z) or 'z+' (front face, u runs along x); o = face offset
+function relief(pts,s,face,o,u0,v0,d=.045,mir=1){const g=new T.ExtrudeGeometry(new T.Shape(pts.map(p=>new T.Vector2(p[0],p[1]))),{depth:d,bevelEnabled:false}).toNonIndexed(),p=g.attributes.position,a=p.array;
+ const f=face=='x+'?(x,y,z)=>[o+z,v0+s*y,u0+mir*s*x]:face=='x-'?(x,y,z)=>[-o-z,v0+s*y,u0-mir*s*x]:(x,y,z)=>[u0+mir*s*x,v0+s*y,o+z];
+ const q=[f(1,0,0),f(0,1,0),f(0,0,1)].map((v,i)=>v.map((c,j)=>c-f(0,0,0)[j]));const det=new T.Vector3(...q[0]).dot(new T.Vector3(...q[1]).cross(new T.Vector3(...q[2])));
+ for(let i=0;i<p.count;i++){const r=f(a[i*3],a[i*3+1],a[i*3+2]);a[i*3]=r[0];a[i*3+1]=r[1];a[i*3+2]=r[2]}
+ if(det<0)for(let i=0;i<p.count;i+=3)for(let j=0;j<3;j++){const t=a[(i+1)*3+j];a[(i+1)*3+j]=a[(i+2)*3+j];a[(i+2)*3+j]=t}
+ g.computeVertexNormals();return g}
+const FOXR=[[-.85,.18],[-.6,.1],[-.42,.06],[-.48,-.18],[-.6,-.36],[-.5,-.38],[-.36,-.18],[-.3,-.06],[.12,-.08],[.24,-.3],[.3,-.42],[.38,-.4],[.32,-.22],[.32,-.04],[.42,.06],[.62,.02],[.66,.06],[.48,.18],[.46,.32],[.4,.22],[.34,.3],[.3,.16],[.1,.16],[-.4,.18],[-.62,.24],[-.86,.26]],
+ BOARR=[[-.6,0],[-.62,.18],[-.5,.32],[-.3,.38],[-.1,.42],[.1,.44],[.25,.4],[.4,.28],[.55,.14],[.68,.05],[.7,-.03],[.6,-.06],[.62,.06],[.5,0],[.42,-.08],[.36,-.1],[.34,-.36],[.27,-.36],[.24,-.14],[-.3,-.14],[-.34,-.36],[-.41,-.36],[-.44,-.1],[-.56,-.06]],
+ VULR=[[0,.5],[.08,.42],[.1,.3],[.3,.38],[.55,.36],[.7,.25],[.5,.18],[.6,.08],[.4,.05],[.45,-.05],[.15,0],[.12,-.25],[.2,-.42],[0,-.34],[-.2,-.42],[-.12,-.25],[-.15,0],[-.45,-.05],[-.4,.05],[-.6,.08],[-.5,.18],[-.7,.25],[-.55,.36],[-.3,.38],[-.1,.3],[-.08,.42]];
+// Göbekli Tepe T-shaped limestone pillar, h metres tall (central pillars of Enclosure D are about 5.5 m). Front (narrow edge, the "face") looks +z, base at y=0 (0.3 m more below).
+// kind: 'human' (arms, hands, belt, fox-pelt loincloth, fox on the side, like Pillar 18), 'fox', 'boar', 'snake', 'vulture', 'plain'. Use mesh(tPillar(5.5,'human'),pillarM,x,0,z)
+function tPillar(h=5.5,kind='human'){const k=h/5.5,P=[],B='#c4b28e',Rc='#f6eedb',sh=h-1.25*k,tw=.42*k,sw=1.25*k,ox=tw/2,oz=sw/2,d=.045*k;
+ P.push([new T.BoxGeometry(tw,sh+.3,sw).translate(0,(sh-.3)/2,0),B],[new T.BoxGeometry(tw*1.12,1.25*k,2.05*k).translate(0,sh+.625*k,.28*k),B],[new T.BoxGeometry(tw*1.05,.08*k,1.9*k).translate(0,sh+.02,.24*k),'#c9bc9e']);
+ const bar=(sx,a,b,w)=>{const dy=b[1]-a[1],dz=b[0]-a[0],L=Math.hypot(dy,dz);return[new T.BoxGeometry(d*1.2,w,L+w*.6).rotateX(Math.atan2(-dy,dz)).translate(sx*(ox+d*.5),(a[1]+b[1])/2,(a[0]+b[0])/2),Rc]};
+ const R=(pts,s,face,u0,v0,mir=1)=>P.push([relief(pts,s,face,face=='z+'?oz:ox,u0,v0,d,mir),Rc]);
+ const snake=(sx,u0,v0,n)=>{const c=[];for(let i=0;i<n;i++)c.push(new T.Vector3(sx*(ox+.012),v0-i*.13*k,u0+.11*k*Math.sin(i*1.25)));P.push([new T.TubeGeometry(new T.CatmullRomCurve3(c),n*6,.034*k,5),Rc],[new T.SphereGeometry(.07*k,8,6).scale(.5,1,1.3).translate(sx*(ox+.01),v0+.05*k,u0),Rc])};
+ if(kind=='human'){for(const sx of[-1,1]){const S0=[-.42*k,sh-.12*k],E0=[-.32*k,sh-1.15*k],H0=[.5*k,sh-1.55*k];P.push(bar(sx,S0,E0,.15*k),bar(sx,E0,H0,.14*k));
+   for(let f=0;f<4;f++)P.push([new T.BoxGeometry(.15*k,.035*k,d).translate(sx*.11*k,sh-1.47*k-f*.05*k,oz+d*.5),Rc])}
+  P.push([new T.BoxGeometry(tw+2*d,.15*k,sw+2*d).translate(0,sh-1.85*k,0),Rc]);for(const u of[-.1,0,.1])P.push([new T.BoxGeometry(.05*k,.09*k,d*1.6).translate(u*k,sh-1.85*k,oz+d),'#d3c6a8']);
+  R([[-.12,0],[.12,0],[.1,-.5],[.06,-.72],[0,-.9],[-.06,-.72],[-.1,-.5]],k,'z+',0,sh-1.93*k);R(FOXR,.9*k,'x+',0,sh-2.55*k,-1);}
+ else if(kind=='fox'){R(FOXR,.95*k,'x+',0,sh*.55,-1);R(FOXR,.95*k,'x-',0,sh*.55,-1)}
+ else if(kind=='boar'){R(BOARR,1.0*k,'x+',0,sh*.42,-1);R(BOARR,1.0*k,'x-',0,sh*.42,-1);R(FOXR,.6*k,'x+',0,sh*.82,-1)}
+ else if(kind=='snake'){for(const sx of[-1,1])for(const u of[-.32,0,.32])snake(sx,u*k,sh*.92-Math.abs(u)*.4,9)}
+ else if(kind=='vulture'){R(VULR,.9*k,'x+',0,sh*.62);R(VULR,.9*k,'x-',0,sh*.62);R([[-.22,0],[.22,0],[.18,.12],[0,.2],[-.18,.12]],k,'x+',0,sh*.25)}
+ return merge(P)}
+// goitered gazelle (shoulder about 0.75 m, faces +z; legs swing with manM like people: add an 'ph' attribute, see crowd())
+const gazelleG=(()=>{const c='#b98a58',w='#efe6d6',dk='#4a3526',P=[];for(const[x,z,l]of[[-.1,.32,1],[.1,.32,-1],[-.1,-.3,-1],[.1,-.3,1]])P.push([cyl(.035,.022,.66,x,.36,z,6),c,l],[cyl(.024,.02,.06,x,.02,z,5),dk,l]);
+ P.push([new T.SphereGeometry(.2,14,10).scale(.8,.9,2.2).translate(0,.76,0),c],[new T.SphereGeometry(.17,12,8).scale(.78,.5,2).translate(0,.66,0),w],[new T.BoxGeometry(.012,.05,.6).translate(.16,.72,0),dk],[new T.BoxGeometry(.012,.05,.6).translate(-.16,.72,0),dk],
+  [cyl(.05,.08,.42,0,0,0,7).rotateX(.55).translate(0,.98,.42),c],[new T.SphereGeometry(.07,10,8).scale(1,1,2).rotateX(.4).translate(0,1.17,.56),c],[new T.SphereGeometry(.04,8,6).translate(0,1.12,.68),dk],
+  [new T.ConeGeometry(.02,.34,5).rotateX(-.45).translate(-.04,1.36,.48),dk],[new T.ConeGeometry(.02,.34,5).rotateX(-.45).translate(.04,1.36,.48),dk],[new T.ConeGeometry(.025,.12,4).rotateZ(.9).translate(-.08,1.24,.5),c],[new T.ConeGeometry(.025,.12,4).rotateZ(-.9).translate(.08,1.24,.5),c],[cyl(.025,.012,.16,0,.8,-.46,5).rotateX(-.3),dk]);return merge(P)})();
+// clump of wild wheat, about 0.9 m tall (seven stalks with ears). Instance it with vcM: inst(wheatG,vcM,list)
+const wheatG=(()=>{const P=[];for(let i=0;i<7;i++){const a=i*2.4,r=i?.07+.03*hash(i,7):0,x=Math.cos(a)*r,z=Math.sin(a)*r,h=.7+.22*hash(i,8),lean=(hash(i,9)-.5)*.3;P.push([cyl(.006,.009,h,0,h/2,0,3).rotateZ(lean).translate(x,0,z),'#b79a52'],[new T.BoxGeometry(.025,.13,.018).rotateZ(lean).translate(x-Math.sin(lean)*h,h+.05,z),'#d8b866'],[new T.BoxGeometry(.06,.006,.012).rotateZ(.6).translate(x-Math.sin(lean)*h,h+.1,z),'#e2c77a'])}return merge(P)})();

@@ -1,0 +1,15 @@
+{
+"slug": "gobekli-tepe-older-than-farming",
+"voice": {"speaker": 6, "speed": 1.03},
+"lines": [
+{"id": "hook", "text": "This temple is older than farming.", "gap": 0.35},
+{"id": "site", "text": "{Göbekli Tepe|Gerbeklee Teppeh}, in southeast Turkey. Its stone pillars stand up to {5.5|five and a half} metres tall, and weigh more than ten tonnes.", "gap": 0.35},
+{"id": "carve", "text": "Foxes, boars, snakes and vultures crawl across them. The biggest have arms, hands and belts, like giant people.", "gap": 0.35},
+{"id": "who", "text": "But the builders had no metal, no wheels, no writing. They were hunter gatherers.", "gap": 0.35},
+{"id": "count", "text": "So how old is it? The Colosseum is about {2,000|two thousand} years old. The Great Pyramid, about {4,500|forty five hundred}. Stonehenge, about {5,000|five thousand}.", "gap": 0.3},
+{"id": "gob", "text": "This hill? About {11,600|eleven thousand six hundred} years.", "gap": 0.35},
+{"id": "farm", "text": "That's more than six thousand years before Stonehenge. Some think feeding its builders helped start farming. That's still debated.", "gap": 0.35},
+{"id": "buried", "text": "Then, for reasons still argued over, it was buried. It stayed hidden until the {1990s|nineteen nineties}.", "gap": 0.35},
+{"id": "end", "text": "So what else is still waiting under the hills?", "gap": 0.6}
+]
+}
