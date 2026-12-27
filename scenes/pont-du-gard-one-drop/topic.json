@@ -1,0 +1,54 @@
+{
+"slug": "pont-du-gard-one-drop",
+"voice": {
+"speaker": 6,
+"speed": 1.03
+},
+"lines": [
+{
+"id": "hook",
+"text": "This Roman bridge drops just {2.5|two and a half} centimetres, end to end.",
+"gap": 0.35
+},
+{
+"id": "what",
+"text": "The Pont du Gard, in southern France. Almost two thousand years old, {49|forty nine} metres high, built without mortar.",
+"gap": 0.35
+},
+{
+"id": "why",
+"text": "It's not a road. On top runs a covered water channel. Let's follow one drop, from its spring.",
+"gap": 0.3
+},
+{
+"id": "spring",
+"text": "Near {Uzès|ooh zez}, the water starts sliding downhill, so gently you could never see the slope.",
+"gap": 0.3
+},
+{
+"id": "hills",
+"text": "It winds around the hills for about {25|twenty five} kilometres, and then, the bridge.",
+"gap": 0.3
+},
+{
+"id": "cross",
+"text": "Blocks of up to six tonnes, held up by their own weight.",
+"gap": 0.35
+},
+{
+"id": "fall",
+"text": "From the spring to the city, the whole aqueduct falls only about {17|seventeen} metres.",
+"gap": 0.35
+},
+{
+"id": "arrive",
+"text": "After about {50|fifty} kilometres and {27|twenty seven} hours, it reaches {Nîmes|neem} and pours into a round basin. Ten pipes carry it to fountains, baths and homes.",
+"gap": 0.35
+},
+{
+"id": "end",
+"text": "Up to forty thousand tonnes of water a day, moved by gravity alone. Will anything we build today work in two thousand years?",
+"gap": 0.6
+}
+]
+}
