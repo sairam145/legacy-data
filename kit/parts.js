@@ -180,3 +180,30 @@ const gazelleG=(()=>{const c='#b98a58',w='#efe6d6',dk='#4a3526',P=[];for(const[x
   [new T.ConeGeometry(.02,.34,5).rotateX(-.45).translate(-.04,1.36,.48),dk],[new T.ConeGeometry(.02,.34,5).rotateX(-.45).translate(.04,1.36,.48),dk],[new T.ConeGeometry(.025,.12,4).rotateZ(.9).translate(-.08,1.24,.5),c],[new T.ConeGeometry(.025,.12,4).rotateZ(-.9).translate(.08,1.24,.5),c],[cyl(.025,.012,.16,0,.8,-.46,5).rotateX(-.3),dk]);return merge(P)})();
 // clump of wild wheat, about 0.9 m tall (seven stalks with ears). Instance it with vcM: inst(wheatG,vcM,list)
 const wheatG=(()=>{const P=[];for(let i=0;i<7;i++){const a=i*2.4,r=i?.07+.03*hash(i,7):0,x=Math.cos(a)*r,z=Math.sin(a)*r,h=.7+.22*hash(i,8),lean=(hash(i,9)-.5)*.3;P.push([cyl(.006,.009,h,0,h/2,0,3).rotateZ(lean).translate(x,0,z),'#b79a52'],[new T.BoxGeometry(.025,.13,.018).rotateZ(lean).translate(x-Math.sin(lean)*h,h+.05,z),'#d8b866'],[new T.BoxGeometry(.06,.006,.012).rotateZ(.6).translate(x-Math.sin(lean)*h,h+.1,z),'#e2c77a'])}return merge(P)})();
+// ---------- made for pont-du-gard-one-drop ----------
+// one tier of an arched bridge or aqueduct: wall from x0 to x1 with n equal arches, base yb, arch springing ys, top yt, piers 'pier' wide,
+// 'depth' thick (centred on z = 0). Returns the mesh (move/rotate it). Pont du Gard: archWall(-71,71,6,-4,11,22,5.8,6.4,m) etc.
+function archWall(x0,x1,n,yb,ys,yt,pier,depth,m){const s=new T.Shape();s.moveTo(x0,yb);const sp=(x1-x0)/n;
+ for(let i=0;i<n;i++){const L=x0+i*sp+pier/2,R=x0+(i+1)*sp-pier/2,c=(L+R)/2,r=(R-L)/2;s.lineTo(L,yb);s.lineTo(L,ys);for(let k=1;k<16;k++){const a=Math.PI-k/16*Math.PI;s.lineTo(c+r*Math.cos(a),ys+r*Math.sin(a))}s.lineTo(R,ys);s.lineTo(R,yb)}
+ s.lineTo(x1,yb);s.lineTo(x1,yt);s.lineTo(x0,yt);const g=new T.ExtrudeGeometry(s,{depth,bevelEnabled:false,curveSegments:1});g.translate(0,0,-depth/2);g.computeVertexNormals();return mesh(g,m)}
+// thin round rod from point a to point b (pipes, poles). r = radius
+function rod(a,b,r,m,seg=8){const d=new T.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]),l=d.length();const g=new T.CylinderGeometry(r,r,l,seg);g.rotateX(Math.PI/2);const k=mesh(g,m,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);k.lookAt(b[0],b[1],b[2]);return k}
+// Roman castellum divisorium (water distribution basin, like the one at Nîmes): round basin 5.5 m across and 1 m deep, the aqueduct
+// channel enters from -x through a 1.2 m gap, ten 40 cm outlets in the wall facing +x feed lead pipes. G = level of the paving around it.
+// Returns {water: y of the water surface, holes: [[x,y,z,angle]] outlet centres on the outer wall}
+function castellum(cx,cz,G,stone){const gap=.52;const pr=[[2.75,-1.02],[2.75,.38],[2.9,.45],[3.4,.45],[3.5,.38],[3.5,-1.8]].map(p=>new T.Vector2(p[0],p[1]));
+ const g=new T.LatheGeometry(pr,64,-Math.PI/2+gap/2,Math.PI*2-gap);mesh(g,stone,cx,G,cz).material.side=T.DoubleSide;
+ mesh(new T.CircleGeometry(2.76,40).rotateX(-Math.PI/2),LM('#9a8a70'),cx,G-1.0,cz);
+ // paving and a low parapet with an opening to the east, where the pipes leave
+ const P=[];for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const x=i*1.9,z=j*1.9;if(Math.hypot(x,z)<3.6||(x>2&&Math.abs(z)<4.4))continue;P.push([cx+x,G-.12,cz+z,1.86,.26,1.86,0])}
+ inst(box,stone,P,(i)=>CO.setRGB(.86+.1*hash(i,3),.8+.08*hash(i,3),.66+.06*hash(i,4)));
+ const W=[];for(const s of[-1,1])W.push([cx-.6,G+.45,cz+s*6.6,13.2,.9,.5,0]);W.push([cx-6.9,G+.45,cz-3.7,.5,.9,5.8,0],[cx-6.9,G+.45,cz+3.7,.5,.9,5.8,0]);inst(box,stone,W);
+ const holes=[];const dk=new T.MeshBasicMaterial({color:'#15110d'});for(let k=0;k<10;k++){const a=(k-4.5)*.13;holes.push([cx+3.5*Math.cos(a),G-.72,cz+3.5*Math.sin(a),a]);
+  const h=mesh(new T.CircleGeometry(.2,14),dk,cx+2.74*Math.cos(a),G-.72,cz+2.74*Math.sin(a));h.lookAt(cx,G-.72,cz)}
+ return{water:G-.3,holes}}
+// Roman baths: plastered hall with a domed hot room, an apse and tiled roofs (about 30 x 18 m, 15 m to the dome top), long side along x
+function bathhouse(x,z,y){const pl=LM('#e7d9bd'),tl=LM('#a8502e'),dk=LM('#2a211a');sc(mesh(box,pl,x,y+4,z),30,8.6,18);sc(mesh(prism(),tl,x-5,y+9,z),20,2,19);
+ mesh(cyl(6.6,6.6,3,0,0,0,24),pl,x+8,y+9.6,z);mesh(new T.SphereGeometry(6.4,24,12,0,6.3,0,1.57),LM('#cfc3aa'),x+8,y+11,z);mesh(cyl(1,1,.6,0,0,0,12),pl,x+8,y+17.3,z);
+ const ap=mesh(new T.CylinderGeometry(5,5,7,20,1,false,0,Math.PI),pl,x+15,y+3.5,z);mesh(new T.SphereGeometry(5,20,8,0,Math.PI,0,1.57),tl,x+15,y+7,z).rotation.y=Math.PI/2;
+ const L2=[];for(let i=0;i<7;i++)for(const s of[-1,1])L2.push([x-12+i*4,y+5.5,z+s*9.05,1.4,2.6,.15,0]);inst(new T.BoxGeometry(1,1,1),dk,L2);
+ for(let i=0;i<5;i++)sc(mesh(cyl(.35,.4,1,0,.5,0,10),pl,x-13+i*3,y,z+11),1,5.2,1);sc(mesh(box,tl,x-7,y+5.6,z+11),15,.5,3.2)}
