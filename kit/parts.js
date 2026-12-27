@@ -207,3 +207,48 @@ function bathhouse(x,z,y){const pl=LM('#e7d9bd'),tl=LM('#a8502e'),dk=LM('#2a211a
  const ap=mesh(new T.CylinderGeometry(5,5,7,20,1,false,0,Math.PI),pl,x+15,y+3.5,z);mesh(new T.SphereGeometry(5,20,8,0,Math.PI,0,1.57),tl,x+15,y+7,z).rotation.y=Math.PI/2;
  const L2=[];for(let i=0;i<7;i++)for(const s of[-1,1])L2.push([x-12+i*4,y+5.5,z+s*9.05,1.4,2.6,.15,0]);inst(new T.BoxGeometry(1,1,1),dk,L2);
  for(let i=0;i<5;i++)sc(mesh(cyl(.35,.4,1,0,.5,0,10),pl,x-13+i*3,y,z+11),1,5.2,1);sc(mesh(box,tl,x-7,y+5.6,z+11),15,.5,3.2)}
+// ---------- made for great-wall-whole-story ----------
+// hip roof with a ridge: w along x, d along z, h tall, eaves overhang o, base centre at x,y,z. Returns parts for merge([...]): merge([...hipRoof(10,6,3)])
+function hipRoof(w,d,h,o=1.2,x=0,y=0,z=0){const W=w/2+o,D=d/2+o,r=Math.max(0,W-D);const P=[[-W,0,-D],[W,0,-D],[W,0,D],[-W,0,D],[-r,h,0],[r,h,0]];const F=[[0,4,5],[0,5,1],[1,5,2],[2,5,4],[2,4,3],[3,4,0]];const a=[];
+ for(const f of F)for(const i of f)a.push(...P[i]);const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(a),3));g.computeVertexNormals();
+ const e=new T.BoxGeometry(2*W+.4,.35,2*D+.4).translate(0,-.1,0);return[[g.translate(x,y,z),'#3b3d42'],[e.translate(x,y,z),'#2c2d31']]}
+// horse with rider (faces +z, hooves at y=0, about 2.5 m to the rider's head). Legs swing like people (limb attribute): use it with crowd() or army()
+const horseG=((coat='#6b4a2e',cloth='#5a3424')=>{const P=[],dk='#2a1d14';
+ for(const[x,z,l]of[[-.2,.62,1],[.2,.62,-1],[-.2,-.62,-1],[.2,-.62,1]])P.push([cyl(.08,.055,1.02,x,.52,z,7),coat,l],[cyl(.065,.07,.1,x,.04,z,7),dk,l]);
+ P.push([new T.SphereGeometry(.45,14,10).scale(.78,.8,1.75).translate(0,1.22,0),coat],[cyl(.17,.26,.8,0,0,0,9).rotateX(.75).translate(0,1.55,.72),coat],[new T.SphereGeometry(.17,10,8).scale(.8,.9,1.9).rotateX(.6).translate(0,1.86,1.08),coat],
+  [new T.BoxGeometry(.06,.5,.55).rotateX(.75).translate(0,1.72,.68),dk],[cyl(.07,.03,.75,0,1.0,-.85,6).rotateX(.35),dk],[new T.ConeGeometry(.05,.18,4).translate(-.07,2.08,.92),coat],[new T.ConeGeometry(.05,.18,4).translate(.07,2.08,.92),coat],
+  [new T.BoxGeometry(.7,.12,.8).translate(0,1.58,-.05),'#4a3020'],
+  [cyl(.19,.23,.62,0,1.98,-.08,9),cloth],[cyl(.075,.065,.66,-.3,1.48,-.02,6).rotateZ(.35).translate(-.48,.5,0),cloth],[cyl(.075,.065,.66,.3,1.48,-.02,6).rotateZ(-.35).translate(.48,.5,0),cloth],
+  [cyl(.055,.05,.5,-.24,2.02,.15,6).rotateX(-1.0).translate(0,.1,-.05),cloth],[cyl(.055,.05,.5,.24,2.02,.15,6).rotateX(-1.0).translate(0,.1,-.05),cloth],
+  [new T.SphereGeometry(.13,10,8).translate(0,2.44,-.06),skin],[new T.ConeGeometry(.19,.24,10).translate(0,2.6,-.06),'#3a2a1c']);return merge(P)})();
+// Ming brick watchtower (merged geometry, colours per vertex). Origin = centre of the wall walkway; the wall runs along z. 11 x 11 m, rises 8.6 m above the walkway
+// and 7.5 m below it into the wall. roof=true adds a small roofed room on top. Use with a brick material that has vertexColors.
+function watchtowerG(roof=false,ruin=0){const P=[],B='#bdb7ad',D='#1d1a17',H=ruin?8.6-ruin:8.6;P.push([new T.BoxGeometry(11,H+7.5,11).translate(0,(H-7.5)/2,0),B],[new T.BoxGeometry(11.6,.4,11.6).translate(0,H-.2,0),'#a9a399']);
+ for(let f=0;f<4;f++){const a=f*Math.PI/2;for(const u of[-3.2,0,3.2]){if(ruin&&u>0)continue;const isDoor=(f%2==0)&&u==0;const w=isDoor?1.5:1,h=isDoor?2.5:1.7,y=isDoor?1.25:3.6;
+  P.push([new T.BoxGeometry(w,h,.3).translate(u,y,5.42).rotateY(a),D],[new T.CylinderGeometry(w/2,w/2,.3,10,1,false,0,Math.PI).rotateX(Math.PI/2).rotateZ(Math.PI/2).translate(u,y+h/2,5.42).rotateY(a),D])}
+  if(!ruin)for(let k=-5;k<=5;k+=2)P.push([new T.BoxGeometry(1.1,1.3,.55).translate(k,H+.6,5.25).rotateY(a),B])}
+ if(roof&&!ruin){P.push([new T.BoxGeometry(4.5,2.6,4.5).translate(0,H+1.3,0),'#a8392c'],...hipRoof(4.5,4.5,1.8,.8,0,H+2.6,0))}
+ return merge(P)}
+// Ming gate tower over a pass (like Shanhai Pass): brick platform 30 x 16 x 13 m with an arched tunnel along z, two-storey hall with red columns and hip roofs.
+// Returns {g,doors:[left,right]}: groups to swing open (rotation.y). Gate faces -z (outside). Use: const G=gateTower(x,y,z,ry,brickMaterial)
+function gateTower(x,y,z,ry,bm){const g=new T.Group();g.position.set(x,y,z);g.rotation.y=ry;S.add(g);const B='#c2bcb2',D='#141210',RD='#9a2d22',P=[];
+ for(const s of[-1,1])P.push([new T.BoxGeometry(12.5,13,16).translate(s*8.75,6.5,0),B]);P.push([new T.BoxGeometry(5,4.2,16).translate(0,10.9,0),B]);
+ for(const s of[-1,1])P.push([new T.CylinderGeometry(2.5,2.5,16,14,1,true,0,Math.PI).rotateX(Math.PI/2).rotateZ(Math.PI/2).translate(0,6.3,0),D]);
+ for(const s of[-1,1])for(let k=-14;k<=14;k+=2.2)P.push([new T.BoxGeometry(1.2,1.3,.6).translate(k,13.65,s*7.7),B]);
+ const m=mesh(merge(P),bm,0,0,0,g);
+ const Q=[[new T.BoxGeometry(5,6.3,15.6).translate(0,3.15,0),D]];
+ Q.push([new T.BoxGeometry(22,.6,11).translate(0,13.3,0),'#8a8378'],[new T.BoxGeometry(19,6.5,8).translate(0,16.85,0),RD],...hipRoof(19,8,3.4,2.2,0,20.1,0),[new T.BoxGeometry(15,4.2,6).translate(0,22.3,0),RD],...hipRoof(15,6,3.6,2,0,24.4,0));
+ for(const s of[-1,1])for(let k=-8.5;k<=8.5;k+=2.4)Q.push([cyl(.28,.3,6.5,k,16.85,s*4.3,8),'#7a1f18']);
+ for(const s of[-1,1])for(let k=-7.2;k<=7.2;k+=2.4)Q.push([new T.BoxGeometry(1.2,1.6,.2).translate(k,17.5,s*4.05),'#2a1a14'],[new T.BoxGeometry(1,1.2,.2).translate(k*.95,22.4,s*3.05),'#2a1a14']);
+ Q.push([new T.BoxGeometry(4.2,1.3,.2).translate(0,21.6,-3.15),'#1d2a3a'],[new T.BoxGeometry(4.2,1.3,.2).translate(0,21.6,3.15),'#1d2a3a']);
+ mesh(merge(Q),new T.MeshLambertMaterial({vertexColors:true}),0,0,0,g);
+ const doors=[];for(const s of[-1,1]){const d=new T.Group();d.position.set(s*2.45,0,-7.9);g.add(d);const dm=mesh(new T.BoxGeometry(2.45,6,.25).translate(-s*1.22,3,0),LM('#5a2e1a'),0,0,0,d);const st=[];for(let i=0;i<5;i++)for(let j=0;j<6;j++)st.push([-s*(.3+i*.47),.6+j*.95,-.16,.12,.12,.06]);instIn(d,box,LM('#c9a24a',{emissive:'#3a2a08'}),st);doors.push(d)}
+ return{g,doors}}
+// Han dynasty beacon tower of rammed earth and reed layers: 8 m square at the base, 6 m at the top, 9 m tall, with a parapet and a ladder. Origin at ground centre.
+function beaconTowerG(){const P=[],E='#c9b08a';const tw=new T.CylinderGeometry(3*Math.SQRT2,4*Math.SQRT2,9,4,1).rotateY(Math.PI/4).translate(0,4.5,0).toNonIndexed();tw.computeVertexNormals();P.push([tw,E]);
+ for(let f=0;f<4;f++){const a=f*Math.PI/2;P.push([new T.BoxGeometry(6,1.1,.45).translate(0,9.55,2.78).rotateY(a),E])}
+ P.push([new T.BoxGeometry(2.4,2,2.4).translate(-1.2,10,-1.2),'#b89c74'],[new T.BoxGeometry(.1,9.5,.5).rotateX(-.45).translate(0,4.6,5.7),'#5a4028']);for(let k=0;k<12;k++)P.push([new T.BoxGeometry(.6,.06,.06).translate(0,.5+k*.75,4.15+k*.33),'#5a4028']);return merge(P)}
+// brick kiln: domed clay mound 7 m across with a fire mouth facing +z and a chimney; stacks of fired bricks beside it. Origin at ground centre.
+function kilnG(){const P=[[new T.SphereGeometry(3.6,18,10,0,Math.PI*2,0,Math.PI/2).scale(1,.85,1),'#9a6a44'],[cyl(3.7,3.9,.8,0,.4,0,18),'#86593a'],[new T.BoxGeometry(1.3,1.3,.6).translate(0,.75,3.45),'#1a0f08'],[cyl(.5,.65,2.4,1.4,3.6,-1,8),'#7a5236']];
+ for(let s=0;s<3;s++)for(let i=0;i<4;i++)for(let j=0;j<5;j++)P.push([new T.BoxGeometry(.4,.1,.2).translate(5+s*1.4+(j%2)*.02,.06+i*.11+j*0,-1+j*.21+(i%2)*.05),i%2?'#8d8b86':'#9a9792']);
+ for(let s=0;s<3;s++)P.push([new T.BoxGeometry(1.2,.8,1.1).translate(5+s*1.4,.4,2.2),'#93908a']);return merge(P)}

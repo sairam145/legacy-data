@@ -1,0 +1,391 @@
+{
+ "slug": "great-wall-whole-story",
+ "format": "wide",
+ "voice": {
+  "speaker": 6,
+  "speed": 0.97
+ },
+ "overlay": "overlay-wide.js",
+ "lines": [
+  {
+   "id": "a1",
+   "text": "You have probably heard that the Great Wall of China is one wall, built by one emperor, that you can see from space. Not one of those is true.",
+   "gap": 0.75
+  },
+  {
+   "id": "a2",
+   "text": "It is not one wall. It is dozens of walls, built and rebuilt by different kingdoms and dynasties, over more than two thousand years.",
+   "gap": 0.75
+  },
+  {
+   "id": "a3",
+   "text": "The famous part, the stone and brick snaking over these mountains near Beijing, is not from the First Emperor at all. It is more than {1,700|seventeen hundred} years younger.",
+   "gap": 0.75
+  },
+  {
+   "id": "a4",
+   "text": "And when the wall finally faced its biggest test, it was not broken down by an army. Someone simply opened the gate.",
+   "gap": 0.75
+  },
+  {
+   "id": "a5",
+   "text": "And the real length? A survey that took five years found it is far longer than anyone had thought. More than half the way around the Earth.",
+   "gap": 0.75
+  },
+  {
+   "id": "a6",
+   "text": "So let's walk it. From the first walls of pounded earth, to the desert, to the mountains, to the sea, and find out what is real and what is legend.",
+   "gap": 0.75
+  },
+  {
+   "id": "a7",
+   "text": "This is the whole story of the Great Wall of China.",
+   "gap": 0.75
+  },
+  {
+   "id": "b1",
+   "text": "Let's start with the most famous claim of all. That the Great Wall is the only human-made thing you can see from space.",
+   "gap": 0.75
+  },
+  {
+   "id": "b2",
+   "text": "The idea is older than spaceflight. In {1932|nineteen thirty-two}, a famous newspaper cartoon claimed the wall would be visible to the human eye even from the Moon.",
+   "gap": 0.75
+  },
+  {
+   "id": "b3",
+   "text": "Now think about the size. Up here on the wall, the walkway is about six metres wide. Wide enough for five horses side by side.",
+   "gap": 0.75
+  },
+  {
+   "id": "b4",
+   "text": "Now rise. At one kilometre up, the wall is still easy to follow. It is a thin grey line along the ridge.",
+   "gap": 0.75
+  },
+  {
+   "id": "b5",
+   "text": "At ten kilometres, the height of a passenger jet, it is already hard to find. It has the same colour as the rocks and the soil around it.",
+   "gap": 0.75
+  },
+  {
+   "id": "b6",
+   "text": "The space station flies about four hundred kilometres up. From there, spotting the wall is like trying to see a single human hair from about five metres away.",
+   "gap": 0.75
+  },
+  {
+   "id": "b7",
+   "text": "China's own first astronaut came back from orbit in {2003|two thousand and three} and said he had not seen it. Roads, airports and cities are much easier to spot. So, myth number one is gone.",
+   "gap": 0.75
+  },
+  {
+   "id": "c1",
+   "text": "Now, myth number two. One wall. To see why that is wrong, we have to go back about two thousand seven hundred years, before China was one country.",
+   "gap": 0.75
+  },
+  {
+   "id": "c2",
+   "text": "In the seventh century BC, this land was split into rival kingdoms. They fought each other for centuries, and they built walls against each other.",
+   "gap": 0.75
+  },
+  {
+   "id": "c3",
+   "text": "One of the earliest was built by the state of Chu, in the south. Others followed in the north, against each other and against the horse riders of the steppe.",
+   "gap": 0.75
+  },
+  {
+   "id": "c4",
+   "text": "These walls were not made of stone. They were made of earth. Workers built a long wooden frame, poured in soil, and pounded it hard with heavy wooden rammers.",
+   "gap": 0.75
+  },
+  {
+   "id": "c5",
+   "text": "One thin layer, pounded flat. Then another, and another. Then the frame was lifted up, and the work started again on top.",
+   "gap": 0.75
+  },
+  {
+   "id": "c6",
+   "text": "It sounds simple, but rammed earth can last for thousands of years. Some of these walls are still standing today, worn down into long, low hills.",
+   "gap": 0.75
+  },
+  {
+   "id": "c7",
+   "text": "Look closely at an old cut and you can still see the layers, like the pages of a book, each one the work of tired hands.",
+   "gap": 0.75
+  },
+  {
+   "id": "c8",
+   "text": "For hundreds of years, many walls like this crossed the land. Then one kingdom swallowed all the others.",
+   "gap": 0.75
+  },
+  {
+   "id": "d1",
+   "text": "In {221|two twenty-one} BC, the king of Qin conquered the last of his rivals. He took a new title, the First Emperor, and China was united for the first time.",
+   "gap": 0.75
+  },
+  {
+   "id": "d2",
+   "text": "He ordered many of the walls between the old kingdoms torn down. They were no use anymore. But in the north, the danger was still there.",
+   "gap": 0.75
+  },
+  {
+   "id": "d3",
+   "text": "The Xiongnu, horse riders from the steppe, could raid the farms and towns along the border, and then vanish back into the grasslands.",
+   "gap": 0.75
+  },
+  {
+   "id": "d4",
+   "text": "So the emperor sent his general, Meng Tian, north with an army of three hundred thousand men. He pushed the Xiongnu back, and began to join the old northern walls into one long line.",
+   "gap": 0.75
+  },
+  {
+   "id": "d5",
+   "text": "Soldiers, convicts and farmers did the work, far from home, in burning summers and freezing winters. Many never came back.",
+   "gap": 0.75
+  },
+  {
+   "id": "d6",
+   "text": "You may have heard that the bodies of workers were buried inside the wall. That makes it sound like the longest grave on Earth. But no bodies have ever been found inside it. Workers who died were buried nearby, in the ground.",
+   "gap": 0.75
+  },
+  {
+   "id": "d7",
+   "text": "The First Emperor's wall was mostly rammed earth too. Very little of it survives, and most of it lies far to the north of the stone wall that tourists walk on today.",
+   "gap": 0.75
+  },
+  {
+   "id": "d8",
+   "text": "And his empire did not last. The Qin dynasty fell only fifteen years after it began. But the idea of a wall in the north lived on.",
+   "gap": 0.75
+  },
+  {
+   "id": "e1",
+   "text": "The next dynasty, the Han, pushed the wall much further west. Out of the green hills, and into the desert.",
+   "gap": 0.75
+  },
+  {
+   "id": "e2",
+   "text": "Here, they were protecting something new. A road for trade that would later be called the Silk Road, running west through a long, narrow corridor of land.",
+   "gap": 0.75
+  },
+  {
+   "id": "e3",
+   "text": "But in the desert there is almost no good soil to pound, and almost no wood. So the builders used what they could find.",
+   "gap": 0.75
+  },
+  {
+   "id": "e4",
+   "text": "They laid a layer of reeds and willow branches. Then a layer of sand and gravel, about as thick as your forearm is long. Then reeds again. Over and over.",
+   "gap": 0.75
+  },
+  {
+   "id": "e5",
+   "text": "Salty water helped to bind it all together. And it worked. More than two thousand years later, parts of this wall are still standing in the desert.",
+   "gap": 0.75
+  },
+  {
+   "id": "e6",
+   "text": "Along the wall stood beacon towers, every few kilometres. If raiders were spotted, the guards lit a signal. Smoke by day. Fire by night.",
+   "gap": 0.75
+  },
+  {
+   "id": "e7",
+   "text": "From tower to tower, the warning could race across the desert much faster than any horse.",
+   "gap": 0.75
+  },
+  {
+   "id": "e8",
+   "text": "After the Han, other dynasties built their own walls, or repaired old ones, or let them crumble. The wall was never finished. It was rebuilt again and again.",
+   "gap": 0.75
+  },
+  {
+   "id": "f1",
+   "text": "Now jump forward more than a thousand years, to the dynasty that built the wall most of us picture today. The Ming.",
+   "gap": 0.75
+  },
+  {
+   "id": "f2",
+   "text": "The Ming took power in {1368|thirteen sixty-eight}, after driving out the Mongol rulers of China. But the Mongols were still a danger, just beyond the northern border.",
+   "gap": 0.75
+  },
+  {
+   "id": "f3",
+   "text": "In {1449|fourteen forty-nine}, a Ming emperor led a huge army north to fight them. At a place called Tumu, his army was crushed, and the emperor himself was captured.",
+   "gap": 0.75
+  },
+  {
+   "id": "f4",
+   "text": "It was a shock that changed everything. Over the next two centuries, the Ming poured money and workers into the wall like never before.",
+   "gap": 0.75
+  },
+  {
+   "id": "f5",
+   "text": "This time, the wall was built to last. A core of earth and rubble, covered with cut stone at the bottom and fired bricks above.",
+   "gap": 0.75
+  },
+  {
+   "id": "f6",
+   "text": "Millions of bricks were baked in kilns built close to the wall. Some of them were even stamped with the name of the place that made them.",
+   "gap": 0.75
+  },
+  {
+   "id": "f7",
+   "text": "And the mortar holding them together had a secret ingredient, used in Chinese buildings for about fifteen hundred years. Sticky rice.",
+   "gap": 0.75
+  },
+  {
+   "id": "f8",
+   "text": "Scientists found that a starch from the rice, mixed with lime, makes the mortar stronger and more resistant to water. City walls and tombs were built with it. Whether all of the Great Wall used it is still debated.",
+   "gap": 0.75
+  },
+  {
+   "id": "f9",
+   "text": "At Badaling, near Beijing, the section built in {1505|fifteen oh five} is about eight metres high, and nearly six metres wide on top.",
+   "gap": 0.75
+  },
+  {
+   "id": "g1",
+   "text": "The wall was not just a barrier. It was a road and a warning system, with thousands of towers along its length.",
+   "gap": 0.75
+  },
+  {
+   "id": "g2",
+   "text": "Soldiers lived in the towers. They slept, cooked and kept watch here, sometimes for months at a time, looking north.",
+   "gap": 0.75
+  },
+  {
+   "id": "g3",
+   "text": "Through narrow windows, archers and gunners could fire at anyone trying to climb the wall below.",
+   "gap": 0.75
+  },
+  {
+   "id": "g4",
+   "text": "And on top, they kept piles of fuel ready, for the most important job of all. The signal.",
+   "gap": 0.75
+  },
+  {
+   "id": "g5",
+   "text": "By the Ming, there was a code. One column of smoke and one cannon shot meant about a hundred enemies. More smoke and more shots meant a bigger army.",
+   "gap": 0.75
+  },
+  {
+   "id": "g6",
+   "text": "Old books call these signals wolf smoke. Some say the guards burned wolf dung to make the smoke rise straight. Whether they really did is still debated.",
+   "gap": 0.75
+  },
+  {
+   "id": "g7",
+   "text": "Watch it travel. Tower to tower, hill to hill, the warning moves along the ridge, faster than any rider.",
+   "gap": 0.75
+  },
+  {
+   "id": "h1",
+   "text": "So, did the wall work? Against small raids, often it did. It slowed riders down, and gave the army time to gather.",
+   "gap": 0.75
+  },
+  {
+   "id": "h2",
+   "text": "But a wall is only as strong as the people guarding it. And in {1644|sixteen forty-four}, the Ming dynasty collapsed, not from the north, but from inside.",
+   "gap": 0.75
+  },
+  {
+   "id": "h3",
+   "text": "A rebel army marched into Beijing. The last Ming emperor died, and the capital fell.",
+   "gap": 0.75
+  },
+  {
+   "id": "h4",
+   "text": "Out at the eastern end of the wall, where it meets the sea, stood the strongest fortress on the whole line. Shanhai Pass.",
+   "gap": 0.75
+  },
+  {
+   "id": "h5",
+   "text": "Its general, Wu Sangui, now had rebels behind him, and a Manchu army in front of him, outside the wall.",
+   "gap": 0.75
+  },
+  {
+   "id": "h6",
+   "text": "He made his choice. He made a deal with the Manchus, and he opened the gate.",
+   "gap": 0.75
+  },
+  {
+   "id": "h7",
+   "text": "Together they beat the rebels in a great battle near the pass. Then the Manchus marched on to Beijing, and took the throne for themselves.",
+   "gap": 0.75
+  },
+  {
+   "id": "h8",
+   "text": "Their dynasty, the Qing, would rule China for more than two and a half centuries. The greatest wall ever built did not fall. It was opened from the inside.",
+   "gap": 0.75
+  },
+  {
+   "id": "i1",
+   "text": "After that, the wall slowly lost its purpose. The new rulers came from beyond it, so there was nothing left to keep out.",
+   "gap": 0.75
+  },
+  {
+   "id": "i2",
+   "text": "For centuries, nobody really knew how long the whole thing was. Older guesses were often around six thousand kilometres.",
+   "gap": 0.75
+  },
+  {
+   "id": "i3",
+   "text": "Then China began a survey. Teams measured the walls on foot, with maps and satellite images, across fifteen provinces and regions.",
+   "gap": 0.75
+  },
+  {
+   "id": "i4",
+   "text": "A first count of the Ming wall alone came to about {8,850|eight thousand eight hundred and fifty} kilometres.",
+   "gap": 0.75
+  },
+  {
+   "id": "i5",
+   "text": "But the Ming wall was only one layer of the story. The teams kept adding the older walls, the trenches, the forts and the towers of every dynasty.",
+   "gap": 0.75
+  },
+  {
+   "id": "i6",
+   "text": "In {2012|twenty twelve}, after five years, the result was announced. {43,721|Forty-three thousand, seven hundred and twenty-one} sites.",
+   "gap": 0.75
+  },
+  {
+   "id": "i7",
+   "text": "And a total length of {21,196|twenty-one thousand, one hundred and ninety-six} kilometres.",
+   "gap": 0.75
+  },
+  {
+   "id": "i8",
+   "text": "That is more than half the way around the Earth. Not one wall, but a whole network of them, spread across the north of China.",
+   "gap": 0.75
+  },
+  {
+   "id": "j1",
+   "text": "And today, the wall is disappearing. Wind and rain wear down the earth walls. Villagers once took the bricks to build houses.",
+   "gap": 0.75
+  },
+  {
+   "id": "j2",
+   "text": "One count found that only about eight percent of the Ming wall is still in good condition. Around {1,960|one thousand nine hundred and sixty} kilometres of it have vanished completely.",
+   "gap": 0.75
+  },
+  {
+   "id": "j3",
+   "text": "Some famous parts have been rebuilt and are visited by millions of people every year. Others are wild ruins on lonely mountain ridges.",
+   "gap": 0.75
+  },
+  {
+   "id": "j4",
+   "text": "So, it is not one wall. You cannot see it from space. And it did not stop the invaders who finally took China.",
+   "gap": 0.75
+  },
+  {
+   "id": "j5",
+   "text": "But for more than two thousand years, people kept building it, layer by layer, brick by brick, across mountains, deserts and down to the sea.",
+   "gap": 0.75
+  },
+  {
+   "id": "j6",
+   "text": "Which part would you walk first? The desert wall of reeds and sand, or the brick dragon on the mountains?",
+   "gap": 0.75
+  }
+ ]
+}
