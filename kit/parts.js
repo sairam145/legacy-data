@@ -285,52 +285,23 @@ const towerG=(()=>{const P=[[cyl(9,9.6,2.4,0,1.2,0,32),'#cdb892'],[cyl(7,7.3,15,
 const amphoraG=(()=>{const pts=[[0,0],[.08,.05],[.16,.25],[.2,.55],[.19,.85],[.12,.98],[.07,1.02],[.08,1.1],[0,1.1]].map(([r,y])=>new T.Vector2(r,y));return merge([[new T.LatheGeometry(pts,10),'#c27a4c'],[new T.TorusGeometry(.07,.025,5,8,Math.PI).translate(.13,.95,0),'#b06a40']])})();
 // chain link geometry (about 0.5 m long) for harbour chains: instance it along a catenary
 const linkG=new T.TorusGeometry(.2,.06,5,10).scale(1.3,1,1);
-// ---------- made for babylon-tower-real ----------
-// Etemenanki, Babylon's ziggurat, as the Esagila tablet describes it (estimates; the real height is debated): base 91 x 91 m, seven stages, about 90 m to the temple roof.
-// ZST = stages as [half width, bottom, top]; the temple (24 x 21 x 15 m, door facing +z) is the seventh. Central stair from the south (+z) climbs to 51 m, two side stairs along the
-// south face reach the first terrace (33 m). cut=true leaves a hole in the baked-brick skin of the east face (z 8..30, y 0..16) to show the mud-brick core. Foundations reach 6 m down.
-// Returns {g, st:[7 groups, bottom first: scale.y one to knock that stage down], stairs (group), light (PointLight in the temple room), ROOM:[x,y,z] centre of the temple room}
-const ZST=[[45.5,0,33],[39,33,51],[30,51,57],[25.5,57,63],[21,63,69],[16.5,69,75]];
-function ziggurat(brick,mud,blue,cut=true){
- const g=new T.Group();S.add(g);const st=[];const B=(p,m,x,y,z,sx,sy,sz)=>{const k=mesh(box,m,x,y,z,p);k.scale.set(sx,sy,sz);return k};
- const merlons=(p,h,y,gap)=>{const L=[];for(let f=0;f<4;f++){const a=f*Math.PI/2,n=Math.floor(2*h/2.1);for(let i=0;i<n;i++){const u=-h+(i+.5)*2*h/n;if(f==0&&Math.abs(u)<gap)continue;const d=h-.35;L.push([Math.sin(a)*d+Math.cos(a)*u,y+.45,Math.cos(a)*d-Math.sin(a)*u,2*h/n+.02,.9,.7,a]);if(i%2==0)L.push([Math.sin(a)*d+Math.cos(a)*u,y+1.25,Math.cos(a)*d-Math.sin(a)*u,1.1,.7,.6,a])}}instIn(p,box,brick,L)};
- ZST.forEach(([h,y0,y1],k)=>{const p=new T.Group();p.position.y=y0;g.add(p);st.push(p);const b=k==0?-6:-.5,H=y1-y0;
-  if(k==0&&cut){B(p,mud,0,(b+H)/2,0,87,H-b,87);B(p,brick,0,(b+H)/2,-44.5,91,H-b,2);B(p,brick,0,(b+H)/2,44.5,91,H-b,2);B(p,brick,-44.5,(b+H)/2,0,2,H-b,87);
-   B(p,brick,44.5,(b+H)/2,-17.75,2,H-b,51.5);B(p,brick,44.5,(b+H)/2,36.75,2,H-b,13.5);B(p,brick,44.5,24.5,19,2,17,22);B(p,brick,44.5,-3,19,2,6,22);
-   const R=[];for(let i=0;i<46;i++){const e=hash(i,71);let y,z;if(e<.5){z=8+hash(i,72)*22;y=16-hash(i,73)*1.8}else{z=e<.75?8+hash(i,73)*1.6:30-hash(i,73)*1.6;y=hash(i,72)*16}const s=.6+hash(i,74)*.9;R.push([44.2+hash(i,75)*.7,y,z,s*1.4,s*.6,s,hash(i,76)*.4])}instIn(p,box,brick,R);
-   const M=[];for(let i=0;i<26;i++)M.push([47+hash(i,81)*6,.2,10+hash(i,82)*18,.5+hash(i,83)*.9,.3+hash(i,84)*.5,.5+hash(i,85)*.8,hash(i,86)*3]);instIn(p,box,mud,M)}
-  else B(p,brick,0,(b+H)/2,0,2*h,H-b,2*h);
-  // pilasters: buttresses every few metres on all four faces
-  const P=[],sp=k<2?4.6:3.6,th=k<2?.8:.5,w=k<2?1.7:1.2;for(let f=0;f<4;f++){const a=f*Math.PI/2,n=Math.floor(2*h/sp);for(let i=1;i<n;i++){const u=-h+i*2*h/n;if(k==0&&cut&&f==1&&u<-5&&u>-33)continue;P.push([Math.sin(a)*(h+th/2)+Math.cos(a)*u,(b+H-1.2)/2,Math.cos(a)*(h+th/2)-Math.sin(a)*u,w,H-b-1.2,th,a])}}instIn(p,box,brick,P);
-  merlons(p,h,H,k<2?6:3.2)});
- // stairs (they fall with the first stage)
- const sg=new T.Group();g.add(sg);const ST=[];const stp=(x0,z0,y0,x1,z1,y1,w,base)=>{const n=Math.round((y1-y0)/.42),dx=(x1-x0)/n,dz=(z1-z0)/n,ry=Math.abs(dx)>Math.abs(dz)?Math.PI/2:0;for(let i=0;i<n;i++){const top=y0+(i+1)*(y1-y0)/n;ST.push([x0+(i+.5)*dx,(top+base)/2,z0+(i+.5)*dz,w,top-base,Math.hypot(dx,dz)+.02,ry])}};
- stp(0,133,0,0,39,51,9.5,-6);for(const s of[-1,1])stp(s*63,49.75,0,s*10,49.75,33,8.5,-6);
- for(let k=2;k<6;k++){const[h,y0,y1]=ZST[k],run=k==2?6:4;stp(0,h+run,y0,0,h,y1,5,y0-1)}
- instIn(sg,box,brick,ST);
- const side=(pts,ax,o)=>{const sh=new T.Shape(pts.map(p=>new T.Vector2(p[0],p[1])));const q=new T.ExtrudeGeometry(sh,{depth:1.2,bevelEnabled:false});if(ax=='z')q.rotateY(Math.PI/2).translate(o,0,0);else q.translate(0,0,o);return mesh(q,brick,0,0,0,sg)};
- for(const s of[-1,1])side([[-133.6,-6],[-133.6,1.5],[-39,52.6],[-39,-6]],'z',s>0?4.75:-5.95);
- for(const s of[-1,1])side(s>0?[[63.6,-6],[63.6,1.5],[10,34.6],[10,-6]]:[[-10,-6],[-10,34.6],[-63.6,1.5],[-63.6,-6]],'x',54);
- // the temple on top, door facing +z
- const tp=new T.Group();tp.position.y=75;g.add(tp);st.push(tp);
- B(tp,brick,0,7.5,-9.5,24,15,2);B(tp,brick,-11,7.5,0,2,15,21);B(tp,brick,11,7.5,0,2,15,21);B(tp,brick,-6.6,7.5,9.5,8.8,15,2);B(tp,brick,6.6,7.5,9.5,8.8,15,2);B(tp,brick,0,11.25,9.5,4.4,7.5,2);
- B(tp,brick,0,14.6,0,24,.8,21);B(tp,blue,0,12.6,0,24.5,1.6,21.5);B(tp,LM('#d8b04a',{emissive:'#3a2a06'}),0,11.6,0,24.6,.3,21.6);
- {const P=[];for(let f=0;f<4;f++){const a=f*Math.PI/2,hx=f%2?10.5:12,ho=f%2?12:10.5;for(let i=1;i<8;i++){const u=-hx+i*2*hx/8;if(f==0&&Math.abs(u)<3.4)continue;P.push([Math.sin(a)*(ho+.3)+Math.cos(a)*u,5.8,Math.cos(a)*(ho+.3)-Math.sin(a)*u,.9,11.6,.6,a])}}instIn(tp,box,brick,P)}
- {const L=[];for(let f=0;f<4;f++){const a=f*Math.PI/2,hx=f%2?10.5:12,ho=f%2?12:10.5;for(let i=0;i<10;i++){const u=-hx+(i+.5)*2*hx/10;L.push([Math.sin(a)*(ho-.4)+Math.cos(a)*u,15.6,Math.cos(a)*(ho-.4)-Math.sin(a)*u,1.2,1.2,.7,a])}}instIn(tp,box,brick,L)}
- B(tp,LM('#6a5236'),0,.03,-1,20,.06,17);
- mesh(couchG,vcM,0,0,-2.6,tp);mesh(tableG,gold,1.9,0,.6,tp);
- const lt=new T.PointLight('#ffb766',90,22,1.2);lt.position.set(0,5,-1);tp.add(lt);
- for(const s of[-1,1]){mesh(cyl(.12,.25,1.6,0,.8,0,8),gold,s*3.4,0,-2.4,tp);const gl=new T.Sprite(new T.SpriteMaterial({map:glowT,color:'#ffb040',blending:T.AdditiveBlending,depthWrite:false,opacity:.9}));gl.position.set(s*3.4,1.9,-2.4);gl.scale.setScalar(1.3);tp.add(gl)}
- return {g,st,stairs:sg,light:lt,ROOM:[0,75,-1]}}
-// Herodotus's "great couch" for the god (faces +z, about 2.7 m long along x, 1.25 m to the headboard top): wooden frame on lion-paw legs, gold fittings, red mattress, purple cover
-const couchG=merge([...[-1,1].flatMap(a=>[-1,1].flatMap(b=>[[cyl(.08,.055,.56,a*1.18,.3,b*.44,8),'#4a2c18'],[new T.SphereGeometry(.09,8,6).scale(1,.6,1.3).translate(a*1.18,.05,b*.44+.03),'#d6a63a'],[cyl(.1,.1,.06,a*1.18,.58,b*.44,8),'#d6a63a']])),
- [new T.BoxGeometry(2.7,.16,1.04).translate(0,.64,0),'#5a3420'],[new T.BoxGeometry(2.74,.05,1.08).translate(0,.71,0),'#d6a63a'],[new T.BoxGeometry(2.56,.22,.94).translate(0,.84,0),'#9c2f2b'],
- [new T.BoxGeometry(1.3,.05,.98).translate(.55,.97,0),'#5b2f6e'],...[-1,1].map(s=>[new T.BoxGeometry(1.3,.42,.03).translate(.55,.77,s*.495),'#5b2f6e']),
- [new T.CylinderGeometry(.17,.17,.86,12).rotateX(Math.PI/2).translate(-1.02,1.06,0),'#e2bf63'],[new T.BoxGeometry(.12,.75,1.04).translate(-1.36,1.0,0),'#5a3420'],[new T.CylinderGeometry(.08,.08,1.06,10).rotateX(Math.PI/2).translate(-1.36,1.4,0),'#d6a63a'],
- [new T.BoxGeometry(.1,.3,1.04).translate(1.36,.84,0),'#5a3420']]);
-// small golden table with bowls and fruit (about 1.3 x 0.8 m, 0.8 m tall). Use mesh(tableG,gold,...)
-const tableG=merge([[new T.BoxGeometry(1.3,.06,.8).translate(0,.78,0),'#fff'],...[-1,1].flatMap(a=>[-1,1].map(b=>[cyl(.035,.05,.76,a*.56,.38,b*.32,7),'#fff'])),[new T.BoxGeometry(1.1,.04,.04).translate(0,.2,0),'#fff'],
- [new T.SphereGeometry(.17,12,6,0,6.3,Math.PI/2,Math.PI/2).translate(-.3,.98,0),'#fff'],[new T.SphereGeometry(.12,10,6,0,6.3,Math.PI/2,Math.PI/2).translate(.32,.93,.1),'#fff'],[cyl(.05,.07,.22,.35,.92,-.2,8),'#fff']]);
-// quffa: round river boat of woven reed sealed with bitumen, about 3.6 m across (waterline at y=0). mesh(guffaG,vcM,...)
-const guffaG=merge([[new T.SphereGeometry(1.8,18,8,0,6.29,Math.PI/2,Math.PI/2).scale(1,.42,1).translate(0,.45,0),'#3b2c20'],[new T.TorusGeometry(1.78,.09,6,24).rotateX(Math.PI/2).translate(0,.47,0),'#9a7b4f'],
- [new T.CylinderGeometry(1.7,1.7,.05,18).translate(0,.12,0),'#8a6d44'],[new T.BoxGeometry(.7,.5,.5).translate(.6,.4,-.3),'#cdb68a'],[new T.BoxGeometry(.5,.4,.6).translate(.7,.85,-.2),'#b99a6a'],[cyl(.25,.3,.6,-.2,.42,.8,8),'#a86f3e']]);
+// ziggurat (Etemenanki-style stepped tower, metres): stages [width, depth, height], south stairs on +z.
+// ziggurat(m, templeM) -> group with feet at y 0 (all stage boxes, pilasters and stairs use m; the top temple uses templeM)
+const ZIG_ST=[[91,91,33],[78,78,18],[60,60,6],[51,51,6],[42,42,6],[33,33,6],[24,21,15]];
+const ZIG_Y=ZIG_ST.reduce((a,s,i)=>{a.push(a[i]+s[2]);return a},[0]);
+function ziggurat(m,templeM,o={}){const g=new T.Group(),bx=(x,y,z,sx,sy,sz)=>{const k=new T.Mesh(box,m);k.position.set(x,y,z);k.scale.set(sx,sy,sz);k.castShadow=k.receiveShadow=!o.ghost;g.add(k);return k},L=[];
+ ZIG_ST.slice(0,6).forEach(([w,d,h],i)=>{bx(0,ZIG_Y[i]+h/2,0,w,h,d);if(i<2)for(let s=0;s<4;s++)for(let u=-w/2+3;u<=w/2-3;u+=5.5){if(s==0&&Math.abs(u)<7)continue;const a=s*Math.PI/2,c=Math.round(Math.cos(a)),n=Math.round(Math.sin(a)),r=w/2+.45;L.push([c*u+n*r,ZIG_Y[i]+h/2,-n*u+c*r,c?2:1,h,c?1:2])}});
+ // main stair straight out from the south face, two side stairs along the face, all reaching the top of stage 1
+ const sh=.3,N=Math.round(33/sh);for(let k=0;k<N;k++){const y=(k+1)*sh,zz=45.5+50*(1-(k+.5)/N);L.push([0,y/2,zz,9.5,y,50/N+.02]);
+  for(const s of[-1,1])L.push([s*(45-37*(k+.5)/N),y/2,49.5,37/N+.02,y,8])}
+ for(const s of[-1,1])for(let k=0;k<24;k++){const zz=45.5+50*(1-(k+.5)/24),y=33*(k+1)/24;L.push([s*5.4,y/2+.5,zz,1.3,y+1,50/24+.05])}
+ // gatehouse where the stairs meet
+ L.push([0,33+4,42,12,8,6.5]);
+ // smaller stairs on each terrace, running along the south face of the next stage
+ for(let i=1;i<6;i++){const w=ZIG_ST[i][0],d=ZIG_ST[i][1],h=ZIG_ST[i][2],y0=ZIG_Y[i],n=Math.round(h/sh),run=w/2-3;for(let k=0;k<n;k++){const y=(k+1)*sh;L.push([run-(k+.5)/n*run,y0+y/2,d/2+1.6,run/n+.02,y,3.2])}}
+ const I=new T.InstancedMesh(box,m,L.length);L.forEach((a,i)=>put(I,i,a[0],a[1],a[2],a[3],a[4],a[5]));I.castShadow=I.receiveShadow=!o.ghost;g.add(I);
+ // temple on top: walls round a roofed court, doors on the south, a crown of battlements
+ const[tw,td,th]=ZIG_ST[6],y6=ZIG_Y[6],tb=(x,y,z,sx,sy,sz)=>{const k=new T.Mesh(box,templeM);k.position.set(x,y6+y,z);k.scale.set(sx,sy,sz);k.castShadow=k.receiveShadow=!o.ghost;g.add(k)};
+ tb(0,th/2-.5,-td/2+2,tw,th-1,4);tb(-tw/2+2,th/2-.5,0,4,th-1,td);tb(tw/2-2,th/2-.5,0,4,th-1,td);tb(-7,th/2-.5,td/2-2,10,th-1,4);tb(7,th/2-.5,td/2-2,10,th-1,4);tb(0,th-1.5,td/2-2,4,3,4);tb(0,th-.6,0,tw-.2,.8,td-.2);
+ for(let u=-tw/2+1;u<tw/2;u+=2.4)for(const zz of[-td/2+.6,td/2-.6])tb(u,th+.6,zz,1.2,1.4,1.2);for(let u=-td/2+3;u<td/2-1;u+=2.4)for(const xx of[-tw/2+.6,tw/2-.6])tb(xx,th+.6,u,1.2,1.4,1.2);
+ return g}
