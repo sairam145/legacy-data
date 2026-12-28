@@ -252,3 +252,36 @@ function beaconTowerG(){const P=[],E='#c9b08a';const tw=new T.CylinderGeometry(3
 function kilnG(){const P=[[new T.SphereGeometry(3.6,18,10,0,Math.PI*2,0,Math.PI/2).scale(1,.85,1),'#9a6a44'],[cyl(3.7,3.9,.8,0,.4,0,18),'#86593a'],[new T.BoxGeometry(1.3,1.3,.6).translate(0,.75,3.45),'#1a0f08'],[cyl(.5,.65,2.4,1.4,3.6,-1,8),'#7a5236']];
  for(let s=0;s<3;s++)for(let i=0;i<4;i++)for(let j=0;j<5;j++)P.push([new T.BoxGeometry(.4,.1,.2).translate(5+s*1.4+(j%2)*.02,.06+i*.11+j*0,-1+j*.21+(i%2)*.05),i%2?'#8d8b86':'#9a9792']);
  for(let s=0;s<3;s++)P.push([new T.BoxGeometry(1.2,.8,1.1).translate(5+s*1.4,.4,2.2),'#93908a']);return merge(P)}
+// ---------- made for carthage-hidden-harbor ----------
+// Punic war galley (quinquereme-like): about 40 m long, 5 m beam (6.6 m over the oar boxes), bronze ram at the bow (+z), stern curling up at -z.
+// Waterline at y=0. Merged geometry with vertex colours: mesh(galleyG,vcM,...) or inst(galleyG,vcM,list)
+const galleyG=(()=>{const g=new T.BoxGeometry(1,1,1,4,3,30),p=g.attributes.position;for(let i=0;i<p.count;i++){const u=p.getZ(i)*2,y=p.getY(i)+.5,x=p.getX(i);const w=Math.pow(Math.max(0,1-Math.pow(Math.abs(u),2.4)),.55);
+  p.setXYZ(i,x*5*w*(.35+.65*y),y*3.1-1.3+(u>0?1.1*Math.pow(u,3):2.6*Math.pow(-u,4)),u*19)}g.computeVertexNormals();
+ const P=[[g,'#4a3322'],[new T.BoxGeometry(6.4,.9,26).translate(0,1.35,.5),'#6e4a2c'],[new T.BoxGeometry(6.5,.22,26.4).translate(0,1.85,.5),'#a8352a'],[new T.BoxGeometry(3.6,.25,30).translate(0,1.95,0),'#9a7650'],
+  [new T.ConeGeometry(.55,3.4,8).rotateX(Math.PI/2).translate(0,-.25,20.3),'#a77d36'],[new T.BoxGeometry(.9,.5,1.6).translate(0,.25,18.6),'#a77d36'],
+  [new T.SphereGeometry(.32,10,8).translate(.95,1.15,16.6),'#efe8d8'],[new T.SphereGeometry(.32,10,8).translate(-.95,1.15,16.6),'#efe8d8'],[new T.SphereGeometry(.15,8,6).translate(1.2,1.15,16.75),'#111'],[new T.SphereGeometry(.15,8,6).translate(-1.2,1.15,16.75),'#111'],
+  [new T.TorusGeometry(1.5,.28,6,14,Math.PI*1.1).rotateY(Math.PI/2).translate(0,4.3,-19.4),'#4a3322'],[new T.BoxGeometry(2.6,1.2,4).translate(0,2.6,-15),'#7a5a3a'],[new T.CylinderGeometry(.18,.22,7,6).translate(0,5.3,4),'#5b4126'],
+  [new T.BoxGeometry(.5,.5,6).translate(-2,2.1,3),'#e9dcc0'],[new T.BoxGeometry(.12,1.6,.12).translate(1.4,1.2,-17.5).rotateX(.4),'#3a2618']];return merge(P)})();
+// a galley that moves: returns a group; oars (2 banks x 24 per side) rowed by rowGalley(g,t,strength)
+function galley(){const b=new T.Group();mesh(galleyG,vcM,0,0,0,b);const og=new T.BoxGeometry(1,1,1).translate(.5,0,0);const m=new T.InstancedMesh(og,LM('#8a6640'),96);m.castShadow=true;b.add(m);b.userData.oars=m;S.add(b);return b}
+function rowGalley(b,t,k=1){const m=b.userData.oars;let n=0;for(const s of[-1,1])for(let r=0;r<2;r++)for(let i=0;i<24;i++){const ph=t*3.2;const sw=k*.42*Math.sin(ph),tl=-.42-r*.12+k*.14*Math.cos(ph);
+  E.set(0,(s>0?0:Math.PI)+s*sw,tl,'YXZ');Q.setFromEuler(E);m.setMatrixAt(n++,M4.compose(V.set(s*3.2,1.2+r*.35,-11+i*1.05+r*.5),Q,SC.set(7.2-r*.8,.1,.12)))}m.instanceMatrix.needsUpdate=true}
+// roofed ship sheds of Carthage's war harbour. list = [[x,z,ry],...]: centre of the open front, ry turns the shed so it runs from the front back along +z.
+// Each shed: W wide, L deep, slipway from the water (front, y=-1.2) up to the back (y=2.2), two Ionic columns at the front, a warehouse storey above, gabled roof.
+// Returns {roof, ms}: roof = InstancedMesh of the roofs (one per shed, recolour to highlight); ms = every mesh (scale them to make the sheds vanish)
+function shipSheds(list,m,L=30,W=6){const ms=[],A=(lx,ly,lz,sx,sy,sz)=>list.map(([x,z,r])=>[x+Math.cos(r)*lx+Math.sin(r)*lz,ly,z-Math.sin(r)*lx+Math.cos(r)*lz,sx,sy,sz,r]);const add=(g,mm,l,c)=>{const k=inst(g,mm,l,c);ms.push(k);return k};
+ const colG=merge([[cyl(.42,.48,6.6,0,3.5,0,12),'#fff'],[cyl(.62,.66,.4,0,.2,0,12),'#fff'],[new T.BoxGeometry(1.5,.38,.82).translate(0,6.95,0),'#fff'],[new T.CylinderGeometry(.22,.22,.82,10).rotateX(Math.PI/2).translate(.62,6.86,0),'#fff'],[new T.CylinderGeometry(.22,.22,.82,10).rotateX(Math.PI/2).translate(-.62,6.86,0),'#fff']]);
+ const colM=new T.MeshLambertMaterial({vertexColors:true,color:'#efe6d2'});
+ add(box,m,A(-W/2,5,L/2,.7,10,L));add(box,m,A(0,5,L,W,10,.6));add(box,m,A(0,8.2,.2,W,1.1,1.3));add(box,m,A(0,10.3,.25,W,3.1,.5));
+ add(box,LM('#8f7a5c'),A(0,.5,L/2-2,W-.7,.5,L+5).map((a,i)=>a.concat([-.11])));
+ add(colG,colM,[...A(-1.35,0,.9,1,1,1),...A(1.35,0,.9,1,1,1)]);
+ add(box,dark,[...A(-1.5,10.5,0,.8,1,.1),...A(1.5,10.5,0,.8,1,.1)]);
+ const roof=add(prism().rotateY(Math.PI/2),roofM,A(0,12.6,L/2,W+.25,1.6,L+.6),i=>CO.set(['#b4583a','#a44d33','#c06a45'][i%3]));return{roof,ms}}
+// round admiral's tower on a podium: 7 m radius, about 24 m to the roof point, open colonnade at the top. Origin at ground centre.
+const towerG=(()=>{const P=[[cyl(9,9.6,2.4,0,1.2,0,32),'#cdb892'],[cyl(7,7.3,15,0,9.9,0,28),'#e3d3b0'],[cyl(7.7,7.7,.8,0,17.7,0,28),'#cdb892'],[cyl(7.2,7.2,.5,0,18.3,0,28),'#cdb892'],[cyl(6.4,6.4,.5,0,22.6,0,28),'#cdb892'],
+  [new T.ConeGeometry(7.4,4,28).translate(0,25.1,0),'#a44d33'],[cyl(.08,.08,4,0,28.5,0,6),'#5b4126'],[new T.BoxGeometry(.05,1.2,2).translate(0,30,1),'#7a2a7a'],[new T.BoxGeometry(2.4,3.2,.4).translate(0,4.2,7.1),'#3a2a1e']];
+ for(let i=0;i<12;i++){const a=i/12*6.283;P.push([cyl(.32,.36,4,Math.cos(a)*6.4,20.5,Math.sin(a)*6.4,8),'#efe6d2'])}for(let i=0;i<14;i++){const a=i/14*6.283+.2;P.push([new T.BoxGeometry(.9,1.4,.3).rotateY(-a+Math.PI/2).translate(Math.cos(a)*7.1,13,Math.sin(a)*7.1),'#3a2a1e'])}return merge(P)})();
+// transport amphora about 1.1 m tall (Punic torpedo-shaped jar), base at y=0
+const amphoraG=(()=>{const pts=[[0,0],[.08,.05],[.16,.25],[.2,.55],[.19,.85],[.12,.98],[.07,1.02],[.08,1.1],[0,1.1]].map(([r,y])=>new T.Vector2(r,y));return merge([[new T.LatheGeometry(pts,10),'#c27a4c'],[new T.TorusGeometry(.07,.025,5,8,Math.PI).translate(.13,.95,0),'#b06a40']])})();
+// chain link geometry (about 0.5 m long) for harbour chains: instance it along a catenary
+const linkG=new T.TorusGeometry(.2,.06,5,10).scale(1.3,1,1);

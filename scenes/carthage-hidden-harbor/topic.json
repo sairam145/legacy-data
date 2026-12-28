@@ -1,0 +1,15 @@
+{
+"slug": "carthage-hidden-harbor",
+"voice": {"speaker": 6, "speed": 1.03},
+"lines": [
+{"id": "hook", "text": "This round pond once hid an entire navy.", "gap": 0.35},
+{"id": "gate", "text": "Carthage, about {2,200|twenty two hundred} years ago. Ships came in from the sea through one gate, about {21|twenty one} metres wide, closed with iron chains.", "gap": 0.3},
+{"id": "trade", "text": "First, a long harbour for merchants. Traders unloaded here and saw nothing more, because a double wall hid what lay behind it.", "gap": 0.3},
+{"id": "circle", "text": "Through a narrow channel, a perfect circle, about {325|three hundred and twenty five} metres across.", "gap": 0.3},
+{"id": "sheds", "text": "All around it, roofed ship sheds, each with two stone columns, like one endless colonnade.", "gap": 0.25},
+{"id": "count", "text": "The Greek writer Appian says they held {220|two hundred and twenty} warships. Digs suggest closer to {170|one hundred and seventy}. It's still debated.", "gap": 0.35},
+{"id": "island", "text": "In the middle, an island. From a tall tower, the admiral watched the open sea, while nobody outside could see in.", "gap": 0.35},
+{"id": "twist", "text": "The strange part? Rome's peace treaty allowed Carthage just ten warships.", "gap": 0.35},
+{"id": "end", "text": "Rome burned the city in {146|one forty six} BC. But look down on Tunis today. The circle is still there.", "gap": 0.6}
+]
+}
