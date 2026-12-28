@@ -1,0 +1,54 @@
+{
+"slug": "babylon-tower-real",
+"voice": {
+"speaker": 6,
+"speed": 1.03
+},
+"lines": [
+{
+"id": "hook",
+"text": "What if the Tower of Babel was a real building?",
+"gap": 0.35
+},
+{
+"id": "name",
+"text": "Babylon, about {2,600|twenty six hundred} years ago. Its real name: Etemenanki, the house of the foundation of heaven and earth.",
+"gap": 0.3
+},
+{
+"id": "base",
+"text": "Its base was a square, about {91|ninety one} metres wide. Inside, sun dried mud brick, wrapped in a skin of baked brick.",
+"gap": 0.3
+},
+{
+"id": "stairs",
+"text": "From the south, a triple stairway climbed toward the sky.",
+"gap": 0.25
+},
+{
+"id": "stages",
+"text": "Seven stages, each one smaller than the last.",
+"gap": 0.25
+},
+{
+"id": "top",
+"text": "On top, a temple of Marduk. The Greek writer Herodotus heard it held a huge couch and a golden table.",
+"gap": 0.3
+},
+{
+"id": "height",
+"text": "An old clay tablet gives its height: {91|ninety one} metres. As tall as it was wide. Some experts think lower. It's still debated.",
+"gap": 0.35
+},
+{
+"id": "twist",
+"text": "Then Alexander the Great ordered his army to tear it down, so he could build it again. He died before they could.",
+"gap": 0.35
+},
+{
+"id": "end",
+"text": "Today, all that's left is a square hole in the ground. Stand at the edge, and picture it rising.",
+"gap": 0.6
+}
+]
+}
