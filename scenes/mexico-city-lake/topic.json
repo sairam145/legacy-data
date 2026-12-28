@@ -1,0 +1,59 @@
+{
+"slug": "mexico-city-lake",
+"voice": {
+"speaker": 6,
+"speed": 1.03
+},
+"lines": [
+{
+"id": "hook",
+"text": "This city of millions is built on a lake.",
+"gap": 0.35
+},
+{
+"id": "found",
+"text": "In {1325|thirteen twenty five}, the Mexica founded {Tenochtitlan|Tenoch-titlan} on a small island in Lake {Texcoco|Tesh-koko}.",
+"gap": 0.35
+},
+{
+"id": "grow",
+"text": "Causeways linked it to the shore. Garden islands fed hundreds of thousands of people.",
+"gap": 0.35
+},
+{
+"id": "spain",
+"text": "In {1521|fifteen twenty one}, the Spanish conquered it. In {1607|sixteen oh seven}, they began draining the lake.",
+"gap": 0.35
+},
+{
+"id": "flood",
+"text": "The lake fought back. In {1629|sixteen twenty nine}, a flood kept most of the city underwater for about five years.",
+"gap": 0.35
+},
+{
+"id": "clay",
+"text": "Canals emptied the lake, and the city spread across its bed of soft, wet clay.",
+"gap": 0.35
+},
+{
+"id": "angel",
+"text": "In {1910|nineteen ten}, this monument opened, with nine steps at its base.",
+"gap": 0.35
+},
+{
+"id": "pump",
+"text": "Then wells pumped water from below. The clay squeezed like a sponge, and in one century, parts sank about ten metres.",
+"gap": 0.35
+},
+{
+"id": "steps",
+"text": "As the street fell away, fourteen more steps were added.",
+"gap": 0.35
+},
+{
+"id": "end",
+"text": "Today, parts still drop about two centimetres a month. The lake is gone, but the city is still sinking into it.",
+"gap": 0.6
+}
+]
+}

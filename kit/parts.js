@@ -207,3 +207,23 @@ function bathhouse(x,z,y){const pl=LM('#e7d9bd'),tl=LM('#a8502e'),dk=LM('#2a211a
  const ap=mesh(new T.CylinderGeometry(5,5,7,20,1,false,0,Math.PI),pl,x+15,y+3.5,z);mesh(new T.SphereGeometry(5,20,8,0,Math.PI,0,1.57),tl,x+15,y+7,z).rotation.y=Math.PI/2;
  const L2=[];for(let i=0;i<7;i++)for(const s of[-1,1])L2.push([x-12+i*4,y+5.5,z+s*9.05,1.4,2.6,.15,0]);inst(new T.BoxGeometry(1,1,1),dk,L2);
  for(let i=0;i<5;i++)sc(mesh(cyl(.35,.4,1,0,.5,0,10),pl,x-13+i*3,y,z+11),1,5.2,1);sc(mesh(box,tl,x-7,y+5.6,z+11),15,.5,3.2)}
+// ---------- made for mexico-city-lake ----------
+// Templo Mayor of Tenochtitlan (reconstruction, sizes approximate): four stepped tiers on an 80 x 80 m base, about 30 m to the platform,
+// twin stairways on the west face (-x), shrines of Tlaloc (blue, north) and Huitzilopochtli (red, south) on top. Returns a group (G = ground)
+function templeMayor(x,z,G){const g=new T.Group();g.position.set(x,G,z);S.add(g);const st=LM('#d8cfbd'),wh=LM('#f2ece0'),rd=LM('#b33a2c'),bl=LM('#3d74b8'),dk=LM('#2a211a');
+ for(let i=0;i<4;i++){const w=80-i*14,h=7.4;sc(mesh(box,i%2?wh:st,0,i*h+h/2,0,g),w,h,w);sc(mesh(box,dk,0,i*h+h-.2,0,g),w+.6,.4,w+.6)}
+ {const an=Math.atan2(29.6,21);for(const s of[-1,1]){const st2=mesh(box,wh,-29.3,15.2,s*9,g);st2.scale.set(36.3,1.2,13);st2.rotation.z=an;for(const e of[-1,1]){const b2=mesh(box,s<0?bl:rd,-29.3,15.9,s*9+e*6.9,g);b2.scale.set(36.3,1.1,.9);b2.rotation.z=an}}}
+ for(const[s,c]of[[-1,bl],[1,rd]]){sc(mesh(box,wh,3,29.6+4.2,s*9,g),12,8.4,12);sc(mesh(box,c,3,29.6+4.2,s*9,g),12.2,3,12.2);sc(mesh(box,dk,-3.05,29.6+2.6,s*9,g),.2,3.4,3);
+  if(s<0){for(let k=0;k<5;k++)sc(mesh(cyl(.9,.9,1,0,0,0,10),k%2?bl:wh,3,29.6+8.9+k*.8,s*9,g),6.4-k*.9,.8,6.4-k*.9)}else{const r=mesh(prism(),c,3,29.6+10.6,s*9,g);r.scale.set(12,4.4,12)}}
+ return g}
+// Angel of Independence (Mexico City, 1910), approximate: 23 square steps (the top 9 are the original ones; the lower 14 are placed below
+// ground level G, to be uncovered as the ground sinks), carved plinth with corner statues, column about 36 m, gilded winged Victory on top (~45 m)
+function angelColumn(x,z,G){const g=new T.Group();g.position.set(x,G,z);S.add(g);const st=LM('#cfc7b8'),gd=LM('#e6b53a',{emissive:'#5a3a05'}),br=LM('#3c4a3e');const hS=.18,top=9*hS;
+ for(let k=0;k<23;k++){const w=10.5+k*.72;sc(mesh(box,st,0,top-k*hS-hS/2,0,g),w,hS,w)}
+ sc(mesh(box,st,0,top+3.2,0,g),9,6.4,9);sc(mesh(box,LM('#b9b0a0'),0,top+6.7,0,g),9.6,.7,9.6);
+ for(const[a,b]of[[-1,-1],[-1,1],[1,-1],[1,1]]){mesh(cyl(.9,1.1,1.4,0,0,0,10),st,a*5.2,top+.7,b*5.2,g);mesh(merge([[cyl(.45,.6,2.4,0,1.2,0,9),'#3c4a3e'],[new T.SphereGeometry(.42,10,8).translate(0,2.7,0),'#3c4a3e']]),vcM,a*5.2,top+1.4,b*5.2,g)}
+ mesh(cyl(2.6,2.9,3,0,0,0,20),st,0,top+8.5,0,g);mesh(cyl(1.45,1.7,30,0,0,0,20),st,0,top+25,0,g);for(let k=0;k<5;k++)mesh(cyl(1.62,1.62,.35,0,0,0,20),LM('#b9b0a0'),0,top+12+k*6.5,0,g);
+ mesh(cyl(2.4,1.6,2.2,0,0,0,16),gd,0,top+41,0,g);mesh(cyl(2.8,2.8,.5,0,0,0,16),st,0,top+42.3,0,g);
+ const V=new T.Group();V.position.set(0,top+42.6,0);g.add(V);mesh(cyl(.35,.65,2.6,0,1.3,0,10),gd,0,0,0,V);mesh(new T.SphereGeometry(.3,10,8),gd,0,2.85,0,V);
+ for(const s of[-1,1]){const wg=mesh(new T.BoxGeometry(.12,1.6,2.8).translate(0,.6,-1.3),gd,s*.35,2.1,0,V);wg.rotation.set(.5,s*.55,s*.35)}mesh(cyl(.06,.06,1.6,0,0,0,6).rotateZ(-.4).translate(.6,3.2,0),gd,0,0,0,V);
+ return g}
