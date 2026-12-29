@@ -1,0 +1,15 @@
+{
+"slug": "cuba-strike-what-happened",
+"voice": {"speaker": 6, "speed": 1.03},
+"lines": [
+{"id": "hook", "text": "Before dawn on Monday, American fighter jets struck Cuba.", "gap": 0.35},
+{"id": "cross", "text": "From the tip of Florida, it is about {90|ninety} miles of open sea to the coast of Cuba.", "gap": 0.3},
+{"id": "port", "text": "The target was the Port of Havana, the capital's harbour: a military site and a naval shipyard.", "gap": 0.3},
+{"id": "drones", "text": "{U.S.|U.S.} officials say {F-35|F thirty five} jets destroyed Cuban attack drones, built for the air and the sea.", "gap": 0.35},
+{"id": "us", "text": "Washington says it was aimed at Cuba's drone and missile program. The president called it a total success, and warned it may not be the end.", "gap": 0.4},
+{"id": "cuba", "text": "Havana tells a different story. Cuba's president calls that reason false, says Cuba is no threat to America, and reports one person injured.", "gap": 0.35},
+{"id": "ties", "text": "The same day, Cuba said it was cutting diplomatic ties with Washington.", "gap": 0.35},
+{"id": "two", "text": "One strike, two versions: a threat stopped, or an attack on a sovereign country.", "gap": 0.35},
+{"id": "end", "text": "And between them, the same {90|ninety} miles of water you just crossed.", "gap": 0.6}
+]
+}
