@@ -1,0 +1,14 @@
+{
+"slug": "cuba-only-90-miles",
+"voice": {"speaker": 6, "speed": 1.03},
+"lines": [
+{"id": "hook", "text": "Cuba sits only about {90|ninety} miles from Florida.", "gap": 0.35},
+{"id": "rev", "text": "On New Year's Day {1959|nineteen fifty nine}, Fidel Castro's rebels marched into Havana and took power.", "gap": 0.3},
+{"id": "bay", "text": "In {1961|nineteen sixty one}, about {1,400|fourteen hundred} exiles, trained by the CIA, landed at the Bay of Pigs. Within three days, they were beaten.", "gap": 0.35},
+{"id": "miss", "text": "In {1962|nineteen sixty two}, Soviet nuclear missiles were found on the island. For {13|thirteen} days, the world waited to see who would blink.", "gap": 0.35},
+{"id": "emb", "text": "That same year, America banned almost all trade with Cuba. That embargo is still in force today, more than sixty years later.", "gap": 0.3},
+{"id": "oil", "text": "Then, in {2026|twenty twenty six}, Washington moved to stop nearly all oil from reaching the island.", "gap": 0.3},
+{"id": "strike", "text": "And on Monday, American jets struck Havana itself: the most direct attack on Cuba since the Bay of Pigs.", "gap": 0.4},
+{"id": "end", "text": "{67|Sixty seven} years, and the distance never changed. Still only about {90|ninety} miles of water.", "gap": 0.6}
+]
+}

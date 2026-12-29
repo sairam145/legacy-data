@@ -305,3 +305,60 @@ function ziggurat(m,templeM,o={}){const g=new T.Group(),bx=(x,y,z,sx,sy,sz)=>{co
  tb(0,th/2-.5,-td/2+2,tw,th-1,4);tb(-tw/2+2,th/2-.5,0,4,th-1,td);tb(tw/2-2,th/2-.5,0,4,th-1,td);tb(-7,th/2-.5,td/2-2,10,th-1,4);tb(7,th/2-.5,td/2-2,10,th-1,4);tb(0,th-1.5,td/2-2,4,3,4);tb(0,th-.6,0,tw-.2,.8,td-.2);
  for(let u=-tw/2+1;u<tw/2;u+=2.4)for(const zz of[-td/2+.6,td/2-.6])tb(u,th+.6,zz,1.2,1.4,1.2);for(let u=-td/2+3;u<td/2-1;u+=2.4)for(const xx of[-tw/2+.6,tw/2-.6])tb(xx,th+.6,u,1.2,1.4,1.2);
  return g}
+// ---------- made for cuba-only-90-miles ----------
+// painted concrete marker buoy like the one at Key West's southernmost point (about 3.7 m tall, 2.1 m wide). Text faces -z before you turn it.
+// Returns the mesh; base at x,y,z. lines = text on the bands from top to bottom
+function southBuoy(x,y,z,lines=['THE','SOUTHERNMOST POINT','CONTINENTAL U.S.A.','90 MILES TO CUBA','KEY WEST, FL']){
+ const pr=[[0,0],[1.12,0],[1.16,.1],[1.12,.32],[1.08,.8],[1.05,1.3],[1.03,1.8],[1.02,2.3],[1.0,2.62],[.96,2.9],[.84,3.18],[.62,3.45],[.34,3.62],[0,3.68]].map(([r,h])=>new T.Vector2(r,h));
+ const g=new T.LatheGeometry(pr,64);const uv=g.attributes.uv,p=g.attributes.position;for(let i=0;i<p.count;i++)uv.setY(i,p.getY(i)/3.68);
+ const c=document.createElement('canvas');c.width=2048;c.height=1024;const x2=c.getContext('2d');const band=(a,b,col)=>{x2.fillStyle=col;x2.fillRect(0,(1-b)*1024,2048,(b-a)*1024)};
+ band(0,.17,'#b8272a');band(.17,.27,'#151515');band(.27,.75,'#f0c52e');band(.75,.84,'#151515');band(.84,1,'#b8272a');
+ x2.save();x2.textAlign='center';x2.fillStyle='#151515';const cx=1024;
+ x2.font='bold 52px sans-serif';x2.fillText(lines[0],cx,330);x2.font='bold 74px sans-serif';x2.fillText(lines[1],cx,420);x2.font='bold 52px sans-serif';x2.fillText(lines[2],cx,490);
+ x2.font='bold 82px sans-serif';x2.fillStyle='#151515';x2.fillText(lines[3],cx,640);x2.fillStyle='#f0e8d8';x2.font='bold 46px sans-serif';x2.fillText(lines[4],cx,780);
+ // conch shell outline
+ x2.strokeStyle='#151515';x2.lineWidth=8;x2.beginPath();x2.moveTo(cx-60,560);x2.quadraticCurveTo(cx,500,cx+70,545);x2.quadraticCurveTo(cx+20,585,cx-60,560);x2.stroke();x2.restore();
+ const tx2=new T.CanvasTexture(c);tx2.colorSpace=T.SRGBColorSpace;tx2.anisotropy=8;
+ const m=mesh(g,new T.MeshLambertMaterial({map:tx2}),x,y,z);sc(mesh(new T.CylinderGeometry(1.5,1.6,.18,32),grey,x,y+.02,z),1,1,1);return m}
+// soft white foam texture (V-shaped wake) shared by ships and boats
+function steelFoam(){if(steelFoam.t)return steelFoam.t;const c=document.createElement('canvas');c.width=128;c.height=512;const x=c.getContext('2d');for(let i=0;i<2600;i++){const v=hash(i,1),s=(hash(i,2)-.5)*2,spread=.12+.85*v;const px=64+s*spread*60,py=v*512;x.fillStyle=`rgba(255,255,255,${(1-v)*.5*hash(i,3)})`;x.beginPath();x.arc(px,py,2+5*hash(i,4)*(1-v*.5),0,7);x.fill()}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return steelFoam.t=t}
+// steel ship at real size, bow toward +z, waterline at y = 0. kind: 'destroyer' (119 m, grey, guns), 'freighter' (150 m, cranes and
+// long canvas-covered deck cargo unless cargo=false), 'tanker' (183 m, pipes on deck, superstructure aft). Returns the group; it also trails a foam wake.
+function steelShip(kind='destroyer',cargo=true){
+ const K={destroyer:[119,12.5,4.4,5.5,[.47,.50,.54]],freighter:[150,20,8,7,[.16,.18,.2]],tanker:[183,32,10,6,[.30,.11,.10]]}[kind];const[Ln,B,D,fb,hc]=K;
+ const g=new T.BoxGeometry(1,1,1,6,4,40),p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const u=p.getZ(i),yy=p.getY(i)+.5,xx=p.getX(i);let wd=1;if(u>.18)wd=Math.pow(Math.cos((u-.18)/.32*Math.PI/2),kind=='tanker'?.55:.8);if(u<-.42)wd*=.86+.14*Math.cos((-.42-u)/.08*Math.PI/2);
+  wd*=.78+.22*Math.sqrt(yy);const sh=yy>.9?Math.pow(Math.max(0,u),2)*fb*1.4+Math.pow(Math.max(0,-u-.2),2)*fb*.5:0;p.setXYZ(i,xx*B*wd,mix(-D,fb,yy)+sh,u*Ln)}
+ g.computeVertexNormals();const hm=mat({color:'#fff'},`vec3 b=vec3(${hc.join(',')});float n=.85+.3*fb(vec2(wp.x+wp.z,wp.y*3.)*.15);diffuseColor.rgb=(wp.y<.7?vec3(.48,.13,.11):b)*n*(wp.y<1.3&&wp.y>.7?.7:1.);`);
+ const G=new T.Group();mesh(g,hm,0,0,0,G);
+ const P=[];const bx=(w,h,d,x,y,z,c)=>P.push([new T.BoxGeometry(w,h,d).translate(x,y,z),c]);const cy=(r,h,x,y,z,c,rx=0,s=10)=>P.push([new T.CylinderGeometry(r,r,h,s).rotateX(rx).translate(x,y,z),c]);
+ bx(B*.9,.3,Ln*.86,0,fb+.15,-Ln*.03,kind=='tanker'?'#7a3a2c':kind=='destroyer'?'#6b7077':'#5f5a52');
+ if(kind=='destroyer'){const gc='#8d939b';bx(8,5,16,0,fb+2.8,16,gc);bx(6,3,8,0,fb+6.5,19,gc);bx(6.6,1.2,1,0,fb+7.2,23.4,'#22303a');bx(7,3.5,26,0,fb+2,-14,gc);
+  cy(1.4,8,0,fb+8,6,'#7d838b');cy(1.4,7,0,fb+7.5,-8,'#7d838b');bx(3,.6,3,0,fb+12.1,6,'#222');bx(3,.6,3,0,fb+11.1,-8,'#222');cy(.35,20,0,fb+16,14,'#666',0,6);bx(7,.25,.25,0,fb+21,14,'#666');bx(3,.6,.6,0,fb+18,14,'#555');
+  for(const z of[38,30,-40])P.push([new T.CylinderGeometry(2.4,2.6,2.2,14).translate(0,fb+1.2,z),gc],[new T.BoxGeometry(3.2,1.6,3.6).translate(0,fb+2.5,z),gc]),cy(.18,7,0,fb+2.6,z+(z>0?4:-4),'#444',Math.PI/2,6)}
+ if(kind=='freighter'){bx(15,9,14,0,fb+4.8,-8,'#e9e5dc');bx(17,2.6,9,0,fb+10.2,-6,'#e9e5dc');bx(16,1,1,0,fb+10.6,-1.4,'#25313a');cy(2.2,7,0,fb+12,-14,'#b8272a');cy(2.25,1.2,0,fb+15,-14,'#1b1b1b');bx(B*.7,1.2,10,0,fb+.9,-62,'#e9e5dc');
+  for(const z of[48,24,-34])bx(B*.7,1.4,14,0,fb+.9,z,'#3d4a3a');for(const z of[36,12,-24])cy(.4,14,B*.3,fb+7,z,'#c9b04a',0,6),cy(.4,14,-B*.3,fb+7,z,'#c9b04a',0,6),bx(B*.6,.5,.5,0,fb+13.5,z,'#c9b04a');
+  if(cargo)for(const[x,z]of[[-4.5,40],[4.5,40],[0,20],[-4.5,-40],[4.5,-40]])P.push([new T.CylinderGeometry(1.2,1.2,21,12).rotateX(Math.PI/2).translate(x,fb+1.8,z),'#5d6b4a'],[new T.BoxGeometry(2.8,.8,22).translate(x,fb+.7,z),'#3a3a34'])}
+ if(kind=='tanker'){bx(B*.86,14,16,0,fb+7.2,-Ln*.42+12,'#ecebe6');bx(B*.95,3,13,0,fb+15.6,-Ln*.42+12,'#ecebe6');bx(B*.8,1.4,1,0,fb+15.8,-Ln*.42+18.6,'#25313a');bx(5,9,6,0,fb+19,-Ln*.42+5,'#2d2d2d');bx(B*.85,2.5,10,0,fb+1.4,Ln*.43,'#7a3a2c');
+  for(const x of[-3,-1.5,0,1.5,3])cy(.32,Ln*.6,x,fb+1.1,8,'#c9c4b8',Math.PI/2,6);bx(10,4,3,0,fb+2.2,0,'#c9c4b8');cy(.35,12,0,fb+6,0,'#c9c4b8',0,6);bx(2,.8,2,0,fb+1,40,'#d2c46a');bx(2,.8,2,0,fb+1,-30,'#d2c46a')}
+ mesh(merge(P),vcM,0,0,0,G);
+ // foam wake: soft white V behind the stern
+ const wk=new T.Mesh(new T.PlaneGeometry(B*2.2,Ln*1.1).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:steelFoam(),transparent:true,depthWrite:false,opacity:.75}));wk.position.set(0,.08,-Ln*1.02);wk.rotation.y=Math.PI;G.add(wk);
+ S.add(G);return G}
+// 1960s landing craft (LCVP, about 11 x 3.3 m) with a bow ramp and ten seated soldiers; bow toward +z. Returns the group
+function landingCraft(seed=0){const G=new T.Group();const P=[];const c='#56604c';
+ P.push([new T.BoxGeometry(3.3,1.9,9.4).translate(0,.5,-.6),c],[new T.BoxGeometry(3.3,1.9,.25).translate(0,.6,4.25),'#4d5644'],[new T.BoxGeometry(3,.15,9).translate(0,.9,-.5),'#2f3329'],[new T.BoxGeometry(1.6,1.3,1.4).translate(0,1.95,-4.4),'#4a5340'],[new T.BoxGeometry(.12,.6,.12).translate(.5,2.9,-4.4),'#333']);
+ const mg=new T.Mesh(merge(P),vcM);mg.castShadow=mg.receiveShadow=true;G.add(mg);
+ const cols=['#5b6a43','#6d7a4f','#4e5a3a','#717b58'];const pg2=person('#5b6a43',false,'#2b2b22');for(let i=0;i<10;i++){const m=new T.Mesh(pg2,new T.MeshLambertMaterial({color:cols[(i+seed)%4],vertexColors:true}));m.position.set(((i%2)-.5)*1.4,.15,2.4-Math.floor(i/2)*1.45);m.scale.setScalar(.92+.08*hash(i,seed));m.rotation.y=(hash(i,seed+3)-.5)*.6;m.castShadow=true;G.add(m);const hl=new T.Mesh(new T.SphereGeometry(.17,10,6,0,7,0,1.5),LM('#4b5638'));hl.position.set(0,1.79,0);m.add(hl)}
+ // spray at the bow
+ const sp=new T.Mesh(new T.PlaneGeometry(4.5,7).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:steelFoam(),transparent:true,depthWrite:false,opacity:.7}));sp.position.set(0,-.05,-8.5);sp.rotation.y=Math.PI;G.add(sp);
+ S.add(G);return G}
+// sea fort on a rock like Havana's El Morro: sloping stone bastions in a wedge pointing to sea (+z), a keep, and a round
+// lighthouse tower about 25 m tall with a gallery and lantern. x,z = centre, y = height of the rock top. Returns the group
+function morroFort(x,z,y){const G=new T.Group();G.position.set(x,y,z);S.add(G);const st=wallM('.70,.62,.48','.82,.74,.58',['.35','.8']);
+ const wall=(x0,z0,x1,z1,h,th)=>{const l=Math.hypot(x1-x0,z1-z0),g=new T.BoxGeometry(l,h,th);const pp=g.attributes.position;for(let i=0;i<pp.count;i++)if(pp.getY(i)>0)pp.setZ(i,pp.getZ(i)*.55);g.computeVertexNormals();const m=mesh(g,st,(x0+x1)/2,h/2-3,(z0+z1)/2,G);m.rotation.y=-Math.atan2(z1-z0,x1-x0);return m};
+ const pts=[[-70,-20],[-30,40],[10,52],[40,30],[55,-25],[0,-45]];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];wall(a[0],a[1],b[0],b[1],13,7)}
+ sc(mesh(box,st,-5,4,0,G),70,6,60);sc(mesh(box,st,-10,9,-5,G),30,8,26);sc(mesh(box,st,-10,14,-5,G),20,4,16);
+ const tw=new T.Group();tw.position.set(8,6,42);G.add(tw);mesh(new T.CylinderGeometry(2.6,3.4,24,20),LM('#d8ccb2'),0,12,0,tw);mesh(new T.CylinderGeometry(3.6,3.6,.5,20),LM('#c9bda3'),0,24.2,0,tw);
+ mesh(new T.CylinderGeometry(1.9,1.9,3,14),new T.MeshLambertMaterial({color:'#fff4c0',emissive:'#c9a84a'}),0,26,0,tw);mesh(new T.ConeGeometry(2.3,2.2,14),LM('#5a4a3a'),0,28.6,0,tw);
+ for(let i=0;i<5;i++)sc(mesh(box,dark,Math.sin(i*1.3)*2.95,4+i*4,Math.cos(i*1.3)*2.95,tw),.6,1.2,.6);return G}
