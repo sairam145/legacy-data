@@ -1,0 +1,371 @@
+{
+"slug": "cuba-us-67-years",
+"format": "wide",
+"overlay": "overlay-wide.js",
+"voice": {
+"speaker": 6,
+"speed": 0.97
+},
+"lines": [
+{
+"id": "a1",
+"text": "Before dawn on Monday, the twenty eighth of December, American fighter jets struck a military site in the harbour of Havana, the capital of Cuba.",
+"gap": 0.75
+},
+{
+"id": "a2",
+"text": "To many people it felt sudden. But the road to that night is sixty seven years long, and it runs through this very harbour.",
+"gap": 0.75
+},
+{
+"id": "a3",
+"text": "A revolution. A failed invasion. Thirteen days when the world almost went to nuclear war. One of the longest embargoes in modern history. And this year, an island going dark.",
+"gap": 0.75
+},
+{
+"id": "a4",
+"text": "This is the whole story, year by year, told from both sides. What each government says, what the rest of the world said, and what is still unclear.",
+"gap": 0.75
+},
+{
+"id": "a5",
+"text": "Our traveler starts here, on the Malecón, the long sea wall of Havana. North, across about {90|ninety} miles of water, lies Florida.",
+"gap": 1.0
+},
+{
+"id": "b1",
+"text": "Go back to the first days of January, {1959|nineteen fifty nine}. Cuba's dictator, Fulgencio Batista, has fled the island in the night.",
+"gap": 0.75
+},
+{
+"id": "b2",
+"text": "Rebel forces led by a young lawyer, Fidel Castro, take control of Havana. Crowds fill these streets to welcome them.",
+"gap": 0.75
+},
+{
+"id": "b3",
+"text": "At first, Washington recognised the new government. But within months, the two neighbours began to pull apart.",
+"gap": 0.75
+},
+{
+"id": "b4",
+"text": "Castro's government took over land, factories, banks and oil refineries. Many of them belonged to American companies.",
+"gap": 0.75
+},
+{
+"id": "b5",
+"text": "Cuba turned to the Soviet Union, America's rival in the Cold War, for trade and for oil. Remember the oil. It runs through this whole story.",
+"gap": 0.75
+},
+{
+"id": "b6",
+"text": "In October {1960|nineteen sixty}, the United States imposed its first trade embargo on Cuba. In January {1961|nineteen sixty one}, it cut diplomatic ties.",
+"gap": 0.75
+},
+{
+"id": "b7",
+"text": "Thousands of Cubans who opposed the revolution left for Florida. Many settled in Miami, just over the horizon from this sea wall.",
+"gap": 1.0
+},
+{
+"id": "c1",
+"text": "In April {1961|nineteen sixty one}, about {1,400|fourteen hundred} Cuban exiles, trained and armed by the C.I.A., landed at the Bay of Pigs, on Cuba's south coast.",
+"gap": 0.75
+},
+{
+"id": "c2",
+"text": "Their plan depended on the island rising up to join them. It did not. Castro's forces surrounded the beaches.",
+"gap": 0.75
+},
+{
+"id": "c3",
+"text": "Within three days the invasion had failed, and more than a thousand men were taken prisoner.",
+"gap": 0.75
+},
+{
+"id": "c4",
+"text": "Cuba still celebrates it as a great victory. In Washington, it was a deep embarrassment for a brand new president, John F. Kennedy.",
+"gap": 1.0
+},
+{
+"id": "c5",
+"text": "The landing beach, Playa Girón, is now home to a museum of the Cuban victory.",
+"gap": 0.75
+},
+{
+"id": "c6",
+"text": "Most of the prisoners were freed in December {1962|nineteen sixty two}, in exchange for food and medicine worth about {53|fifty three} million dollars.",
+"gap": 0.75
+},
+{
+"id": "c7",
+"text": "Many historians say the failed invasion pushed Havana even closer to Moscow. And Moscow was about to make a far bigger move.",
+"gap": 1.0
+},
+{
+"id": "d1",
+"text": "Eighteen months later, on the fourteenth of October {1962|nineteen sixty two}, an American spy plane flew high over western Cuba and photographed something new.",
+"gap": 0.75
+},
+{
+"id": "d2",
+"text": "Soviet nuclear missile sites, still under construction. From here, missiles like these could reach Washington and most of the eastern United States.",
+"gap": 0.75
+},
+{
+"id": "d3",
+"text": "On the twenty second of October, Kennedy told the world on television. He ordered a naval quarantine, a line of warships to stop any more weapons reaching Cuba.",
+"gap": 0.75
+},
+{
+"id": "d4",
+"text": "Two days later, Soviet ships heading for the line stopped short of it. For thirteen days in all, the two superpowers stood on the edge of nuclear war.",
+"gap": 0.75
+},
+{
+"id": "d5",
+"text": "On the twenty eighth of October, the Soviet leader, Nikita Khrushchev, agreed to remove the missiles. In secret, America agreed to remove its own missiles from Turkey.",
+"gap": 0.75
+},
+{
+"id": "d6",
+"text": "Castro was furious about the deal. And the ships at sea, the line that decided what could and could not reach Cuba, would return to this story decades later.",
+"gap": 1.0
+},
+{
+"id": "e1",
+"text": "In February {1962|nineteen sixty two}, Kennedy had already widened the trade ban into a full embargo. More than six decades later, it is still in place.",
+"gap": 0.75
+},
+{
+"id": "e2",
+"text": "For thirty years, Soviet oil and money kept Cuba running. Then, at the start of the {1990s|nineteen nineties}, the Soviet Union collapsed.",
+"gap": 0.75
+},
+{
+"id": "e3",
+"text": "Cuba lost its main supplier almost overnight. Cubans call the years that followed the Special Period. Buses stopped, factories closed, and blackouts became part of daily life.",
+"gap": 0.75
+},
+{
+"id": "e4",
+"text": "Washington tightened the pressure. A law passed in {1996|nineteen ninety six}, known as Helms Burton, wrote the embargo into American law. Now only Congress can lift it.",
+"gap": 0.75
+},
+{
+"id": "e5",
+"text": "Since {1992|nineteen ninety two}, the United Nations General Assembly has voted almost every year to call for the embargo to end.",
+"gap": 0.75
+},
+{
+"id": "e6",
+"text": "This year's vote, in October, was {130|a hundred and thirty} countries in favour and {17|seventeen} against, with {25|twenty five} abstaining. That was the weakest support in about twenty years.",
+"gap": 0.75
+},
+{
+"id": "e7",
+"text": "The United States says the embargo is about democracy and human rights in Cuba. Cuba's government calls it a blockade, and blames it for much of the island's poverty.",
+"gap": 0.75
+},
+{
+"id": "e8",
+"text": "Critics of the Cuban government point to its own choices as well, a state controlled economy and little room for dissent. Both arguments are still made today.",
+"gap": 1.0
+},
+{
+"id": "f1",
+"text": "Then, in December {2014|twenty fourteen}, came a surprise. The two governments announced that they would restore diplomatic relations.",
+"gap": 0.75
+},
+{
+"id": "f2",
+"text": "In the summer of {2015|twenty fifteen}, the American embassy here on the Malecón reopened, more than fifty years after it had closed.",
+"gap": 0.75
+},
+{
+"id": "f3",
+"text": "In March {2016|twenty sixteen}, President Barack Obama landed in Havana. He was the first sitting American president to visit Cuba in eighty eight years.",
+"gap": 0.75
+},
+{
+"id": "f4",
+"text": "Cruise ships sailed into this harbour. American tourists walked these streets. Small private cafés and guest houses opened. But the embargo itself stayed.",
+"gap": 0.75
+},
+{
+"id": "f4b",
+"text": "In {2016|twenty sixteen}, regular airline flights between the two countries began again, for the first time in more than fifty years.",
+"gap": 0.75
+},
+{
+"id": "f5",
+"text": "From {2017|twenty seventeen}, the next administration rolled back much of the opening, and new sanctions followed year after year.",
+"gap": 0.75
+},
+{
+"id": "f6",
+"text": "Inside Cuba, money ran short and the old power plants kept failing. Since {2020|twenty twenty}, a record wave of Cubans has left the island.",
+"gap": 1.0
+},
+{
+"id": "g1",
+"text": "Then came {2026|twenty twenty six}. On the third of January, American forces seized Venezuela's president, Nicolás Maduro, in Caracas.",
+"gap": 0.75
+},
+{
+"id": "g2",
+"text": "For more than twenty years, Venezuela had sent Cuba cheap oil. After the operation in Caracas, that oil stopped coming.",
+"gap": 0.75
+},
+{
+"id": "g3",
+"text": "At the end of January, Washington ordered tariffs on any country that supplies oil to Cuba. Suppliers came under heavy pressure to stop.",
+"gap": 0.75
+},
+{
+"id": "g4",
+"text": "Tankers turned around. Fuel shipments were stopped at sea. Sixty four years after the quarantine line, ships bound for Cuba were being turned away again.",
+"gap": 0.75
+},
+{
+"id": "g5",
+"text": "Washington kept up the pressure on the government in Havana. Havana blamed the blockade for the hardship that followed.",
+"gap": 1.0
+},
+{
+"id": "h1",
+"text": "Without fuel, the island began to go dark. Power plants shut down, and the national grid collapsed more than once.",
+"gap": 0.75
+},
+{
+"id": "h2",
+"text": "In some areas, the lights were off for most of the day. Food and medicine ran short. Hospitals rationed care.",
+"gap": 0.75
+},
+{
+"id": "h3",
+"text": "Through the year, the two governments traded warnings. Reports of quiet talks came and went, and were denied.",
+"gap": 0.75
+},
+{
+"id": "h4",
+"text": "In December, American warships were seen close to the Cuban coast. Cuba warned that any attack would be met with force.",
+"gap": 0.75
+},
+{
+"id": "h5",
+"text": "Caribbean leaders offered to mediate. Some members of Congress warned against military action. And Havana waited.",
+"gap": 1.0
+},
+{
+"id": "i1",
+"text": "Then, early on Monday, the twenty eighth of December {2026|twenty twenty six}, it happened.",
+"gap": 0.75
+},
+{
+"id": "i2",
+"text": "American officials say {F-35|F thirty five} fighter jets struck a military facility and a naval shipyard here, in the Port of Havana.",
+"gap": 0.75
+},
+{
+"id": "i3",
+"text": "According to officials quoted by American media, the main targets were warehouses that held Cuban military drones, built for the air and for the sea.",
+"gap": 0.75
+},
+{
+"id": "i4",
+"text": "The American president announced the strike on social media and called it a success. Washington says Cuba's drone and missile program was a direct threat to the United States.",
+"gap": 0.75
+},
+{
+"id": "i5",
+"text": "American officials say no aircraft or ships were fired on. Cuba's president said one person was injured, and that a fire was put out.",
+"gap": 0.75
+},
+{
+"id": "i6",
+"text": "Washington says it has evidence of the drone threat, but it has not made it public. Some independent experts who studied the released images have questioned them.",
+"gap": 1.0
+},
+{
+"id": "i7",
+"text": "In {1962|nineteen sixty two}, the danger Washington named was Soviet missiles in Cuba. In {2026|twenty twenty six}, the danger it named was Cuban drones.",
+"gap": 1.0
+},
+{
+"id": "j1",
+"text": "Cuba's answer came within hours. Its president called the attack completely unjustified, and the reason given for it false.",
+"gap": 0.75
+},
+{
+"id": "j2",
+"text": "Cuba said it was cutting diplomatic ties with the United States, ordered American diplomats to leave, and called for emergency meetings at the United Nations.",
+"gap": 0.75
+},
+{
+"id": "j3",
+"text": "Outside the American embassy on the Malecón, crowds gathered in protest. In Miami, some Cuban Americans celebrated in the streets.",
+"gap": 0.75
+},
+{
+"id": "j4",
+"text": "The head of the United Nations said the attack violated international law. Mexico, Brazil, China and Russia condemned it.",
+"gap": 0.75
+},
+{
+"id": "j5",
+"text": "European leaders urged restraint and questioned its legal basis. The presidents of Argentina and Colombia welcomed it.",
+"gap": 0.75
+},
+{
+"id": "j6",
+"text": "In Washington, some lawmakers said they had seen no proof of an imminent threat, and pushed for a vote to limit any further military action.",
+"gap": 0.75
+},
+{
+"id": "j7",
+"text": "So the same night is told in two very different ways. A threat removed, says Washington. An illegal attack on a sovereign country, says Havana.",
+"gap": 1.0
+},
+{
+"id": "k1",
+"text": "So what do we still not know? First, the evidence. The claims about the drones have not been independently confirmed.",
+"gap": 0.75
+},
+{
+"id": "k2",
+"text": "Second, whether this was a single night. American officials suggested no more strikes were planned. The president suggested there could be more.",
+"gap": 0.75
+},
+{
+"id": "k3",
+"text": "Third, the damage. Beyond the one injury reported by Cuba, the full picture on the ground is still unclear.",
+"gap": 0.75
+},
+{
+"id": "k4",
+"text": "And fourth, what comes next for the millions of Cubans who live on this island, still waiting for fuel, for power, and for an answer.",
+"gap": 1.0
+},
+{
+"id": "k5",
+"text": "Neither side has said what would end the standoff. Cuba says it will defend itself. Washington has not set out its demands in public.",
+"gap": 1.0
+},
+{
+"id": "z1",
+"text": "Sixty seven years ago, this story began with crowds on this sea wall. In {1962|nineteen sixty two}, it was ships at sea. This year, it was fuel, and then fighter jets.",
+"gap": 0.75
+},
+{
+"id": "z2",
+"text": "Tonight, the harbour is quiet again. The lighthouse still turns. And the same {90|ninety} miles of water still lie between the two countries.",
+"gap": 0.75
+},
+{
+"id": "z3",
+"text": "Where does it go from here? Tell us what you think in the comments.",
+"gap": 1.2
+}
+]
+}

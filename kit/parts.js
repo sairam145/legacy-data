@@ -362,3 +362,22 @@ function morroFort(x,z,y){const G=new T.Group();G.position.set(x,y,z);S.add(G);c
  const tw=new T.Group();tw.position.set(8,6,42);G.add(tw);mesh(new T.CylinderGeometry(2.6,3.4,24,20),LM('#d8ccb2'),0,12,0,tw);mesh(new T.CylinderGeometry(3.6,3.6,.5,20),LM('#c9bda3'),0,24.2,0,tw);
  mesh(new T.CylinderGeometry(1.9,1.9,3,14),new T.MeshLambertMaterial({color:'#fff4c0',emissive:'#c9a84a'}),0,26,0,tw);mesh(new T.ConeGeometry(2.3,2.2,14),LM('#5a4a3a'),0,28.6,0,tw);
  for(let i=0;i<5;i++)sc(mesh(box,dark,Math.sin(i*1.3)*2.95,4+i*4,Math.cos(i*1.3)*2.95,tw),.6,1.2,.6);return G}
+// 1950s American car (about 5.4 x 2 x 1.5 m), the kind still driven on the streets of Havana. Origin at ground centre, front on +z.
+function oldCarG(c='#5fb7a6',top='#f3efe6'){const ch='#d9dde0',P=[[new T.BoxGeometry(2,.62,5.3).translate(0,.62,0),c],[new T.BoxGeometry(1.96,.16,5.36).translate(0,.95,0),c],
+ [new T.BoxGeometry(1.72,.56,2.3).translate(0,1.3,-.25),top],[new T.BoxGeometry(1.76,.46,.06).translate(0,1.27,.92).rotateX(0),'#2c3a44'],[new T.BoxGeometry(1.76,.42,.06).translate(0,1.27,-1.42),'#2c3a44'],
+ [new T.BoxGeometry(.06,.4,2.0).translate(.87,1.3,-.25),'#2c3a44'],[new T.BoxGeometry(.06,.4,2.0).translate(-.87,1.3,-.25),'#2c3a44'],
+ [new T.BoxGeometry(2.1,.18,.16).translate(0,.45,2.68),ch],[new T.BoxGeometry(2.1,.18,.16).translate(0,.45,-2.68),ch],[new T.BoxGeometry(1.5,.22,.05).translate(0,.72,2.66),ch],
+ [new T.BoxGeometry(2.02,.05,5.2).translate(0,.78,0),ch]];
+ for(const s of[-1,1]){P.push([prism().scale(.14,.34,1.1).translate(s*.9,1.16,-2.1),c],[new T.SphereGeometry(.13,8,6).translate(s*.7,.75,2.66),'#fff6d0'],[new T.BoxGeometry(.12,.12,.04).translate(s*.85,.8,-2.67),'#c8231f']);
+  for(const z of[-1.65,1.6])P.push([cyl(.36,.36,.26,s*.92,.36,z,14).rotateZ(0),'#1c1c1e'],[new T.CylinderGeometry(.36,.36,.26,14).rotateZ(Math.PI/2).translate(s*.92,.36,z),'#1c1c1e'],[new T.CylinderGeometry(.2,.2,.28,10).rotateZ(Math.PI/2).translate(s*.92,.36,z),ch])}
+ return merge(P)}
+// steel warship (destroyer type, L metres long, about 1/10 as wide). Origin at the waterline centre, bow on +z.
+function warshipG(L=120,c='#7b838a'){const B=L*.105,H=L*.06,s=new T.Shape();s.moveTo(-B/2,-L/2);s.lineTo(B/2,-L/2);s.lineTo(B/2,L*.2);s.quadraticCurveTo(B/2,L*.42,0,L/2);s.quadraticCurveTo(-B/2,L*.42,-B/2,L*.2);s.closePath();
+ const g=new T.ExtrudeGeometry(s,{depth:H,bevelEnabled:false,curveSegments:10});g.rotateX(-Math.PI/2);g.rotateY(Math.PI);g.translate(0,-H*.35,0);const dk=new T.ShapeGeometry(s,10);dk.rotateX(-Math.PI/2);dk.rotateY(Math.PI);dk.translate(0,H*.66,0);
+ const P=[[g,c],[dk,'#5d6266'],[new T.BoxGeometry(B*1.01,H*.18,L*.8).translate(0,-H*.27,-L*.06),'#3b3f44']],y=H*.65,bx=(x,yy,z,a,b,cc,col=c)=>P.push([new T.BoxGeometry(a,b,cc).translate(x,y+yy+b/2,z),col]);
+ bx(0,0,L*.12,B*.62,H*.5,L*.13);bx(0,H*.5,L*.15,B*.5,H*.34,L*.07,'#8d959b');bx(0,H*.84,L*.165,B*.52,H*.06,L*.05,'#3a4046');bx(0,0,-L*.12,B*.55,H*.38,L*.2);
+ for(const z of[L*.01,-L*.09])P.push([cyl(B*.11,B*.13,H*.9,0,y+H*.75,z,12),'#6a7076'],[cyl(B*.115,B*.115,H*.08,0,y+H*1.2,z,12),'#2b2e31']);
+ P.push([cyl(.35,.5,H*1.5,0,y+H*1.35,L*.11,6),'#5f656a'],[new T.BoxGeometry(B*.5,.3,.3).translate(0,y+H*1.7,L*.11),'#5f656a'],[new T.BoxGeometry(B*.3,.6,1.2).translate(0,y+H*2.1,L*.11),'#d9dcdf']);
+ for(const z of[L*.33,-L*.36]){const d=z>0?1:-1;P.push([cyl(B*.2,B*.22,H*.32,0,y+H*.16,z,14),'#6f767c'],[new T.CylinderGeometry(.22,.26,L*.07,8).rotateX(Math.PI/2).translate(0,y+H*.22,z+d*L*.05),'#3a3f44'])}
+ for(const s2 of[-1,1])P.push([new T.BoxGeometry(.25,H*.25,L*.5).translate(s2*B*.46,y+H*.12,-L*.03),'#9aa1a6']);
+ return merge(P)}
