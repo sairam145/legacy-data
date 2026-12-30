@@ -5,7 +5,7 @@ Quality bar: the two Shorts in `examples/`. Publish nothing weaker. No video is 
 
 ## Steps
 1. `bash setup.sh`
-2. Read `topics.json` and `published.json`. Pick one idea that is not used, and not close to the last 5 videos in subject or structure.
+2. Read `topics.json` and `published.json`. Pick one idea that is not used, and not close to the last 5 videos in subject or structure. Follow the Topics section below, and rotate the kinds: never the same kind as the previous video.
 3. Check every fact and number with web search: at least 2 good sources. Drop what you cannot confirm. Say "about" for estimates and "still debated" where it is.
 4. Create `scenes/<slug>/` with the four files below.
 5. `python3 make.py <slug> voice`, then use the printed word times for everything on screen.
@@ -20,8 +20,21 @@ Quality bar: the two Shorts in `examples/`. Publish nothing weaker. No video is 
 - `sound.py`: starts with `from soundkit import *`, ends with `finish()`.
 - `details.json`: slug, title (under 70 characters), description (2-4 short paragraphs), hashtags (3-5), tags (8-12), slot ("morning" = 10 AM, "afternoon" = 2 PM, "night" = 7 PM New York time, given in your task), sources (2+ links), realistic_ai false.
 
+## Topics (what gets views and subscribers)
+Pick from these kinds, in rotation. Every video must give people something to argue about or send to a friend.
+- **Comparison**: put two things side by side in 3D at real size, or two eras, armies, cities, ships, wonders. Compare facts only (sizes, weights, numbers, dates); never invent who "would win". End by asking the viewer which side they pick.
+- **Mystery**: a real unsolved question. Give the leading explanations fairly, say "still debated", and ask the viewer for their theory.
+- **"That can't be true"**: a surprising but checked timeline or scale fact (Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid).
+- **Myth-busting**: something most people believe that is wrong (Vikings did not wear horned helmets). Show the myth, then the evidence.
+- **Disaster or survival**: real events told as a story with a clear "how does it end", no gore.
+- **Everyday life back then**: food, toilets, pay, school, what things cost.
+No current politics or ongoing wars: the facts keep changing, comments turn hostile and ads pay less.
+Title: a curiosity question or a "this can't be true" claim, under 60 characters, no "(3D)" at the end. Example: "How did Vikings reach America 471 years before Columbus?"
+
 ## Script
-- 125-155 words, 45-60 seconds. The first line is a "What if" or a surprising claim, under 4 seconds.
+- 100-125 words, 35-45 seconds: shorter Shorts are watched to the end more often. The first line is a question or a surprising claim, under 3 seconds, and the first frame already shows the most dramatic image of the video (not a calm establishing shot).
+- Put the hook as big text on screen for the first 2 seconds (use `callouts` or your own text), so silent viewers get it too.
+- The last line must flow back into the first line, so the video loops smoothly when it replays. Just before it, ask the viewer one short question they will want to answer in the comments.
 - One number that keeps climbing or falling: height, depth, year, distance, day. It drives the counter and lands on its exact value as it is spoken.
 - One fact people will want to argue about or send to a friend. End on the viewer or on an image that leads back to the first frame.
 - Each video needs its own angle and shape. Never reuse sentences or the "At X meters" pattern twice in a row: YouTube does not monetize templated videos.
@@ -29,6 +42,7 @@ Quality bar: the two Shorts in `examples/`. Publish nothing weaker. No video is 
 
 ## Picture
 - One continuous camera path, no cuts. Something new in view every 3-5 seconds. Start wide and striking: the first frame is the thumbnail.
+- In a comparison, keep both things in view together at least once, side by side at real size, with tags.
 - Our guide, the traveler in the red cloak (`moveTraveler`), appears in every video, including the first 5 seconds.
 - Build at least 2 new models for each video from simple shapes with detail. Do not only rearrange kit parts. Move a good new model into `kit/parts.js` as a function so later videos can use it.
 - Real sizes in metres. Show scale with people.
@@ -57,7 +71,7 @@ If you cannot reach the quality bar, push nothing and say why in two sentences.
 ## Daily schedule (fixed)
 - 10 AM: Short (slot "morning"). 2 PM: Short (slot "afternoon"). 7 PM: 10-minute video (slot "night").
 - Videos are uploaded scheduled to go public at their slot time. Every description ends with its hashtags.
-- Any topic is allowed if it can go viral: ancient history, mysteries, wars, and current geopolitics. For current events: two independent reputable sources for every claim, no opinion, no side-taking, no invented quotes, real modern people only as named facts (never voiced, never shown as 3D likenesses).
+- Topics follow the Topics section above, for the 10-minute video too (for example a big comparison, a famous mystery, or a disaster told in full). No current politics or ongoing wars.
 
 ## The 10-minute video (slot "night")
 - `topic.json` with `"format":"wide"`, speed 0.97, 60-80 lines, voice total 610-660 s (10 min 10 s at least). Chapters every 60-90 s.
