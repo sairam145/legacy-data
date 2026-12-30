@@ -1,0 +1,15 @@
+{
+"slug": "san-clemente-layers",
+"voice": {"speaker": 6, "speed": 1.03},
+"lines": [
+{"id": "hook", "text": "This church in Rome is standing on top of another church.", "gap": 0.35},
+{"id": "place", "text": "This is San Clemente, a short walk from the Colosseum. The church you walk into was begun in {1108|eleven oh eight}.", "gap": 0.3},
+{"id": "dig", "text": "In {1857|eighteen fifty seven}, a priest named Joseph Mullooly dug beneath it, and found an older church, buried in rubble.", "gap": 0.3},
+{"id": "lower", "text": "It is centuries older. Saint Jerome wrote about it in {392|three ninety two}. Why it was buried is still debated.", "gap": 0.3},
+{"id": "roman", "text": "Below that are Roman rooms from the first century. Around {200|two hundred} AD, one became a hidden temple to the god Mithras.", "gap": 0.3},
+{"id": "fire", "text": "Deeper still are walls that burned in Rome's great fire, in {64|sixty four} AD.", "gap": 0.3},
+{"id": "depth", "text": "From today's street, that's about {20|twenty} metres down. The city kept building on top of its own rubble.", "gap": 0.3},
+{"id": "water", "text": "And at the very bottom, you can still hear water. An underground stream, running in the dark.", "gap": 0.35},
+{"id": "end", "text": "So the floor you stand on in Rome? It's just the newest layer.", "gap": 0.6}
+]
+}
