@@ -1,6 +1,6 @@
 # Legacy Data: how to make one Short
 
-You run unattended. Make ONE new 3D history Short and push it. Do not ask questions.
+You run unattended. Make ONE new 3D "What if" Short for the One Change channel and push it. Do not ask questions.
 Quality bar: the two Shorts in `examples/`. Publish nothing weaker. No video is better than a bad one.
 
 ## Steps
@@ -20,16 +20,19 @@ Quality bar: the two Shorts in `examples/`. Publish nothing weaker. No video is 
 - `sound.py`: starts with `from soundkit import *`, ends with `finish()`.
 - `details.json`: slug, title (under 70 characters), description (2-4 short paragraphs), hashtags (3-5), tags (8-12), slot ("morning" = 10 AM, "afternoon" = 2 PM, "night" = 7 PM New York time, given in your task), sources (2+ links), realistic_ai false.
 
-## Topics (what gets views and subscribers)
-Pick from these kinds, in rotation. Every video must give people something to argue about or send to a friend.
-- **Comparison**: put two things side by side in 3D at real size, or two eras, armies, cities, ships, wonders. Compare facts only (sizes, weights, numbers, dates); never invent who "would win". End by asking the viewer which side they pick.
-- **Mystery**: a real unsolved question. Give the leading explanations fairly, say "still debated", and ask the viewer for their theory.
-- **"That can't be true"**: a surprising but checked timeline or scale fact (Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid).
-- **Myth-busting**: something most people believe that is wrong (Vikings did not wear horned helmets). Show the myth, then the evidence.
-- **Disaster or survival**: real events told as a story with a clear "how does it end", no gore.
-- **Everyday life back then**: food, toilets, pay, school, what things cost.
-No current politics or ongoing wars: the facts keep changing, comments turn hostile and ads pay less.
-Title: a curiosity question or a "this can't be true" claim, under 60 characters, no "(3D)" at the end. Example: "How did Vikings reach America 471 years before Columbus?"
+## Topics: the channel is One Change ("What if")
+Every video starts from a real, checked moment, changes ONE thing, and follows what might have happened next.
+If `topics.json` has a `next` list with an entry for your slot, make that one first. Otherwise pick from these kinds, in rotation (never the same kind as the previous video):
+- **Alternate history**: one moment goes the other way (What if the Library of Alexandria never burned?).
+- **It happened today**: an ancient wonder or event placed in today's world at real size, with real numbers (What if the Colossus of Rhodes stood in New York Harbor?).
+- **Ancient meets modern**: two things side by side at real size (a Roman legion next to a modern city block). Compare facts only; never invent who "would win".
+- **Disaster avoided**: what if a famous disaster had been warned or missed (What if the Titanic had seen the iceberg 30 seconds earlier?).
+Rules for every What If:
+- The first part is what really happened: every fact checked with 2 good sources.
+- Then the one change, clearly labelled: a "WHAT IF" callout stays on screen for the whole imagined part, and the script says "imagine", "might" or "could". Build the consequences on real arguments historians or scientists have made, and say "some historians think" where they do. Never present an imagined event as real.
+- End with a question for the comments: "What would you change?" or "Better or worse?"
+- No real modern people, no invented quotes, no current politics or ongoing wars, no gore.
+Title: "What if ...?" under 60 characters, no "(3D)".
 
 ## Script
 - 100-125 words, 35-45 seconds: shorter Shorts are watched to the end more often. The first line is a question or a surprising claim, under 3 seconds, and the first frame already shows the most dramatic image of the video (not a calm establishing shot).
@@ -70,8 +73,8 @@ If you cannot reach the quality bar, push nothing and say why in two sentences.
 
 ## Daily schedule (fixed)
 - 10 AM: Short (slot "morning"). 2 PM: Short (slot "afternoon"). 7 PM: 10-minute video (slot "night").
-- Videos are uploaded scheduled to go public at their slot time. The channel is called Time Traveler, and our guide in the red cloak is the time traveler. Every description ends with the line "Follow Time Traveler for more history you can see." and then its hashtags.
-- Topics follow the Topics section above, for the 10-minute video too (for example a big comparison, a famous mystery, or a disaster told in full). No current politics or ongoing wars.
+- Videos are uploaded scheduled to go public at their slot time. The channel is called One Change. Our guide in the red cloak is the traveler who makes the one change. Every description ends with the line "Follow One Change for a new What If every day." and then its hashtags (use #WhatIf as one of them).
+- Topics follow the Topics section above, for the 10-minute video too: the real story first, then the one change, then the ripple decade by decade in chapters, with what historians argue. No current politics or ongoing wars.
 
 ## The 10-minute video (slot "night")
 - `topic.json` with `"format":"wide"`, speed 0.97, 60-80 lines, voice total 610-660 s (10 min 10 s at least). Chapters every 60-90 s.

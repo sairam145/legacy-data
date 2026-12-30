@@ -1,5 +1,5 @@
 {
- "note": "Pick the first unused idea, or a stronger one of your own. Add the slug to used when you start.",
+ "note": "One Change: every video is a What If. Take your slot's entry from next first, then remove it from next. Otherwise pick an unused idea of the next kind in rotation, or a stronger What If of your own.",
  "used": [
   "great-pyramid-layer-by-layer",
   "history-is-a-road",
@@ -29,32 +29,43 @@
   "mohenjo-daro-city-of-wells"
  ],
  "ideas": [
-  "One night in ancient Rome, hour by hour (the streets after dark, carts banned by day)",
-  "What if the Colosseum was flooded for a sea battle, meter by meter",
-  "How deep is ancient Rome buried under modern Rome, meter by meter",
-  "The Antikythera mechanism: shrink inside a 2,000-year-old computer",
-  "How far could a Roman letter travel, day by day",
-  "Babylon's great tower, level by level",
-  "The First Emperor's tomb, from the grass down to the rivers of mercury",
-  "Ancient cities by population: stack them until Rome appears",
-  "The Colossus of Rhodes next to things you know, size by size",
-  "The Persian Royal Road: a message crosses an empire, day by day",
-  "How much did a Roman soldier carry, kilo by kilo",
-  "The Library of Alexandria: how many scrolls, shelf by shelf",
-  "Hannibal crosses the Alps, meter by meter of height",
-  "Why Roman concrete still stands under the sea, year by year",
-  "Stonehenge: drag one stone from the quarry, kilometer by kilometer",
-  "A Viking ship reaches America, day by day",
-  "Roman aqueduct: ride a drop of water to the city",
-  "Carthage's circular war harbor, ship by ship",
-  "The Bronze Age collapse, city by city",
-  "Easter Island: how tall the statues really are under the ground",
-  "The Great Wall by dynasty: which parts are really ancient",
-  "Machu Picchu from river to summit, terrace by terrace",
-  "What one day cost in ancient Rome, coin by coin",
-  "The deepest ancient wells, step by step",
-  "The Pantheon's dome: why it gets lighter toward the top",
-  "How the moai, obelisks and big stones compare, ton by ton",
-  "The Silk Road: one bolt of silk, city by city"
+  "ALTERNATE: What if the Vikings had stayed in America?",
+  "ALTERNATE: What if Rome had used its steam toy (Hero's aeolipile) to build engines?",
+  "ALTERNATE: What if Alexander the Great had lived 30 more years?",
+  "ALTERNATE: What if the Black Death had never reached Europe?",
+  "ALTERNATE: What if Carthage had beaten Rome?",
+  "ALTERNATE: What if the printing press came 1,000 years early?",
+  "ALTERNATE: What if the Spanish Armada had landed in England?",
+  "ALTERNATE: What if Napoleon had won at Waterloo?",
+  "ALTERNATE: What if the Antikythera mechanism's makers kept building?",
+  "TODAY: What if the Great Pyramid were built today: cost, machines and time?",
+  "TODAY: What if the Hanging Gardens were in a modern city?",
+  "TODAY: What if the Pharos lighthouse stood in today's Alexandria?",
+  "TODAY: What if Vesuvius erupted on modern Naples?",
+  "TODAY: What if the Colosseum hosted a match today: tickets, crowds, size?",
+  "TODAY: What if the Great Wall were built today?",
+  "MEETS: What if a Roman legion marched into a modern city block?",
+  "MEETS: What if a Viking longship met a modern lifeboat?",
+  "MEETS: What if the Titanic sailed next to a modern cruise ship?",
+  "MEETS: What if a medieval castle faced a modern bulldozer?",
+  "AVOIDED: What if the Titanic had seen the iceberg 30 seconds earlier?",
+  "AVOIDED: What if Pompeii had been warned a day earlier?",
+  "AVOIDED: What if the Hindenburg had used helium?",
+  "AVOIDED: What if the Library of Alexandria had made copies elsewhere?",
+  "AVOIDED: What if the Vasa had been built 1 metre wider?"
+ ],
+ "next": [
+  {
+   "slot": "morning",
+   "idea": "ALTERNATE: What if the Library of Alexandria never burned? (the real story: it declined over centuries, not one fire)"
+  },
+  {
+   "slot": "afternoon",
+   "idea": "TODAY: What if the Colossus of Rhodes stood in New York Harbor today, next to the Statue of Liberty?"
+  },
+  {
+   "slot": "night",
+   "idea": "ALTERNATE (long): What if Rome never fell? The real fall, the one change, and the ripple century by century"
+  }
  ]
 }
