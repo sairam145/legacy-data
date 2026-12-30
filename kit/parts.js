@@ -381,3 +381,27 @@ function warshipG(L=120,c='#7b838a'){const B=L*.105,H=L*.06,s=new T.Shape();s.mo
  for(const z of[L*.33,-L*.36]){const d=z>0?1:-1;P.push([cyl(B*.2,B*.22,H*.32,0,y+H*.16,z,14),'#6f767c'],[new T.CylinderGeometry(.22,.26,L*.07,8).rotateX(Math.PI/2).translate(0,y+H*.22,z+d*L*.05),'#3a3f44'])}
  for(const s2 of[-1,1])P.push([new T.BoxGeometry(.25,H*.25,L*.5).translate(s2*B*.46,y+H*.12,-L*.03),'#9aa1a6']);
  return merge(P)}
+// Norse turf building (L'Anse aux Meadows style): thick turf walls with a turf roof, wooden door on the side facing -z (before turning).
+// x,y,z = centre on the ground, L along x, W across, H to the ridge. Needs a material named turfM in the scene, or pass one.
+function turfHouse(x,y,z,L,W,H,ry=0,m=typeof turfM!='undefined'?turfM:LM('#5a4a30')){const grp=new T.Group();const g=new T.BoxGeometry(1,1,1,20,8,12),p=g.attributes.position,hw=Math.min(1.9,H*.42);
+ for(let i=0;i<p.count;i++){const xn=p.getX(i),yn=p.getY(i)+.5,zn=p.getZ(i);const u=Math.abs(2*xn),ax=Math.abs(2*zn);const bw=W/2*(1-.13*u*u),He=H-.9*Math.pow(u,4);
+  const top=hw+(He-hw)*(1-Math.pow(ax,1.35));const yy=yn*top+.12*(n2(xn*9+x,zn*7+z)-.5)*yn;const xx=xn*L*(1-.06*yn);p.setXYZ(i,xx,yy,Math.sign(zn)*ax*bw*(1-.1*yn))}
+ g.computeVertexNormals();mesh(g,m,0,0,0,grp);
+ // door frame and dark doorway on the long side
+ const dz=-W/2*(1-.13*.0)+.25;sc(mesh(box,LM('#1a120c'),L*.12,.85,dz-.05,grp),.9,1.7,.6);for(const s of[-1,1])sc(mesh(box,wood,L*.12+s*.52,.9,dz-.3,grp),.14,1.8,.18);sc(mesh(box,wood,L*.12,1.85,dz-.3,grp),1.2,.16,.2);
+ // smoke hole on the ridge
+ sc(mesh(box,LM('#1f1812'),0,H-.05,0,grp),.7,.12,.5);grp.position.set(x,y,z);grp.rotation.y=ry;S.add(grp);return grp}
+// Norse cargo ship (knarr), about 16 m long, bow at +z, waterline near y 0.55. Clinker strakes, curled stem and stern posts, striped square sail.
+function knarr(sailC='#b3352a'){const b=new T.Group(),Ln=16,B=4.6,D=1.9;const hm=typeof hullM!='undefined'?hullM:LM('#4a3220',{side:T.DoubleSide}),sm=typeof sailM!='undefined'?sailM:LM(sailC,{side:T.DoubleSide});
+ const g=new T.BoxGeometry(1,1,1,8,7,32),p=g.attributes.position;for(let i=0;i<p.count;i++){const xn=p.getX(i),yn=p.getY(i)+.5,v=p.getZ(i)*2,av=Math.abs(v);const wd=Math.pow(Math.max(0,1-Math.pow(av,2.2)),.55);
+  p.setXYZ(i,xn*B*wd*(.2+.8*Math.pow(yn,.55)),mix(.45*av*av,D+1.1*Math.pow(av,2.6),yn),v*Ln/2)}g.computeVertexNormals();
+ const inv=new T.MeshBasicMaterial({visible:false});mesh(g,[hm,hm,inv,hm,hm,hm],0,0,0,b);
+ sc(mesh(box,LM('#8a6a45'),0,D*.6,0,b),B*.62,.08,Ln*.62);
+ for(const s of[-1,1]){const pts=[[0,D+.4,s*Ln/2*.98],[0,D+1.6,s*(Ln/2+.55)],[0,D+2.9,s*(Ln/2+.45)],[0,D+3.4,s*(Ln/2-.05)],[0,D+3.1,s*(Ln/2-.35)]].map(q=>new T.Vector3(...q));mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),20,.13,7),hm,0,0,0,b)}
+ mesh(cyl(.13,.17,10,0,D*.6+5,.6,8),wood,0,0,0,b);const yd=new T.CylinderGeometry(.08,.08,8.2,6);yd.rotateZ(Math.PI/2);mesh(yd,wood,0,D+9,.75,b);
+ const sg=new T.PlaneGeometry(7.6,6.2,14,8),q=sg.attributes.position;for(let k=0;k<q.count;k++){const xx=q.getX(k),yy=q.getY(k);q.setZ(k,1.3*(1-Math.pow(xx/3.8,2))*(.55+.45*(1-Math.pow(yy/3.1,2))))}sg.computeVertexNormals();mesh(sg,sm,0,D+5.85,.95,b);
+ for(const s of[-1,1])for(const z of[-.8,1.6]){const a=[s*B*.48,D+.1,z],c=[0,D+9.6,.6];const d=new T.Vector3(c[0]-a[0],c[1]-a[1],c[2]-a[2]);const r=new T.Mesh(new T.CylinderGeometry(.02,.02,d.length(),4).rotateX(Math.PI/2),dark);r.position.set((a[0]+c[0])/2,(a[1]+c[1])/2,(a[2]+c[2])/2);r.lookAt(new T.Vector3(...c).add(b.position));b.add(r);r.lookAt(c[0],c[1],c[2])}
+ for(let i=0;i<5;i++)sc(mesh(box,LM(['#7d6447','#a58a62','#6b5238'][i%3]),(hash(i,3)-.5)*2,D*.6+.4,-4.5+i*.9+(i>2?4.5:0),b),.9,.8,.8);
+ // a small crew
+ const pp=person('#6e5a42',false);for(const[x2,z2,r]of[[-.9,-5.6,.3],[.8,3.6,2.8],[-.3,-1.6,1.2]]){const m=new T.Mesh(pp,vcM);m.position.set(x2,D*.6+.05,z2);m.rotation.y=r;m.castShadow=true;b.add(m)}
+ S.add(b);return b}

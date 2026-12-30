@@ -1,0 +1,15 @@
+{
+"slug": "vikings-1021-tree-rings",
+"voice": {"speaker": 6, "speed": 1.03},
+"lines": [
+{"id": "hook", "text": "We know the exact year Vikings cut down trees in America.", "gap": 0.35},
+{"id": "place", "text": "This is {L'Anse aux Meadows|Lance oh Meadows}, in Newfoundland, Canada. Eight turf buildings, built like Norse houses in Iceland and Greenland.", "gap": 0.3},
+{"id": "wood", "text": "Digs here found scraps of wood, sliced by metal blades. The people already living on this coast did not make metal.", "gap": 0.3},
+{"id": "storm", "text": "Then the Sun gave us a clock. A huge solar storm hit Earth, and in {993|nine ninety three}, every living tree stored its mark in that year's ring.", "gap": 0.3},
+{"id": "count", "text": "Scientists found that ring, then counted outward, one ring per year, all the way to the bark.", "gap": 0.25},
+{"id": "land", "text": "Three pieces, from three different trees. Every one was cut in {1021|ten twenty one}.", "gap": 0.35},
+{"id": "columbus", "text": "That's {471|four hundred and seventy one} years before Columbus reached the Bahamas.", "gap": 0.35},
+{"id": "stay", "text": "How long the Vikings stayed is still debated. Maybe only a few years.", "gap": 0.3},
+{"id": "end", "text": "So the next time you pass a tree stump, look at the rings. Every one is a year you could name.", "gap": 0.6}
+]
+}
