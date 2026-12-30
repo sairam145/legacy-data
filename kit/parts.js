@@ -405,28 +405,17 @@ function knarr(sailC='#b3352a'){const b=new T.Group(),Ln=16,B=4.6,D=1.9;const hm
  // a small crew
  const pp=person('#6e5a42',false);for(const[x2,z2,r]of[[-.9,-5.6,.3],[.8,3.6,2.8],[-.3,-1.6,1.2]]){const m=new T.Mesh(pp,vcM);m.position.set(x2,D*.6+.05,z2);m.rotation.y=r;m.castShadow=true;b.add(m)}
  S.add(b);return b}
-// Roman mithraeum (cult room of Mithras), cut open at its front end. Long axis runs into -z from z0.
-// cx = centre x, y0 = floor height, W = width, Ln = length. Vaulted ceiling, two side benches, altar with a bull relief at the back. Returns {g, lampAt}.
-function mithraeum(cx,y0,z0,W=6,Ln=9.6){const g=new T.Group();g.position.set(cx,y0,z0);S.add(g);
- const stucco=mat({color:'#fff',side:T.DoubleSide},`float D=length(wp-cameraPosition);float b=fb(wp.xz*2.3+wp.y*1.7);float pum=smoothstep(.55,.75,fb(vec2(wp.x*3.1+wp.y*2.,wp.z*3.1)));diffuseColor.rgb*=vec3(.86,.80,.70)*(.82+.3*b)-pum*.18*(1.-smoothstep(10.,40.,D));`);
- const bench=mat({color:'#fff'},`vec2 u=vec2(wp.z*2.2,wp.y*7.);u.x+=.5*mod(floor(u.y),2.);vec2 f=fract(u);float e=min(min(f.x,1.-f.x)*2.,min(f.y,1.-f.y));diffuseColor.rgb*=mix(vec3(.62,.34,.22),vec3(.76,.46,.30),h21(floor(u)))*mix(.7,1.,smoothstep(0.,.12,e));`);
- const H=W/2+.1,P=(m,x0,x1,a0,a1,z1,z2)=>{const k=mesh(box,m,(x0+x1)/2,(a0+a1)/2,-(z1+z2)/2,g);k.scale.set(x1-x0,a1-a0,z2-z1);return k};
- // walls up to the spring of the vault, then the barrel vault
- const wh=3.0;P(stucco,-H-.4,-H,0,wh,0,Ln).castShadow=false;P(stucco,H,H+.4,0,wh,0,Ln).castShadow=false;P(stucco,-H,H,0,wh+W/2,Ln,Ln+.4);
- const v=new T.Mesh(new T.CylinderGeometry(H,H,Ln,28,1,true,Math.PI/2,Math.PI).rotateX(Math.PI/2).translate(0,wh,-Ln/2),stucco);v.receiveShadow=true;g.add(v);
- // floor
- P(LM('#8f7c62'),-H,H,-.2,0,0,Ln);
- // the two benches (podia) where the followers reclined, with a sloping top
- for(const s of[-1,1]){const bw=1.55;P(bench,s>0?H-bw:-H,s>0?H:-H+bw,0,.85,.6,Ln-.1);const t=mesh(box,LM('#d8c9ac'),s*(H-bw/2),.88,-(Ln+.5)/2,g);t.scale.set(bw+.06,.08,Ln-.7);t.rotation.z=s*.06;
-  for(let i=0;i<4;i++){const n=mesh(box,dark,s*(H-bw-.01),.42,-1.6-i*2.1,g);n.scale.set(.04,.38,.5)}}
- // altar with the bull-slaying scene in relief
- const al=new T.Group();al.position.set(0,0,-Ln+.75);g.add(al);mesh(new T.BoxGeometry(1.1,1.15,.7).translate(0,.575,0),LM('#ddd2bd'),0,0,0,al);mesh(new T.BoxGeometry(1.3,.14,.85).translate(0,1.22,0),LM('#e8decb'),0,0,0,al);mesh(new T.BoxGeometry(1.3,.14,.85).translate(0,.07,0),LM('#e8decb'),0,0,0,al);
- const bull=new T.Shape();[[-.4,.38],[-.3,.5],[.15,.52],[.32,.58],[.42,.5],[.36,.42],[.22,.4],[.2,.24],[.16,.24],[.12,.36],[-.18,.36],[-.24,.22],[-.29,.22],[-.3,.36],[-.42,.32]].forEach((p,i)=>i?bull.lineTo(p[0],p[1]+.12):bull.moveTo(p[0],p[1]+.12));
- const fig=new T.Shape();[[-.05,.6],[.1,.62],[.22,.95],[.02,.88],[-.12,.98],[-.2,.82]].forEach((p,i)=>i?fig.lineTo(p[0],p[1]):fig.moveTo(p[0],p[1]));
- const rel=LM('#a45a3c');for(const sh of[bull,fig])mesh(new T.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:false}),rel,0,0,.35,al);mesh(new T.SphereGeometry(.07,10,8),rel,.06,1.02,.38,al);
- // niche above the altar (dark cave mouth)
- const ni=mesh(new T.CircleGeometry(.75,20,0,Math.PI),LM('#2a2219',{side:T.DoubleSide}),0,1.9,-Ln+.02,g);ni.scale.y=1.3;
- // oil lamps
- const fl=[];for(const[x,z]of[[-H+.4,-2],[H-.4,-4.5],[-H+.4,-7],[0,-Ln+.75]]){const y=z==-Ln+.75?1.36:.95;mesh(new T.SphereGeometry(.06,8,6).scale(1.6,.7,1),LM('#9a6a3a'),x,y,z,g);const s=new T.Sprite(new T.SpriteMaterial({map:glowT,color:'#ffb050',blending:T.AdditiveBlending,depthWrite:false,opacity:.8}));s.position.set(x,y+.12,z);s.scale.setScalar(.55);g.add(s);fl.push(s)}
- g.userData.flames=fl;return g}
-function flickerMithraeum(g,t){g.userData.flames.forEach((s,i)=>{s.scale.setScalar(.5+.08*Math.sin(t*13+i*2.1)+.05*Math.sin(t*29+i))})}
+// Indus stamp seal (Mohenjo-daro), 3 cm square at scale 1: "unicorn" with a stand and five signs carved on top. Face points up (+y).
+function indusSeal(stone='#d8ccb4',relief='#6e5a44'){const g=new T.Group(),st=LM(stone),dk=LM(relief);const a=(geo,m,x,y,z,sx=1,sy=1,sz=1,rz=0)=>{const k=new T.Mesh(geo,m);k.position.set(x,y,z);k.scale.set(sx,sy,sz);k.rotation.z=rz;k.castShadow=true;g.add(k);return k};
+ a(box,st,0,0,0,1,1,.28);a(cyl(.12,.16,.2,0,0,0,10).rotateX(Math.PI/2),dk,0,0,-.22);const R=(x,y,sx,sy)=>a(box,dk,x,y,.15,sx,sy,.05);const RC=(x,y,r,l,rz)=>{const k=a(new T.CylinderGeometry(r,r*.8,l,8),dk,x,y,.15,1,1,1,rz);k.scale.z=.35};
+ a(new T.SphereGeometry(.2,14,10),dk,-.03,-.12,.15,1.15,.55,.25);RC(.2,-.03,.055,.2,-.9);a(new T.SphereGeometry(.07,10,8),dk,.29,.05,.15,1.3,.75,.4);a(new T.ConeGeometry(.025,.22,6),dk,.31,.17,.15,1,1,.6,-.55);
+ for(const[x,s]of[[-.17,.04],[-.1,-.03],[.06,.04],[.12,-.03]])RC(x,-.27,.022,.16,s);RC(-.27,-.15,.012,.14,.6);a(box,dk,.32,-.27,.15,.03,.12,.05);a(box,dk,.32,-.2,.15,.1,.03,.05);
+ for(let i=0;i<5;i++){const x=-.32+i*.15,k=i%3;if(k==0){R(x,.36,.02,.14);R(x,.36,.09,.02)}else if(k==1){R(x-.03,.36,.02,.13);R(x+.03,.36,.02,.13)}else{R(x,.33,.08,.02);R(x,.39,.08,.02);R(x,.36,.02,.1)}}
+ g.scale.setScalar(.03);g.rotation.x=-Math.PI/2;S.add(g);return g}
+// Buddhist stupa on a square terrace with a ring of monks' cells (Mohenjo-daro, about 2nd century AD); x,z centre, y ground, m material
+function buddhistStupa(x,y,z,m){const g=new T.Group();const a=(geo,yy,xx=0,zz=0)=>{const k=new T.Mesh(geo,m);k.position.set(x+xx,yy,z+zz);k.castShadow=k.receiveShadow=true;g.add(k);return k};
+ a(new T.BoxGeometry(26,5,26),y+2.5);a(new T.BoxGeometry(6,3,8),y+1.5,0,16);a(new T.CylinderGeometry(9.2,9.6,3.2,32),y+6.6);a(new T.SphereGeometry(9,32,16,0,Math.PI*2,0,Math.PI/2).scale(1,.85,1),y+8.2);a(new T.BoxGeometry(3,2,3),y+16.4);
+ for(const s of[-1,1]){a(new T.BoxGeometry(56,3,7),y+1.5,0,s*24.5);a(new T.BoxGeometry(7,3,42),y+1.5,s*24.5,0)}S.add(g);return g}
+// round well of wedge-shaped bricks: geometry (radius 0.62, height 1) + material; place with inst(indusWellG,indusWellM(),[[x,h/2,z,1,h,1]])
+const indusWellG=new T.CylinderGeometry(.62,.66,1,20);
+function indusWellM(){return mat({color:'#fff'},`float a=atan(lp.z,lp.x)/6.2832*16.;float v=wp.y/.075;a+=.5*mod(floor(v),2.);vec2 f=fract(vec2(a,v));float e=min(min(f.x,1.-f.x)*3.5,min(f.y,1.-f.y));float D=length(wp-cameraPosition);vec3 c=vec3(.72,.47,.34)*(.86+.22*h21(floor(vec2(a,v))))*mix(mix(.7,1.,smoothstep(0.,.22,e)),.95,smoothstep(12.,70.,D))*(.85+.25*fb(wp.xz*2.+wp.y));if(lp.y>.499)c=vec3(.08,.06,.05);diffuseColor.rgb*=c;`)}

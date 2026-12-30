@@ -1,0 +1,426 @@
+{
+ "slug": "mohenjo-daro-city-of-wells",
+ "format": "wide",
+ "voice": {
+  "speaker": 6,
+  "speed": 0.97
+ },
+ "overlay": "overlay-wide.js",
+ "lines": [
+  {
+   "id": "a1",
+   "text": "Four and a half thousand years ago, this city had a bathroom in almost every house, and covered drains running under its streets.",
+   "gap": 0.75
+  },
+  {
+   "id": "a2",
+   "text": "Its people dug hundreds of wells, laid out their streets in a grid, and made their bricks to the same shape, again and again, for centuries.",
+   "gap": 0.75
+  },
+  {
+   "id": "a3",
+   "text": "And yet we do not know what they called their city, who ruled it, or what they believed. Because nobody alive today can read their writing.",
+   "gap": 0.75
+  },
+  {
+   "id": "a4",
+   "text": "This is {Mohenjo-daro|Mo hen jo dah ro}, on the Indus River in what is now Pakistan. One of the largest cities of its time.",
+   "gap": 0.75
+  },
+  {
+   "id": "a5",
+   "text": "It had no great palace, no giant statue of a king, and no tomb full of gold. What it had was water, and a plan.",
+   "gap": 0.75
+  },
+  {
+   "id": "a6",
+   "text": "So let's walk through it, street by street and well by well, from the day it was found to the questions nobody has answered yet.",
+   "gap": 0.75
+  },
+  {
+   "id": "b1",
+   "text": "For more than three thousand years, the city lay buried under a low brown mound of earth, in the flat plain of Sindh.",
+   "gap": 0.75
+  },
+  {
+   "id": "b2",
+   "text": "Local people called the place {Mohenjo-daro|Mo hen jo dah ro}. In the Sindhi language, the name is usually translated as the Mound of the Dead.",
+   "gap": 0.75
+  },
+  {
+   "id": "b3",
+   "text": "On top of the mound stood the ruins of a Buddhist stupa, a round shrine of brick, built much later, around the second century AD.",
+   "gap": 0.75
+  },
+  {
+   "id": "b4",
+   "text": "In {1922|nineteen twenty two}, an Indian archaeologist named R. D. Banerji, who came to study that stupa, recognised that something far older lay underneath.",
+   "gap": 0.75
+  },
+  {
+   "id": "b5",
+   "text": "Below the stupa lay brick walls, streets and drains, from a city that was already ancient when the stupa was built.",
+   "gap": 0.75
+  },
+  {
+   "id": "b6",
+   "text": "Large excavations followed, and uncovered whole neighbourhoods. A forgotten civilization was coming back into the light.",
+   "gap": 0.75
+  },
+  {
+   "id": "b7",
+   "text": "Today we call it the Indus, or Harappan, civilization. At its height, it stretched across much of what is now Pakistan and northwest India.",
+   "gap": 0.75
+  },
+  {
+   "id": "b8",
+   "text": "And {Mohenjo-daro|Mo hen jo dah ro} was one of its greatest cities.",
+   "gap": 0.75
+  },
+  {
+   "id": "c1",
+   "text": "So what did the city look like at its height, around {2500|twenty five hundred} BC? Let's rise above it.",
+   "gap": 0.75
+  },
+  {
+   "id": "c2",
+   "text": "In the west stands a high mound, built up with mud and brick, up to about twelve metres above the plain. Archaeologists call it the Citadel.",
+   "gap": 0.75
+  },
+  {
+   "id": "c3",
+   "text": "To the east lies the much larger lower town, where most people lived. Together, the city covered well over two hundred hectares.",
+   "gap": 0.75
+  },
+  {
+   "id": "c4",
+   "text": "And look at the streets. The main ones run north to south and east to west, crossing at right angles, like the grid of a modern city.",
+   "gap": 0.75
+  },
+  {
+   "id": "c5",
+   "text": "Between them, narrower lanes lead into blocks of houses. It looks planned, as if someone drew the city before it was built.",
+   "gap": 0.75
+  },
+  {
+   "id": "c6",
+   "text": "Most buildings were made of baked brick. And across the whole civilization, many bricks follow the same proportions. Four long, two wide, one thick.",
+   "gap": 0.75
+  },
+  {
+   "id": "c7",
+   "text": "The same shape, in city after city, hundreds of kilometres apart. That kind of order needs rules.",
+   "gap": 0.75
+  },
+  {
+   "id": "c8",
+   "text": "Parts of the city stood on huge platforms of earth and brick, perhaps to lift them above the floods of the river.",
+   "gap": 0.75
+  },
+  {
+   "id": "c9",
+   "text": "How many people lived here? A common estimate is at least {40,000|forty thousand}. But that number is rough, and still debated.",
+   "gap": 0.75
+  },
+  {
+   "id": "d1",
+   "text": "Now let's step down into the lower town, and look for the thing that made this city famous. Water.",
+   "gap": 0.75
+  },
+  {
+   "id": "d2",
+   "text": "Here is a well. It is round, and lined with bricks shaped like wedges, so the ring locks itself together against the earth around it.",
+   "gap": 0.75
+  },
+  {
+   "id": "d4",
+   "text": "Most wells stood inside private houses. A few opened straight onto the main streets, so anyone passing could use them.",
+   "gap": 0.75
+  },
+  {
+   "id": "d5",
+   "text": "And there were not just a few of them. Based on the wells found so far, researchers estimate that the city had around {700|seven hundred} wells.",
+   "gap": 0.75
+  },
+  {
+   "id": "d6",
+   "text": "That is why {Mohenjo-daro|Mo hen jo dah ro} is often called the city of wells. Few ancient cities anywhere had so many.",
+   "gap": 0.75
+  },
+  {
+   "id": "d7",
+   "text": "But something strange happened to them over time. As houses fell and were rebuilt, the ground of the city slowly rose.",
+   "gap": 0.75
+  },
+  {
+   "id": "d8",
+   "text": "So people added new rings of brick to the top of each well, to keep it level with the new street.",
+   "gap": 0.75
+  },
+  {
+   "id": "d9",
+   "text": "When archaeologists later dug away the earth, the wells were left standing high above the old streets, like brick chimneys.",
+   "gap": 0.75
+  },
+  {
+   "id": "e1",
+   "text": "So where did all that water go after it was used? This is the part that surprises people most.",
+   "gap": 0.75
+  },
+  {
+   "id": "e2",
+   "text": "Step inside a house. The rooms are arranged around an open courtyard, with stairs leading up to the roof.",
+   "gap": 0.75
+  },
+  {
+   "id": "e3",
+   "text": "Many houses had a bathing area, with a floor of tight fitted brick that sloped gently toward a drain.",
+   "gap": 0.75
+  },
+  {
+   "id": "e4",
+   "text": "Some even had a toilet, connected to the drains.",
+   "gap": 0.75
+  },
+  {
+   "id": "e5",
+   "text": "From the house, the dirty water ran into a drain along the street outside. And these drains were covered, with bricks laid over the top.",
+   "gap": 0.75
+  },
+  {
+   "id": "e6",
+   "text": "Drains from the houses joined bigger drains along the main streets, and carried the waste away.",
+   "gap": 0.75
+  },
+  {
+   "id": "e7",
+   "text": "Some of the waste flowed into soak pits, where the solids could settle and be cleared out from time to time.",
+   "gap": 0.75
+  },
+  {
+   "id": "e9",
+   "text": "Four and a half thousand years ago, for many families here, dirty water simply went away. In much of the world, that would not be normal for a very long time.",
+   "gap": 0.75
+  },
+  {
+   "id": "f1",
+   "text": "Now let's climb the Citadel, the high mound in the west, to the most famous building of all.",
+   "gap": 0.75
+  },
+  {
+   "id": "f2",
+   "text": "This is the Great Bath. A sunken pool in the middle of a courtyard, with a row of brick pillars around it.",
+   "gap": 0.75
+  },
+  {
+   "id": "f3",
+   "text": "The pool is about twelve metres long, seven metres wide, and about two point four metres deep. Deeper than most people are tall.",
+   "gap": 0.75
+  },
+  {
+   "id": "f4",
+   "text": "Two staircases lead down into it, one from the north and one from the south.",
+   "gap": 0.75
+  },
+  {
+   "id": "f5",
+   "text": "To keep the water in, the builders laid the bricks on edge, sealed them with gypsum plaster, and backed the walls with a thick layer of bitumen, a natural tar.",
+   "gap": 0.75
+  },
+  {
+   "id": "f6",
+   "text": "At one corner, a drain led the water out. In a room nearby, a well may have helped to fill it.",
+   "gap": 0.75
+  },
+  {
+   "id": "f7",
+   "text": "Nobody knows exactly what it was for. Many scholars think it was used for ceremonies of washing and purity, but that idea is still debated.",
+   "gap": 0.75
+  },
+  {
+   "id": "f8",
+   "text": "Next to it stands a large building on a brick platform. Archaeologists once called it a granary, but what it was really for is still debated.",
+   "gap": 0.75
+  },
+  {
+   "id": "g1",
+   "text": "Now here is the strange part. Look around the city. What is missing?",
+   "gap": 0.75
+  },
+  {
+   "id": "g2",
+   "text": "There is no huge palace. No great temple tower. No giant statues of a ruler, and no royal tombs filled with treasure.",
+   "gap": 0.75
+  },
+  {
+   "id": "g3",
+   "text": "In Egypt and Mesopotamia at the same time, kings left their names and faces everywhere. Here, we have not found a single one we can name.",
+   "gap": 0.75
+  },
+  {
+   "id": "g4",
+   "text": "The most famous figure from the city is a small stone bust of a bearded man, wearing a band around his head and a robe with a pattern of trefoils.",
+   "gap": 0.75
+  },
+  {
+   "id": "g5",
+   "text": "The excavators called him the Priest King. But there is no evidence that he was a priest, or a king.",
+   "gap": 0.75
+  },
+  {
+   "id": "g6",
+   "text": "Another find, from {1926|nineteen twenty six}, is a little bronze figure of a young woman wearing many bangles. People call her the Dancing Girl.",
+   "gap": 0.75
+  },
+  {
+   "id": "g7",
+   "text": "So who ran this city? A king, a council of merchants, a group of priests? Experts still disagree.",
+   "gap": 0.75
+  },
+  {
+   "id": "h1",
+   "text": "And that brings us to the biggest mystery of all. Their writing.",
+   "gap": 0.75
+  },
+  {
+   "id": "h2",
+   "text": "In houses all over the city, archaeologists found small square seals of carved stone, about the size of a postage stamp.",
+   "gap": 0.75
+  },
+  {
+   "id": "h3",
+   "text": "Most show an animal. Often it is a creature with one horn, which archaeologists call the unicorn. Above it runs a short line of signs.",
+   "gap": 0.75
+  },
+  {
+   "id": "h4",
+   "text": "The Indus script has around four hundred different signs, perhaps more. Thousands of short inscriptions are known.",
+   "gap": 0.75
+  },
+  {
+   "id": "h5",
+   "text": "But they are short. On average, an inscription has only about five signs. Even the longest known has fewer than thirty.",
+   "gap": 0.75
+  },
+  {
+   "id": "h6",
+   "text": "And there is no bilingual text, no stone that says the same thing in a language we already know, the way the Rosetta Stone helped with Egyptian.",
+   "gap": 0.75
+  },
+  {
+   "id": "h7",
+   "text": "Merchants carried goods and seals far away. Objects with Indus writing have even been found in Mesopotamia, in what is now Iraq.",
+   "gap": 0.75
+  },
+  {
+   "id": "h8",
+   "text": "Many people have claimed to decipher the script. None of those claims has convinced most experts. It is still unread.",
+   "gap": 0.75
+  },
+  {
+   "id": "h9",
+   "text": "So every name in this video, the Citadel, the Great Bath, the Priest King, was given by us. We do not know their own words for any of it.",
+   "gap": 0.75
+  },
+  {
+   "id": "i1",
+   "text": "Then, slowly, things began to change. From about {1900|nineteen hundred} BC, the city shows signs of decline.",
+   "gap": 0.75
+  },
+  {
+   "id": "i2",
+   "text": "People did not leave all at once. They moved away a little at a time, over many generations.",
+   "gap": 0.75
+  },
+  {
+   "id": "i3",
+   "text": "By about {1700|seventeen hundred} BC, {Mohenjo-daro|Mo hen jo dah ro} had been abandoned, along with other great cities of the Indus.",
+   "gap": 0.75
+  },
+  {
+   "id": "i4",
+   "text": "Why? Nobody is sure. The river may have changed its course, floods may have hit again and again, and the climate and the monsoon rains may have shifted.",
+   "gap": 0.75
+  },
+  {
+   "id": "i5",
+   "text": "For a time, there was a more dramatic story. In the {1940s|nineteen forties}, the archaeologist Mortimer Wheeler suggested the city fell to invaders.",
+   "gap": 0.75
+  },
+  {
+   "id": "i6",
+   "text": "He pointed to a few dozen skeletons found in the upper levels of the ruins, and said they were victims of a final massacre.",
+   "gap": 0.75
+  },
+  {
+   "id": "i7",
+   "text": "But later researchers, like the American archaeologist George Dales in the {1960s|nineteen sixties}, found no destruction layer and no sign of a final battle.",
+   "gap": 0.75
+  },
+  {
+   "id": "i8",
+   "text": "Many of the bones seem to have come from ordinary burials. Today, most experts treat the massacre as a myth.",
+   "gap": 0.75
+  },
+  {
+   "id": "i9",
+   "text": "The city did not die in one day. It faded, as its people moved on, and the mound slowly covered what they left behind.",
+   "gap": 0.75
+  },
+  {
+   "id": "j1",
+   "text": "So what is left today?",
+   "gap": 0.75
+  },
+  {
+   "id": "j2",
+   "text": "Walls of red brick, often only a few metres high, with streets you can still walk along, and wells still standing like towers.",
+   "gap": 0.75
+  },
+  {
+   "id": "j3",
+   "text": "On top of the Citadel, the Buddhist stupa still rises above the ruins, where the whole story was found again.",
+   "gap": 0.75
+  },
+  {
+   "id": "j4",
+   "text": "In {1980|nineteen eighty}, {Mohenjo-daro|Mo hen jo dah ro} became a UNESCO World Heritage Site.",
+   "gap": 0.75
+  },
+  {
+   "id": "j5",
+   "text": "But the city is in danger. Salty groundwater rises into the old bricks, and as it dries, the salt slowly breaks them apart.",
+   "gap": 0.75
+  },
+  {
+   "id": "j6",
+   "text": "In {2022|twenty twenty two}, record monsoon rains in Pakistan damaged parts of the ruins. Today, many walls are capped with mud brick and clay, to protect them.",
+   "gap": 0.75
+  },
+  {
+   "id": "j7",
+   "text": "And large parts of the city have never been excavated. Since the {1960s|nineteen sixties}, big new digs have mostly been stopped, to protect what is already open.",
+   "gap": 0.75
+  },
+  {
+   "id": "j8",
+   "text": "So somewhere under this mound, there may still be streets, wells and seals that no one has seen for four thousand years.",
+   "gap": 0.75
+  },
+  {
+   "id": "j9",
+   "text": "Maybe one day, a longer inscription will turn up, and someone will finally read what these people wrote.",
+   "gap": 0.75
+  },
+  {
+   "id": "j10",
+   "text": "Until then, the city speaks the only way it can. In wells, in drains, in bricks of the same shape, laid one by one.",
+   "gap": 0.75
+  },
+  {
+   "id": "j11",
+   "text": "Next time you turn on a tap, remember. Four and a half thousand years ago, on the banks of the Indus, someone had already planned where the water would go.",
+   "gap": 0.75
+  }
+ ]
+}
