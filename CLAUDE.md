@@ -70,7 +70,7 @@ If you cannot reach the quality bar, push nothing and say why in two sentences.
 
 ## Daily schedule (fixed)
 - 10 AM: Short (slot "morning"). 2 PM: Short (slot "afternoon"). 7 PM: 10-minute video (slot "night").
-- Videos are uploaded scheduled to go public at their slot time. The channel is called Time Traveler 3D, and our guide in the red cloak is the time traveler. Every description ends with the line "Follow Time Traveler 3D for more history you can see." and then its hashtags.
+- Videos are uploaded scheduled to go public at their slot time. The channel is called Time Traveler, and our guide in the red cloak is the time traveler. Every description ends with the line "Follow Time Traveler for more history you can see." and then its hashtags.
 - Topics follow the Topics section above, for the 10-minute video too (for example a big comparison, a famous mystery, or a disaster told in full). No current politics or ongoing wars.
 
 ## The 10-minute video (slot "night")
