@@ -76,5 +76,6 @@ If you cannot reach the quality bar, push nothing and say why in two sentences.
 ## The 10-minute video (slot "night")
 - `topic.json` with `"format":"wide"`, speed 0.97, 60-80 lines, voice total 610-660 s (10 min 10 s at least). Chapters every 60-90 s.
 - `"overlay":"overlay-wide.js"`. `scene.js` defines `SH` (shots with `[start, camFrom, lookFrom, camTo, lookTo]`), `shotAt(t)`, `window.SHT`, `update(t,i)`, `graphics(t)` with `chapter(...)`, `counter`, `callouts`, and `window.thumb` for the thumbnail. See `scenes/easter-island-walking/` and `scenes/carpathia-rescue/`.
+- `finish` puts the channel intro (`kit/intro-wide.mp4`, 5.4 s) in front of the long video automatically, after the checks. Do not add another intro, and do not say the channel name in the script.
 - `film fresh`, then `wait` until every piece is done, `finish`, then `python3 tools/thumb.py <slug>` and copy `build/<slug>/thumbnail.jpg` to `outbox/thumbnail.jpg` (add it with `git add -f`).
 - Same quality rules: new world, new models, checked facts, LOOK at stills before the full render.

@@ -88,4 +88,8 @@ elif cmd=="finish":
     run("ffmpeg","-v","error","-y","-f","concat","-i",B/"l.txt","-i",B/"mixn.wav","-map","0:v","-map","1:a","-c:v","copy","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",B/"video.mp4")
     r=sp.run([sys.executable,str(R/"tools/check.py"),slug]);
     if r.returncode:sys.exit("Not moved to outbox. Fix the problems above.")
-    shutil.copy(B/"video.mp4",O/"video.mp4");shutil.copy(S/"details.json",O/"details.json");print("READY in outbox/")
+    V=B/"video.mp4";I=R/"kit/intro-wide.mp4"
+    if WIDE and I.exists():  # the channel intro goes in front of every long video, after the checks above passed
+        V=B/"video_intro.mp4";f="[0:v]setsar=1,fps=30,format=yuv420p[v0];[1:v]setsar=1,fps=30,format=yuv420p[v1];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]"
+        run("ffmpeg","-v","error","-y","-i",I,"-i",B/"video.mp4","-filter_complex",f,"-map","[v]","-map","[a]","-c:v","libx264","-crf","21","-preset","veryfast","-maxrate","9M","-bufsize","18M","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-c:a","aac","-b:a","192k","-movflags","+faststart",V);print("intro added")
+    shutil.copy(V,O/"video.mp4");shutil.copy(S/"details.json",O/"details.json");print("READY in outbox/")
