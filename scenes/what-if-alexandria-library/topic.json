@@ -1,0 +1,14 @@
+{
+"slug": "what-if-alexandria-library",
+"voice": {"speaker": 6, "speed": 1.03},
+"lines": [
+{"id": "hook", "text": "What if the Library of Alexandria never burned?", "gap": 0.3},
+{"id": "real", "text": "Egypt, about {300|three hundred} BC. Kings collect every book they can find. Maybe hundreds of thousands of scrolls.", "gap": 0.25},
+{"id": "sci", "text": "Here, Eratosthenes measured the size of the Earth. And Hero built a spinning steam engine, as a toy.", "gap": 0.3},
+{"id": "twist", "text": "The twist? It never burned in one great fire. Caesar's fire in {48|forty eight} BC hit the docks and some scrolls. The library faded slowly, as the money ran out.", "gap": 0.35},
+{"id": "imagine", "text": "Now imagine it stays funded.", "gap": 0.2},
+{"id": "ripple", "text": "Hero's toy might grow into a real engine. Some say science could have jumped centuries ahead. Many historians call that a myth.", "gap": 0.3},
+{"id": "ask", "text": "Better world, or the same? Tell me below.", "gap": 0.25},
+{"id": "loop", "text": "Because I still keep asking.", "gap": 0.4}
+]
+}
