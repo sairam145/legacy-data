@@ -461,3 +461,75 @@ function libraryHall(x0,z0,G,Y){const g=new T.Group();g.position.set(x0,0,z0);S.
  const ce=mesh(new T.BoxGeometry(49.6,.5,19),LM('#8a6a48'),0,Y+11.6,-5,g);ce.castShadow=false;{const B=[];for(let i=0;i<24;i++)B.push([-23+i*2,Y+11.3,-5,.25,.35,18.6]);for(let j=0;j<9;j++)B.push([0,Y+11.25,-13+j*2,49,.3,.25]);const k=instIn(g,box,LM('#6b4a30'),B);k.castShadow=false}
  const rm=roofM.clone();rm.color=new T.Color('#b4583a');const rf=mesh(prism(),rm,0,Y+11.85+2.2,-5,g);rf.scale.set(51,4.4,21.4);rf.castShadow=false;
  return g}
+// ---------- shape helpers: a tapered cylinder between two points, an ellipsoid ----------
+const Y1_=new T.Vector3(0,1,0),qv_=new T.Quaternion();
+function segG(a,b,r0,r1,n=14){const A=new T.Vector3(...a),d=new T.Vector3(...b).sub(A),l=d.length();const g=new T.CylinderGeometry(r1,r0,l,n,3);g.translate(0,l/2,0);qv_.setFromUnitVectors(Y1_,d.normalize());g.applyQuaternion(qv_);g.translate(...a);return g}
+const ellG=(x,y,z,a,b,c,n=18)=>new T.SphereGeometry(1,n,Math.max(8,n*.7|0)).scale(a,b,c).translate(x,y,z);
+const lerp3=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k));
+// ---------- the Colossus of Rhodes (Helios), 33 m, faces +z, its right hand shades its eyes, a cloak over the left arm falls to the ground.
+// Returns {lo (feet and shins), up (knees up, relative to piv), arm (right forearm and hand, relative to piv), piv (knee point)}: it can snap at the knees.
+// spread=1 gives the myth pose, legs wide apart. Use a vertexColors material (bronze).
+function colossusGeo(spread=0,H=33){const u=H/8,K=2.1*u,B='#ffffff',Dk='#c9ad86',lo=[],up=[],arm=[];
+ for(const s of[-1,1]){const fx=spread?s*2.4*u:s*.43*u,kx=spread?s*1.45*u:s*.47*u,hx=s*.42*u;const an=[fx,.3*u,.02*u],kn=[kx,K,.1*u],hp=[hx,3.95*u,0],cm=lerp3(an,kn,.45),tm=lerp3(kn,hp,.5);
+  lo.push([new T.BoxGeometry(.44*u,.3*u,1.05*u).translate(fx,.15*u,.3*u),B],[ellG(fx,.3*u,0,.21*u,.2*u,.24*u),B]);
+  for(let k=0;k<5;k++)lo.push([ellG(fx+s*(-.15+k*.075)*u,.1*u,.84*u+(k==0?.03*u:0),.05*u,.07*u,.08*u,8),B]);
+  lo.push([segG(an,cm,.19*u,.31*u),B],[segG(cm,[kx,K-.02*u,.08*u],.31*u,.27*u),B]);
+  up.push([ellG(kx,K+.02*u,.14*u,.27*u,.3*u,.27*u),B],[segG([kx,K-.05*u,.08*u],tm,.29*u,.47*u),B],[segG(tm,hp,.47*u,.5*u),B])}
+ up.push([ellG(0,4.05*u,0,.9*u,.58*u,.58*u),B],[ellG(0,3.98*u,-.28*u,.78*u,.5*u,.42*u),B],[ellG(0,4.85*u,.03*u,.74*u,.8*u,.52*u),B]);
+ for(let r=0;r<3;r++)for(const s of[-1,1])up.push([ellG(s*.17*u,(4.62+r*.3)*u,.43*u,.16*u,.14*u,.1*u,10),B]);
+ up.push([ellG(0,5.7*u,0,.98*u,.8*u,.62*u),B]);
+ for(const s of[-1,1])up.push([ellG(s*.42*u,5.82*u,.36*u,.44*u,.32*u,.24*u),B],[ellG(s*1.02*u,6.13*u,0,.38*u,.41*u,.38*u),B],[ellG(s*.78*u,5.4*u,.1*u,.25*u,.55*u,.4*u),B]);
+ up.push([ellG(0,6.35*u,-.12*u,.75*u,.25*u,.42*u),B],[segG([0,6.3*u,0],[0,7.0*u,.06*u],.31*u,.27*u),B]);
+ // head: skull, jaw, brow, nose, ears, hair and curls
+ up.push([ellG(0,7.47*u,.06*u,.42*u,.52*u,.47*u),B],[ellG(0,7.17*u,.2*u,.3*u,.27*u,.31*u),B],[ellG(0,7.62*u,.4*u,.36*u,.08*u,.12*u),B],[new T.BoxGeometry(.1*u,.24*u,.18*u).translate(0,7.4*u,.52*u),B],[ellG(0,7.64*u,-.05*u,.47*u,.45*u,.49*u),Dk]);
+ for(let i=0;i<14;i++){const a=-1.4+i*.2;up.push([ellG(Math.sin(a)*.44*u,(7.8+.05*Math.cos(i*2.1))*u,Math.cos(a)*.38*u-.02*u,.1*u,.09*u,.09*u,8),Dk])}
+ for(const s of[-1,1])up.push([ellG(s*.43*u,7.45*u,.02*u,.06*u,.12*u,.08*u,8),B]);
+ // crown of sun rays (Helios)
+ up.push([new T.TorusGeometry(.47*u,.05*u,6,28).rotateX(Math.PI/2).translate(0,7.74*u,-.02*u),Dk]);
+ for(let i=0;i<11;i++){const a=(-1+i/5)*1.5,d=new T.Vector3(Math.sin(a)*.9,Math.cos(a)*.75+.25,-.16).normalize(),c0=[0,7.62*u,-.03*u];up.push([segG(c0.map((v,k)=>v+[d.x,d.y,d.z][k]*.45*u),c0.map((v,k)=>v+[d.x,d.y,d.z][k]*1.42*u),.12*u,.015*u,6),Dk])}
+ // right arm raised, hand shading the eyes (forearm and hand are the 'arm' part)
+ {const Sh=[-1.02*u,6.13*u,0],El=[-1.62*u,6.9*u,.45*u],Wr=[-.74*u,7.8*u,.8*u],m=lerp3(Sh,El,.5);up.push([segG(Sh,m,.31*u,.3*u),B],[segG(m,El,.3*u,.24*u),B]);
+  arm.push([ellG(...El,.24*u,.24*u,.24*u),B],[segG(El,Wr,.25*u,.17*u),B],[new T.BoxGeometry(.5*u,.1*u,.36*u).rotateZ(-.12).translate(-.47*u,7.84*u,.82*u),B]);
+  for(let k=0;k<4;k++)arm.push([segG([-.3*u,7.84*u,(.68+k*.09)*u],[-.06*u,7.79*u,(.7+k*.085)*u],.05*u,.04*u,7),B]);arm.push([segG([-.6*u,7.8*u,.98*u],[-.42*u,7.72*u,1.06*u],.06*u,.045*u,7),B])}
+ // left arm down, forearm forward, a cloak over it falls to the ground (a support)
+ {const Sh=[1.02*u,6.13*u,0],El=[1.28*u,4.98*u,-.1*u],Wr=[1.4*u,4.6*u,.7*u];up.push([segG(Sh,El,.31*u,.24*u),B],[ellG(...El,.24*u,.24*u,.24*u),B],[segG(El,Wr,.23*u,.17*u),B],[ellG(1.42*u,4.55*u,.86*u,.17*u,.2*u,.2*u),B],[ellG(1.42*u,4.64*u,.42*u,.27*u,.18*u,.44*u),Dk]);
+  for(let j=0;j<6;j++){const x=(1.22+j*.09)*u,z=(.22+.09*Math.sin(j*1.7)+.05*j)*u,xb=x+(spread?.9*u:.04*u);lo.push([segG([xb,0,z+.06*u],[x,K,z],.15*u,.115*u,9),Dk]);up.push([segG([x,K-.01*u,z],[x+.03*u,4.55*u,z+.16*u],.115*u,.09*u,9),Dk])}
+  lo.push([ellG(1.45*u+(spread?.9*u:0),.06*u,.42*u,.38*u,.08*u,.42*u),Dk])}
+ // a short cloth around the hips
+ up.push([ellG(0,4.05*u,.02*u,.94*u,.34*u,.62*u),Dk],[ellG(0,3.78*u,.42*u,.42*u,.38*u,.15*u),Dk]);
+ const piv=[0,K,.1*u],mg=l=>merge(l),U=mg(up),A=mg(arm);U.translate(-piv[0],-piv[1],-piv[2]);A.translate(-piv[0],-piv[1],-piv[2]);return{lo:mg(lo),up:U,arm:A,piv}}
+// the Colossus's broken right forearm and open hand, lying palm up on the ground (y = 0), broken end at the origin, hand toward +x.
+// Thumb about 0.6 m thick, fingers about 1.8 m long (Pliny: few can hug the thumb, the fingers are larger than most statues). fallenHandG.thumb = thumb tip.
+function fallenHandG(H=33){const u=H/8,B='#ffffff',Dk='#8a6a48',P=[];P.push([segG([0,.26*u,0],[1.15*u,.17*u,0],.25*u,.17*u,16),B],[new T.CylinderGeometry(.25*u,.25*u,.02*u,16).rotateZ(Math.PI/2).translate(-.005*u,.26*u,0),'#3a2a1c']);
+ for(let i=0;i<7;i++)P.push([ellG(.02*u,(.26+(hash(i,1)-.5)*.3)*u,(hash(i,2)-.5)*.4*u,.06*u,.07*u,.06*u,6),Dk]);
+ P.push([new T.BoxGeometry(.5*u,.13*u,.42*u).translate(1.38*u,.1*u,0),B],[ellG(1.62*u,.1*u,0,.06*u,.08*u,.2*u),B]);
+ for(let k=0;k<4;k++){const z=(-.15+k*.1)*u,l=[.4,.46,.44,.34][k]*u,a=[1.62*u,.1*u,z],b=[1.62*u+l*.6,.13*u,z*1.15],c=[1.62*u+l,.24*u,z*1.25];P.push([segG(a,b,.068*u,.06*u,10),B],[ellG(...b,.064*u,.064*u,.064*u,8),B],[segG(b,c,.06*u,.05*u,10),B])}
+ const t0=[1.3*u,.12*u,.24*u],t1=[1.52*u,.14*u,.44*u];P.push([segG(t0,t1,.08*u,.074*u,10),B],[segG(t1,[1.7*u,.2*u,.52*u],.072*u,.06*u,10),B]);fallenHandG.thumb=[1.62*u,.25*u,.5*u];return merge(P)}
+// ---------- the Statue of Liberty, real size: 46 m base to torch, 33.9 m heel to head. Faces +z, torch in the right hand (-x), tablet in the left.
+// Stands at y = 0 on her pedestal top. Use a vertexColors copper material; the flame is added by the scene (top of cup at y = 44).
+function libertyGeo(){const P=[],C1='#ffffff',C2='#e4eee9';
+ const prof=[[6.1,0],[6.35,.8],[6.05,3],[5.6,8],[5.15,13],[4.85,18],[4.6,21.5],[4.75,24],[4.5,26.2],[3.4,27.6],[1.5,28.3],[0,28.4]];
+ const g=new T.LatheGeometry(prof.map(([r,y])=>new T.Vector2(r,y)),84);const p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),a=Math.atan2(z,x);const k=1-ss(23,28,y);const f=1+.085*k*Math.sin(a*13+y*.13+Math.sin(a*3)*1.4)+.035*k*Math.sin(a*31-y*.25);p.setXYZ(i,x*f,y,z*f*.82)}g.computeVertexNormals();P.push([g.toNonIndexed(),C1]);
+ // over-robe hanging in a diagonal from the left shoulder, hem, right foot stepping forward
+ const cv=new T.CatmullRomCurve3([[3.9,26.6,1.2],[1.6,24.4,3.5],[-1.6,21.4,4.0],[-4.0,18.6,2.6],[-4.9,16.2,0]].map(q=>new T.Vector3(...q)));P.push([new T.TubeGeometry(cv,30,.75,10),C2]);
+ const cv2=new T.CatmullRomCurve3([[4.3,26,-.5],[5.0,20,.8],[5.4,14,1.6],[5.6,9,2.0]].map(q=>new T.Vector3(...q)));P.push([new T.TubeGeometry(cv2,20,.9,10),C2]);
+ P.push([ellG(-1.6,.55,4.6,1.0,.6,1.7),C1],[ellG(0,25.6,.3,4.5,2.4,3.3),C1]);
+ // neck, head (heel to top of head 33.9 m), face, hair, crown with seven rays
+ P.push([segG([0,27.2,.3],[0,29.2,.45],1.3,1.18),C1],[ellG(0,31.25,.35,2.1,2.6,2.3),C1],[ellG(0,30.0,.95,1.5,1.3,1.42),C1],[ellG(0,31.75,1.95,1.7,.3,.6),C1],[new T.BoxGeometry(.5,1.15,.8).translate(0,31.05,2.55),C1],[ellG(0,31.6,-.3,2.25,2.3,2.25),C2],[ellG(0,30.5,-2.15,1.1,1.0,.9),C2]);
+ P.push([cyl(2.42,2.36,1.05,0,32.65,.15,32),C2]);for(let i=0;i<7;i++){const a=(-1+i/3)*1.2,d=new T.Vector3(Math.sin(a),.42+.55*Math.cos(a),Math.cos(a)*.38).normalize(),b=[d.x*2.2,32.9+d.y*1.2,.3+d.z*2.2];P.push([segG(b,[b[0]+d.x*2.8,b[1]+d.y*2.8,b[2]+d.z*2.8],.42,.04,6),C2])}
+ // right arm raised with the torch
+ {const Sh=[-3.7,26.2,.2],El=[-4.4,33.4,.7],Wr=[-4.75,39.6,1.0];P.push([ellG(...Sh,1.6,1.6,1.6),C1],[segG(Sh,El,1.45,1.1),C2],[segG(El,Wr,1.0,.85),C1],[ellG(-4.78,40.2,1.05,1.05,1.3,1.05),C1],[segG([-4.78,40.6,1.05],[-4.85,42.7,1.15],.55,.62,12),C1]);
+  P.push([new T.LatheGeometry([[0,0],[.7,0],[1.45,.55],[1.75,1.25],[1.55,1.38],[0,1.38]].map(q=>new T.Vector2(q[0],q[1])),20).translate(-4.85,42.65,1.15),C2])}
+ // left arm holding the tablet (7.2 x 4.1 m)
+ {const Sh=[3.75,26.0,.2],El=[4.9,21.6,.9],Hd=[3.9,22.4,3.0];P.push([ellG(...Sh,1.55,1.55,1.55),C1],[segG(Sh,El,1.2,1.0),C1],[segG(El,Hd,.95,.8),C1],[ellG(...Hd,.85,.9,.85),C1]);
+  const tb=new T.BoxGeometry(4.14,7.19,.61);tb.rotateX(.28);tb.rotateZ(.22);tb.translate(4.5,22.7,2.4);P.push([tb,C2])}
+ return merge(P)}
+// ---------- a harbor tour boat (default 42 m) or a ferry; bow toward +z, waterline y = 0. Returns the group (added to the scene)
+function tourBoat(c1='#f4f2ea',c2='#1d5d9b',L=42,B=10){const G=new T.Group(),P=[];const g=new T.BoxGeometry(1,1,1,4,2,18),p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const u=p.getZ(i)*2,y=p.getY(i)+.5,x=p.getX(i);const wd=u>.25?Math.pow(Math.max(0,Math.cos((u-.25)/.75*Math.PI/2)),.7):1;p.setXYZ(i,x*B*Math.max(wd,.03)*(.86+.14*y),mix(-1.4,2.0,y)+(u>.45?(u-.45)*1.4:0),u*L/2)}g.computeVertexNormals();P.push([g,c1]);
+ const bx=(w,h,d,x,y,z,c)=>P.push([new T.BoxGeometry(w,h,d).translate(x,y,z),c]);
+ bx(B*.99,.5,L*.6,0,.35,-L*.12,c2);bx(B*.84,2.6,L*.62,0,3.3,-L*.06,c1);bx(B*.85,1.0,L*.58,0,3.6,-L*.06,'#1c2733');bx(B*.88,.25,L*.66,0,4.7,-L*.06,c2);
+ bx(B*.76,2.3,L*.38,0,6.0,-L*.12,c1);bx(B*.77,.9,L*.35,0,6.2,-L*.12,'#1c2733');bx(B*.8,.2,L*.42,0,7.25,-L*.12,c1);bx(B*.5,1.7,3.6,0,8.2,L*.04,c1);bx(B*.51,.7,3.4,0,8.4,L*.04,'#1c2733');
+ for(const s of[-1,1])bx(.12,1,L*.5,s*B*.42,7.8,-L*.15,'#dfe3e6');P.push([cyl(.15,.15,4,0,10.6,L*.02,6),'#dfe3e6'],[new T.BoxGeometry(2.2,.2,.4).translate(0,12.2,L*.02),'#333']);
+ mesh(merge(P),vcM,0,0,0,G);const wk=new T.Mesh(new T.PlaneGeometry(B*2.4,L*1.2).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:steelFoam(),transparent:true,depthWrite:false,opacity:.7}));wk.position.set(0,.08,-L*1.05);wk.rotation.y=Math.PI;G.add(wk);S.add(G);return G}

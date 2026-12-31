@@ -1,0 +1,14 @@
+{
+ "slug": "colossus-new-york-harbor",
+ "voice": {"speaker": 6, "speed": 1.03},
+ "lines": [
+  {"id": "hook", "text": "What if the Colossus of Rhodes stood in New York Harbor?", "gap": 0.3},
+  {"id": "real", "text": "Around {280 BC|two eighty B C}, Rhodes raised a bronze sun god, about {33|thirty three} meters tall, paid for by selling an enemy's siege gear.", "gap": 0.3},
+  {"id": "myth", "text": "And no, it never straddled the harbor. Ships never sailed between its legs.", "gap": 0.3},
+  {"id": "fall", "text": "After only half a century, an earthquake snapped it at the knees. Few people could hug its fallen thumb.", "gap": 0.3},
+  {"id": "whatif", "text": "Now imagine it here, beside the Statue of Liberty.", "gap": 0.3},
+  {"id": "compare", "text": "From heel to head, Liberty is about {34|thirty four} meters. Only her torch reaches {46|forty six}. Eye to eye.", "gap": 0.3},
+  {"id": "poem", "text": "And the poem inside her pedestal is called The New Colossus. It compares her to this very statue.", "gap": 0.3},
+  {"id": "end", "text": "Which giant would you climb first? Now picture them side by side, and ask again.", "gap": 0.45}
+ ]
+}
