@@ -26,7 +26,8 @@
   "cuba-only-90-miles",
   "cuba-us-67-years",
   "vikings-1021-tree-rings",
-  "mohenjo-daro-city-of-wells"
+  "mohenjo-daro-city-of-wells",
+  "alexandria-library-never-burned"
  ],
  "ideas": [
   "ALTERNATE: What if the Vikings had stayed in America?",
@@ -55,10 +56,6 @@
   "AVOIDED: What if the Vasa had been built 1 metre wider?"
  ],
  "next": [
-  {
-   "slot": "morning",
-   "idea": "ALTERNATE: What if the Library of Alexandria never burned? (the real story: it declined over centuries, not one fire)"
-  },
   {
    "slot": "afternoon",
    "idea": "TODAY: What if the Colossus of Rhodes stood in New York Harbor today, next to the Statue of Liberty?"

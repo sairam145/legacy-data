@@ -1,0 +1,54 @@
+{
+"slug": "alexandria-library-never-burned",
+"voice": {
+"speaker": 6,
+"speed": 1.03
+},
+"lines": [
+{
+"id": "hook",
+"text": "What if the Library of Alexandria never burned?",
+"gap": 0.28
+},
+{
+"id": "real",
+"text": "Around {285 BC|two eighty five B C}, Egypt's kings tried to collect every book, even from ships in the harbor.",
+"gap": 0.28
+},
+{
+"id": "plays",
+"text": "One writer says Athens lent its official copies of the great plays. Alexandria kept the originals.",
+"gap": 0.28
+},
+{
+"id": "fire",
+"text": "But no single fire ended it. Scholars were thrown out in {145 BC|one forty five B C}. Caesar's fire in {48 BC|forty eight B C} burned some books, how many is still debated.",
+"gap": 0.28
+},
+{
+"id": "fade",
+"text": "The money ran out, and old scrolls were never copied.",
+"gap": 0.28
+},
+{
+"id": "whatif",
+"text": "Now imagine the copying never stopped.",
+"gap": 0.28
+},
+{
+"id": "soph",
+"text": "Sophocles wrote about {120|a hundred and twenty} plays. Seven survive. The rest might be on your shelf.",
+"gap": 0.28
+},
+{
+"id": "sci",
+"text": "Science centuries ahead? Most historians doubt it.",
+"gap": 0.28
+},
+{
+"id": "end",
+"text": "Which lost book would you save? It all starts with one question.",
+"gap": 0.4
+}
+]
+}

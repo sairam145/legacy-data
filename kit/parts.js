@@ -419,3 +419,45 @@ function buddhistStupa(x,y,z,m){const g=new T.Group();const a=(geo,yy,xx=0,zz=0)
 // round well of wedge-shaped bricks: geometry (radius 0.62, height 1) + material; place with inst(indusWellG,indusWellM(),[[x,h/2,z,1,h,1]])
 const indusWellG=new T.CylinderGeometry(.62,.66,1,20);
 function indusWellM(){return mat({color:'#fff'},`float a=atan(lp.z,lp.x)/6.2832*16.;float v=wp.y/.075;a+=.5*mod(floor(v),2.);vec2 f=fract(vec2(a,v));float e=min(min(f.x,1.-f.x)*3.5,min(f.y,1.-f.y));float D=length(wp-cameraPosition);vec3 c=vec3(.72,.47,.34)*(.86+.22*h21(floor(vec2(a,v))))*mix(mix(.7,1.,smoothstep(0.,.22,e)),.95,smoothstep(12.,70.,D))*(.85+.25*fb(wp.xz*2.+wp.y));if(lp.y>.499)c=vec3(.08,.06,.05);diffuseColor.rgb*=c;`)}
+// ---------- made for alexandria-library-never-burned ----------
+// papyrus scroll lying with its axis along z (radius .07, length .5), dark rod knobs at both ends. Colour it per instance.
+const scrollG=merge([[new T.CylinderGeometry(.07,.07,.5,10).rotateX(Math.PI/2),'#ffffff'],[new T.CylinderGeometry(.018,.018,.56,6).rotateX(Math.PI/2),'#4a3424'],[new T.CylinderGeometry(.03,.03,.03,8).rotateX(Math.PI/2).translate(0,0,.27),'#3a2a1c'],[new T.CylinderGeometry(.03,.03,.03,8).rotateX(Math.PI/2).translate(0,0,-.27),'#3a2a1c']]);
+// wooden scroll cabinet (armarium) 2.0 wide, 3.0 tall, .62 deep with cols x rows pigeonholes; feet at y 0, open side faces +z
+const armariumG=(cols,rows)=>{const W=2,H=3,D=.62,P=[[new T.BoxGeometry(W,H,.04).translate(0,H/2,-D/2+.02),'#4a2e1a'],[new T.BoxGeometry(W+.16,.16,D+.1).translate(0,H+.08,0),'#6b4426'],[new T.BoxGeometry(W+.24,.07,D+.16).translate(0,H+.2,0),'#7a5030'],[new T.BoxGeometry(W+.1,.2,D+.06).translate(0,.1,0),'#5a3820']];
+ for(const s of[-1,1])P.push([new T.BoxGeometry(.06,H,D).translate(s*(W/2-.03),H/2,0),'#6b4426']);const y0=.2,h=(H-.25)/rows;for(let r=0;r<=rows;r++)P.push([new T.BoxGeometry(W-.06,.03,D).translate(0,y0+r*h,0),'#7a5030']);const cw=(W-.06)/cols;for(let c=1;c<cols;c++)P.push([new T.BoxGeometry(.025,H-.25,D-.02).translate(-W/2+.03+c*cw,y0+(H-.25)/2,0),'#6b4426']);return merge(P)};
+// cabinets full of scrolls. list of [x,z,turn]; floor height Y; cols x rows cells; per = 1 or 4 scrolls per cell.
+// returns [instancedMesh, entries]; each entry [x,y,z,scale,scale,1,turn,0,colour] (use put() to hide or show scrolls)
+function scrollShelves(list,Y,cols,rows,per,seed){const g=armariumG(cols,rows),E2=[];const W=2,H=3,cw=(W-.06)/cols,ch=(H-.25)/rows;
+ for(const[cx,cz,r]of list){const m=mesh(g,vcM,cx,Y,cz);m.rotation.y=r;const n=per==4?2:1,rad=Math.min(cw,ch)/n*.42,k=rad/.07;
+  for(let c=0;c<cols;c++)for(let q=0;q<rows;q++)for(let a=0;a<n;a++)for(let b=0;b<n;b++){if(per==4&&hash(c*31+q*7+a*2+b+cx,seed)<.12)continue;const lx=-W/2+.03+(c+(a+.5)/n)*cw,ly=.2+q*ch+.015+(b+.5)/n*(ch-.03),lz=.09-hash(c+q*3+a,b+seed)*.05;
+   E2.push([cx+lx*Math.cos(r)+lz*Math.sin(r),Y+ly,cz-lx*Math.sin(r)+lz*Math.cos(r),k,k,1,r,0,['#e4cf9f','#d8bf8a','#efdcb0','#cdb07a','#e8d6b0'][Math.floor(hash(E2.length,seed+1)*5)]])}}
+ const m=new T.InstancedMesh(scrollG,vcM,E2.length);E2.forEach((p,i)=>{put(m,i,...p.slice(0,8));m.setColorAt(i,CO.set(p[8]))});m.castShadow=false;m.receiveShadow=true;m.frustumCulled=false;S.add(m);return[m,E2]}
+// leather scroll bucket (capsa) with a strap and scrolls standing in it, about .55 m tall, upright
+const capsaG=merge([[new T.CylinderGeometry(.17,.15,.42,14).translate(0,.21,0),'#7a4a2a'],[new T.TorusGeometry(.172,.015,5,16).rotateX(Math.PI/2).translate(0,.4,0),'#3a2414'],[new T.TorusGeometry(.155,.015,5,16).rotateX(Math.PI/2).translate(0,.04,0),'#3a2414'],[new T.TorusGeometry(.2,.012,4,14,Math.PI).translate(0,.42,0),'#3a2414'],
+ ...[[-.06,-.05],[.06,-.04],[0,.07],[-.08,.06],[.08,.07]].map(([x,z],i)=>[new T.CylinderGeometry(.055,.055,.5,8).translate(x,.3+.03*i,z),i%2?'#e4cf9f':'#d8bf8a'])]);
+// Hero of Alexandria's steam toy (aeolipile): bronze cauldron on legs, two pipes holding a ball that spins on a horizontal axis (x) with two bent nozzles.
+// about 1.2 m tall, feet at y 0. Spin it with g.userData.ball.rotation.x = t*6; the ball centre is at y .95
+function aeolipile(){const g=new T.Group(),br=LM('#b0813e',{emissive:'#3a250c'}),P=[[new T.SphereGeometry(.28,18,12,0,7,Math.PI*.35,Math.PI*.65).translate(0,.42,0),'#b0813e'],[new T.CylinderGeometry(.27,.27,.04,18).translate(0,.52,0),'#9a6e32']];
+ for(let i=0;i<3;i++){const a=i*2.09;P.push([cyl(.018,.018,.36,Math.sin(a)*.2,.16,Math.cos(a)*.2,6),'#6a4a24'])}
+ for(const s of[-1,1])P.push([cyl(.025,.025,.48,s*.2,.76,0,8),'#9a6e32'],[new T.CylinderGeometry(.025,.025,.08,8).rotateZ(Math.PI/2).translate(s*.18,.95,0),'#9a6e32']);mesh(merge(P),vcM,0,0,0,g);
+ const ball=new T.Group();ball.position.y=.95;g.add(ball);mesh(new T.SphereGeometry(.15,18,12),br,0,0,0,ball);for(const s of[-1,1]){mesh(cyl(.016,.016,.12,0,0,s*.2,6).rotateX(Math.PI/2),br,0,0,0,ball);mesh(cyl(.016,.016,.09,0,-s*.04,s*.25,6),br,0,0,0,ball)}
+ const fl=new T.Sprite(new T.SpriteMaterial({map:glowT,color:'#ff9a40',blending:T.AdditiveBlending,depthWrite:false,opacity:.8}));fl.position.y=.12;fl.scale.setScalar(.5);g.add(fl);g.userData.ball=ball;return g}
+// Hellenistic library hall at real size: podium with steps in front (+z), floor at height Y, 48 x 18 m inside (x -24..24, z -14..4 around x0,z0),
+// painted walls, a front colonnade of 9 columns 10 m tall open to the plaza, coffered ceiling, tiled roof and pediment. Ground height G.
+function libraryHall(x0,z0,G,Y){const g=new T.Group();g.position.set(x0,0,z0);S.add(g);const hy=Y-G;
+ const paint=mat({color:'#fff'},`float y=wp.y-${Y.toFixed(2)};vec3 c=mix(vec3(.88,.82,.70),vec3(.93,.88,.77),fb(wp.xz*.3+wp.y*.2));if(y<3.4)c=vec3(.52,.17,.13)*(.85+.3*fb(vec2(wp.x+wp.z,wp.y)*.9));if(abs(y-3.5)<.13)c=vec3(.80,.63,.30);if(y>8.4&&y<9.3){float m=fract((wp.x+wp.z)*.5);c=m<.5?vec3(.22,.32,.52):vec3(.80,.63,.30);}if(abs(y-9.4)<.1)c=vec3(.80,.63,.30);diffuseColor.rgb=c;`);
+ // podium and steps
+ sc(mesh(box,trav,0,G+hy/2,-5),50,hy,21);for(let i=0;i<4;i++)sc(mesh(box,marble,0,G+hy*(i+.5)/4,5.5+(3-i)*.7+.35),50,hy/4,(4-i)*.7+.7);
+ // floor: marble squares
+ {const c=document.createElement('canvas');c.width=1024;c.height=384;const x=c.getContext('2d');for(let i=0;i<48;i++)for(let j=0;j<18;j++){x.fillStyle=(i+j)%2?'#cbbd9f':'#e9e0cc';x.fillRect(i*21.33,j*21.33,21.33,21.33)}x.strokeStyle='rgba(80,60,40,.35)';x.lineWidth=1;for(let i=0;i<=48;i++){x.beginPath();x.moveTo(i*21.33,0);x.lineTo(i*21.33,384);x.stroke()}
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;const f=mesh(new T.PlaneGeometry(48,18),new T.MeshLambertMaterial({map:t}),0,Y+.01,-5,g);f.rotation.x=-Math.PI/2;f.receiveShadow=true}
+ // walls
+ mesh(new T.BoxGeometry(49.6,11.4,.8),paint,0,Y+5.7,-13.96,g);for(const s of[-1,1])mesh(new T.BoxGeometry(.8,11.4,18.8),paint,s*24,Y+5.7,-5,g);
+ // front colonnade
+ {const cg=new T.CylinderGeometry(.5,.58,9.2,20),P=[];for(let i=0;i<9;i++){const x=-24+i*6;P.push([cg.clone().translate(x,Y+.4+4.6,4),'#f1ead8'],[new T.BoxGeometry(1.4,.4,1.4).translate(x,Y+.2,4),'#e6dcc4'],[new T.BoxGeometry(1.5,.45,1.2).translate(x,Y+9.82,4),'#e6dcc4'])}
+  mesh(merge(P),vcM,0,0,0,g)}
+ // beam, frieze, ceiling, roof, pediment
+ mesh(new T.BoxGeometry(49.6,1.3,1.4),marble,0,Y+10.7,4,g);{const tri=[];for(let i=0;i<40;i++)tri.push([-23.4+i*1.2,Y+10.9,4.72,.5,.8,.08]);instIn(g,box,LM('#3e5c8a'),tri)}
+ const ce=mesh(new T.BoxGeometry(49.6,.5,19),LM('#8a6a48'),0,Y+11.6,-5,g);ce.castShadow=false;{const B=[];for(let i=0;i<24;i++)B.push([-23+i*2,Y+11.3,-5,.25,.35,18.6]);for(let j=0;j<9;j++)B.push([0,Y+11.25,-13+j*2,49,.3,.25]);const k=instIn(g,box,LM('#6b4a30'),B);k.castShadow=false}
+ const rm=roofM.clone();rm.color=new T.Color('#b4583a');const rf=mesh(prism(),rm,0,Y+11.85+2.2,-5,g);rf.scale.set(51,4.4,21.4);rf.castShadow=false;
+ return g}
