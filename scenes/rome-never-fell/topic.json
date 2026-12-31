@@ -1,0 +1,395 @@
+{
+ "slug": "rome-never-fell",
+ "format": "wide",
+ "voice": {
+  "speaker": 6,
+  "speed": 0.97
+ },
+ "overlay": "overlay-wide.js",
+ "lines": [
+  {
+   "id": "a1",
+   "text": "One night in the year {468|four sixty eight}, off the coast of North Africa, the biggest fleet the Roman world had ever sent was burning.",
+   "gap": 0.6
+  },
+  {
+   "id": "a2",
+   "text": "Ships packed with fire drifted into it on the wind. By morning, the last real hope of the Western Roman Empire was gone.",
+   "gap": 0.6
+  },
+  {
+   "id": "a3",
+   "text": "Eight years later, a teenage emperor gave up his throne, and nobody in the West ever took it again.",
+   "gap": 0.6
+  },
+  {
+   "id": "a4",
+   "text": "Historians still argue about why Rome fell. One of them counted {210|two hundred and ten} different reasons.",
+   "gap": 0.6
+  },
+  {
+   "id": "a5",
+   "text": "But on that one night, it came down to something very simple. Which way the wind was blowing.",
+   "gap": 0.6
+  },
+  {
+   "id": "a6",
+   "text": "So first, we follow what really happened. Then we change one thing, the wind, and follow the ripple, century by century, all the way to today.",
+   "gap": 0.6
+  },
+  {
+   "id": "b1",
+   "text": "Start at the top. The year {117|one seventeen}. The emperor Trajan rules the largest Roman Empire there will ever be.",
+   "gap": 0.6
+  },
+  {
+   "id": "b2",
+   "text": "It covers about {5 million km\u00b2|five million square kilometers}, from northern Britain to Egypt, from the Atlantic to the Black Sea.",
+   "gap": 0.6
+  },
+  {
+   "id": "b3",
+   "text": "Somewhere between fifty and seventy million people live inside it. That's about one in every five people on Earth.",
+   "gap": 0.6
+  },
+  {
+   "id": "b4",
+   "text": "At its heart is the city of Rome. Perhaps a million people live here, though some historians think far fewer. The number is still debated.",
+   "gap": 0.6
+  },
+  {
+   "id": "b5",
+   "text": "The city has aqueducts bringing fresh water from the hills, public baths, and crowded apartment blocks several stories high.",
+   "gap": 0.6
+  },
+  {
+   "id": "b6",
+   "text": "The Colosseum holds tens of thousands of people. And soon the Pantheon will rise, with a concrete dome that is still the largest of its kind on Earth.",
+   "gap": 0.6
+  },
+  {
+   "id": "b7",
+   "text": "It is all tied together by roads. One new study counts close to {300,000 km|three hundred thousand kilometers} of them, most of them gravel and dirt, the best ones paved in stone.",
+   "gap": 0.6
+  },
+  {
+   "id": "b8",
+   "text": "Grain from Egypt and Africa, oil from Spain, wine from Gaul. It all moves by road and by sea, and it is all taxed. The taxes pay the army. The army holds the border.",
+   "gap": 0.6
+  },
+  {
+   "id": "b9",
+   "text": "Remember that chain. Grain, taxes, army, border. When the chain breaks, the empire breaks.",
+   "gap": 0.6
+  },
+  {
+   "id": "c1",
+   "text": "The first big crack comes in the two hundreds. Between {235|two thirty five} and {284|two eighty four}, at least {26|twenty six} men claim the title of emperor.",
+   "gap": 0.6
+  },
+  {
+   "id": "c2",
+   "text": "Many are murdered by their own soldiers. Armies make emperors and then remove them, while plague, invasions and money troubles hit all at once.",
+   "gap": 0.6
+  },
+  {
+   "id": "c3",
+   "text": "Then an emperor named Diocletian decides that one man cannot rule all of it. He shares the work between several rulers, in the East and in the West.",
+   "gap": 0.6
+  },
+  {
+   "id": "c4",
+   "text": "After the year {395|three ninety five}, the split becomes permanent. Two halves, two courts, one name. The East rules from Constantinople. The West rules from Italy.",
+   "gap": 0.6
+  },
+  {
+   "id": "c5",
+   "text": "The East is richer, with bigger cities and more trade. The West has the longer frontier to defend, and less money to defend it with.",
+   "gap": 0.6
+  },
+  {
+   "id": "c6",
+   "text": "In {410|four ten}, the Visigoths, a people from beyond the border, march into Rome itself. It's the first time an enemy has taken the city in almost {800|eight hundred} years.",
+   "gap": 0.6
+  },
+  {
+   "id": "c7",
+   "text": "The shock is enormous. But the Western Empire is still standing. The real blow comes from somewhere else.",
+   "gap": 0.6
+  },
+  {
+   "id": "d1",
+   "text": "In {429|four twenty nine}, a people called the Vandals cross the sea from Spain into North Africa.",
+   "gap": 0.6
+  },
+  {
+   "id": "d2",
+   "text": "Ten years later, on the nineteenth of October, {439|four thirty nine}, they take Carthage, the great city of Roman Africa.",
+   "gap": 0.6
+  },
+  {
+   "id": "d3",
+   "text": "This is the disaster. Africa was the West's wealthiest region, and its biggest grain store. Its taxes paid for the army. Now they pay the Vandals.",
+   "gap": 0.6
+  },
+  {
+   "id": "d4",
+   "text": "Grain, taxes, army, border. The chain is cut. And in {455|four fifty five}, the Vandals sail across and sack Rome as well.",
+   "gap": 0.6
+  },
+  {
+   "id": "d5",
+   "text": "So East and West try one last time, together. In {468|four sixty eight}, they send a fleet to take Africa back.",
+   "gap": 0.6
+  },
+  {
+   "id": "d6",
+   "text": "Ancient writers count more than eleven hundred ships, and modern estimates suggest about fifty thousand men. It cost so much gold that it emptied the Eastern treasury.",
+   "gap": 0.6
+  },
+  {
+   "id": "d7",
+   "text": "The fleet anchors off a headland called Cape Bon, a short sail from Carthage. The Vandal king asks for five days to talk about peace. The Roman commander agrees.",
+   "gap": 0.6
+  },
+  {
+   "id": "d8",
+   "text": "It's a trap. The Vandals fill ships with things that burn, wait for a wind blowing their way, and set them loose at night.",
+   "gap": 0.6
+  },
+  {
+   "id": "d9",
+   "text": "The fire ships drift into the crowded Roman fleet. More than a hundred ships are lost. The commander escapes, and the great expedition falls apart.",
+   "gap": 0.6
+  },
+  {
+   "id": "d10",
+   "text": "Many historians call this the last real chance to save the Western Roman Empire.",
+   "gap": 0.6
+  },
+  {
+   "id": "e1",
+   "text": "Without Africa, the West cannot pay its soldiers. Generals from beyond the old borders now hold the real power.",
+   "gap": 0.6
+  },
+  {
+   "id": "e2",
+   "text": "On the fourth of September, {476|four seventy six}, one of them, Odoacer, removes the last emperor in Italy. He's a teenager, called Romulus Augustulus.",
+   "gap": 0.6
+  },
+  {
+   "id": "e3",
+   "text": "The boy isn't even killed. He's given a pension, and sent to live near Naples.",
+   "gap": 0.6
+  },
+  {
+   "id": "e4",
+   "text": "Odoacer sends the emperor's purple robes away to Constantinople, as if to say the West no longer needs an emperor of its own.",
+   "gap": 0.6
+  },
+  {
+   "id": "e5",
+   "text": "That's the date in most school books. The fall of Rome. But here's the twist.",
+   "gap": 0.6
+  },
+  {
+   "id": "e6",
+   "text": "Half of the empire didn't fall in {476|four seventy six}. The East carried on for almost a thousand more years, until {1453|fourteen fifty three}.",
+   "gap": 0.6
+  },
+  {
+   "id": "e7",
+   "text": "Its people never called themselves Byzantines. That name came much later. They called themselves Romans.",
+   "gap": 0.6
+  },
+  {
+   "id": "e8",
+   "text": "So why did the West fall? In {1984|nineteen eighty four}, a German historian collected the explanations people had given. He found {210|two hundred and ten}, from lead poisoning to gout to hypothermia.",
+   "gap": 0.6
+  },
+  {
+   "id": "e9",
+   "text": "Most historians today point to many causes working together. But the lost money of Africa keeps coming up. So let's change that one night.",
+   "gap": 0.6
+  },
+  {
+   "id": "f1",
+   "text": "Back to Cape Bon, {468|four sixty eight}. Same fleet. Same trap. Same fire ships. But imagine the wind never turns.",
+   "gap": 0.6
+  },
+  {
+   "id": "f2",
+   "text": "The fire ships drift the wrong way and burn out on the empty water. The Roman fleet sails on to Carthage.",
+   "gap": 0.6
+  },
+  {
+   "id": "f3",
+   "text": "This is our one change. Everything from here on is imagined. But it's built on arguments that real historians make.",
+   "gap": 0.6
+  },
+  {
+   "id": "f4",
+   "text": "Imagine Carthage taken back, and the Vandals beaten. Africa's grain ships sail to Italy again.",
+   "gap": 0.6
+  },
+  {
+   "id": "f5",
+   "text": "And this isn't fantasy. In real history, the Eastern Empire did retake Africa, in {533|five thirty three}. Here, it simply happens sixty five years sooner, while the West still stands.",
+   "gap": 0.6
+  },
+  {
+   "id": "f6",
+   "text": "With Africa's taxes back, the West can pay an army again. The chain is mended. Grain, taxes, army, border.",
+   "gap": 0.6
+  },
+  {
+   "id": "g1",
+   "text": "Imagine the year {500|five hundred}. In this world, there is still an emperor in Italy. The aqueducts are repaired. The baths are open.",
+   "gap": 0.6
+  },
+  {
+   "id": "g2",
+   "text": "In real history, the West fell into a startling decline in living standards. One archaeologist estimates its population fell to half, or even a quarter, of Roman levels.",
+   "gap": 0.6
+  },
+  {
+   "id": "g3",
+   "text": "Roof tiles, good pottery and coins faded out of daily life. In this imagined world, the markets might still be full of them.",
+   "gap": 0.6
+  },
+  {
+   "id": "g4",
+   "text": "But some things no fleet could change. In {536|five thirty six}, volcanic eruptions dim the sun, and the summers turn cold for years.",
+   "gap": 0.6
+  },
+  {
+   "id": "g5",
+   "text": "Then, in the five forties, a terrible plague sweeps the Mediterranean. It struck the real world, and it would strike this one too.",
+   "gap": 0.6
+  },
+  {
+   "id": "g6",
+   "text": "So even a surviving Rome faces hard times. Some historians think a strong state might have handled them better. Others think nothing could.",
+   "gap": 0.6
+  },
+  {
+   "id": "h1",
+   "text": "Now jump ahead to the year {800|eight hundred}. What might a surviving Rome have kept?",
+   "gap": 0.6
+  },
+  {
+   "id": "h2",
+   "text": "Start with books. The Roman historian Livy wrote the story of Rome in {142|one hundred and forty two} books.",
+   "gap": 0.6
+  },
+  {
+   "id": "h3",
+   "text": "Only {35|thirty five} of them survive. The rest were lost, as the copies wore out and nobody made new ones.",
+   "gap": 0.6
+  },
+  {
+   "id": "h4",
+   "text": "In a West with schools, libraries and paid copyists, more of those books might have lasted. Maybe we would read all of Livy today.",
+   "gap": 0.6
+  },
+  {
+   "id": "h5",
+   "text": "Then think about language. In real history, the Latin spoken by ordinary people slowly drifted apart, region by region.",
+   "gap": 0.6
+  },
+  {
+   "id": "h6",
+   "text": "It became Spanish, Portuguese, French, Italian and Romanian. Today, hundreds of millions of people speak languages that grew out of Latin.",
+   "gap": 0.6
+  },
+  {
+   "id": "h7",
+   "text": "With one empire and one government, maybe they never drift so far. Imagine Europe still speaking one kind of Latin.",
+   "gap": 0.6
+  },
+  {
+   "id": "h8",
+   "text": "And the old roads. In this world they might still be repaired, still carrying soldiers, letters and trade, a thousand years later.",
+   "gap": 0.6
+  },
+  {
+   "id": "i1",
+   "text": "Now the biggest argument of all. Would a Rome that never fell have reached the modern world sooner?",
+   "gap": 0.6
+  },
+  {
+   "id": "i2",
+   "text": "The Romans already had a steam toy. In the first century, Hero of Alexandria described a ball that spins when steam shoots out of it.",
+   "gap": 0.6
+  },
+  {
+   "id": "i3",
+   "text": "Nobody turned it into an engine. It stayed a curiosity. Some people imagine a surviving Rome building steam engines centuries early.",
+   "gap": 0.6
+  },
+  {
+   "id": "i4",
+   "text": "But many historians argue the opposite. They say the fall of Rome was Europe's lucky break.",
+   "gap": 0.6
+  },
+  {
+   "id": "i5",
+   "text": "Without one giant empire, Europe broke into many rival states. They competed, in war, in trade and in ideas. And that competition, they argue, is what finally led to modern science and industry.",
+   "gap": 0.6
+  },
+  {
+   "id": "i6",
+   "text": "A single huge empire might be stable, and slow. No rivals to race. No pressure to change.",
+   "gap": 0.6
+  },
+  {
+   "id": "i7",
+   "text": "And we have a real test. The eastern half of Rome did survive, for a thousand years. It kept Greek learning alive, but it never had an industrial revolution.",
+   "gap": 0.6
+  },
+  {
+   "id": "i8",
+   "text": "When it finally fell in {1453|fourteen fifty three}, Greek scholars moving to Italy brought their old books and their learning with them, and helped feed the Renaissance.",
+   "gap": 0.6
+  },
+  {
+   "id": "i9",
+   "text": "So in a strange way, the Rome that lasted and the Rome that fell both helped build our world.",
+   "gap": 0.6
+  },
+  {
+   "id": "j1",
+   "text": "So imagine the year {2026|twenty twenty six}, in the world where the wind never turned.",
+   "gap": 0.6
+  },
+  {
+   "id": "j2",
+   "text": "Maybe there's still an emperor in Rome. Maybe one kind of Latin is spoken from Lisbon to Constantinople. Maybe every lost book of Livy sits on a shelf.",
+   "gap": 0.6
+  },
+  {
+   "id": "j3",
+   "text": "Or maybe progress comes slower, under one huge, careful empire with no rivals to push it.",
+   "gap": 0.6
+  },
+  {
+   "id": "j4",
+   "text": "Nobody can know for sure. That's what makes it worth arguing about.",
+   "gap": 0.6
+  },
+  {
+   "id": "j5",
+   "text": "So, better or worse? Would you save Rome, or let it fall? What would you change? Tell me in the comments.",
+   "gap": 0.6
+  },
+  {
+   "id": "j6",
+   "text": "Because it all comes down to one night in {468|four sixty eight}, and which way the wind was blowing.",
+   "gap": 0.6
+  }
+ ],
+ "parts": [
+  "rome-never-fell/map_land.js",
+  "rome-never-fell/world.js"
+ ]
+}

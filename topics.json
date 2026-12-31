@@ -28,7 +28,8 @@
   "vikings-1021-tree-rings",
   "mohenjo-daro-city-of-wells",
   "alexandria-library-never-burned",
-  "colossus-new-york-harbor"
+  "colossus-new-york-harbor",
+  "rome-never-fell"
  ],
  "ideas": [
   "ALTERNATE: What if the Vikings had stayed in America?",
@@ -56,10 +57,5 @@
   "AVOIDED: What if the Library of Alexandria had made copies elsewhere?",
   "AVOIDED: What if the Vasa had been built 1 metre wider?"
  ],
- "next": [
-  {
-   "slot": "night",
-   "idea": "ALTERNATE (long): What if Rome never fell? The real fall, the one change, and the ripple century by century"
-  }
- ]
+ "next": []
 }

@@ -533,3 +533,14 @@ function tourBoat(c1='#f4f2ea',c2='#1d5d9b',L=42,B=10){const G=new T.Group(),P=[
  bx(B*.76,2.3,L*.38,0,6.0,-L*.12,c1);bx(B*.77,.9,L*.35,0,6.2,-L*.12,'#1c2733');bx(B*.8,.2,L*.42,0,7.25,-L*.12,c1);bx(B*.5,1.7,3.6,0,8.2,L*.04,c1);bx(B*.51,.7,3.4,0,8.4,L*.04,'#1c2733');
  for(const s of[-1,1])bx(.12,1,L*.5,s*B*.42,7.8,-L*.15,'#dfe3e6');P.push([cyl(.15,.15,4,0,10.6,L*.02,6),'#dfe3e6'],[new T.BoxGeometry(2.2,.2,.4).translate(0,12.2,L*.02),'#333']);
  mesh(merge(P),vcM,0,0,0,G);const wk=new T.Mesh(new T.PlaneGeometry(B*2.4,L*1.2).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:steelFoam(),transparent:true,depthWrite:false,opacity:.7}));wk.position.set(0,.08,-L*1.05);wk.rotation.y=Math.PI;G.add(wk);S.add(G);return G}
+
+// ---------- made for rome-never-fell ----------
+// Vandal fire ship cargo: brushwood, pitch barrels and reed bundles to pile on a ship() hull (merged, vertex colours, use vcM)
+function fireShipG(){const P=[];for(let i=0;i<16;i++){const a=hash(i,1)*6.28,r=hash(i,2)*1.4;P.push([cyl(.45,.45,1.1,Math.cos(a)*r,1.9+hash(i,3)*.5,-4+i*.55,8),i%3?'#3a2a1c':'#2a1d14'])}
+ for(let i=0;i<22;i++)P.push([cyl(.12,.14,3.2,0,0,0,5).rotateZ(Math.PI/2-.4+hash(i,4)*.8).rotateY(hash(i,5)*3).translate((hash(i,6)-.5)*3,2.4+hash(i,7),-6+hash(i,8)*12),'#8a6a3a']);return merge(P)}
+// wind pennant: long cloth streamer on a pole h tall (feet at 0); wave it each frame with wavePennant(g,t,angle): angle 0 = streams toward +x
+function pennant(h=12,col='#c8392b'){const g=new T.Group();mesh(cyl(.08,.1,h,0,h/2,0,6),wood,0,0,0,g);const pg=new T.PlaneGeometry(6,.9,24,1);pg.translate(3,0,0);pg.userData.b=pg.attributes.position.array.slice();const fm=mesh(pg,LM(col,{side:T.DoubleSide,emissive:'#3a0a06'}),0,h-.6,0,g);g.userData.f=fm;S.add(g);return g}
+function wavePennant(g,t,ang){const f=g.userData.f,p=f.geometry.attributes.position,b=f.geometry.userData.b;for(let i=0;i<p.count;i++){const x=b[i*3];p.setXYZ(i,x,b[i*3+1]*(1-x/9)-x*.05,Math.sin(x*1.3-t*9)*.35*x/6)}p.needsUpdate=true;f.geometry.computeVertexNormals();f.rotation.y=ang}
+// Roman market stall with an awning of colour c, a counter and five jars (3.6 m wide, faces +z, vcM)
+function stallG(c){const P=[[new T.BoxGeometry(3,.9,1.2).translate(0,.45,0),'#7a5532'],[new T.BoxGeometry(3.6,.08,2.6).translate(0,2.6,-.5).rotateX(.12),c]];for(const s of[-1,1])P.push([cyl(.06,.06,2.6,s*1.6,1.3,.6,5),'#5a3c22'],[cyl(.06,.06,2.8,s*1.6,1.4,-1.6,5),'#5a3c22']);
+ for(let i=0;i<5;i++)P.push([new T.SphereGeometry(.16,8,6).scale(1,1.1,1).translate(-1.1+i*.55,1.05,0),['#b9694a','#d9b48a','#8f3324','#c98f66','#e8d9b8'][i]]);return merge(P)}
