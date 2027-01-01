@@ -1,0 +1,14 @@
+{
+ "slug": "apollo11-computer-alarm",
+ "voice": {"speaker": 6, "speed": 1.03},
+ "lines": [
+  {"id": "hook", "text": "Your phone quietly closes apps when it runs low on memory. That same trick saved the first Moon landing.", "gap": 0.3},
+  {"id": "alarm", "text": "July {1969|nineteen sixty nine}. Eagle is dropping toward the Moon when an alarm flashes: {1202|twelve oh two}.", "gap": 0.3},
+  {"id": "memory", "text": "The computer has about {4|four} kilobytes of working memory, and a radar left switched on is flooding it.", "gap": 0.3},
+  {"id": "drop", "text": "But its software from MIT was built for this. It restarts in a blink, drops the small jobs, and keeps steering.", "gap": 0.3},
+  {"id": "go", "text": "In Houston, {26|twenty six} year old Steve Bales calls go. Alarm after alarm, {5|five} in all.", "gap": 0.3},
+  {"id": "land", "text": "They touch down just after Houston calls {30|thirty} seconds of fuel.", "gap": 0.35},
+  {"id": "whatif", "text": "Now imagine it had frozen instead. The landing is aborted, and the next crew, led by Pete Conrad, might have stepped out first.", "gap": 0.35},
+  {"id": "end", "text": "Would you have called go? Next time an app vanishes on your phone, remember this.", "gap": 0.45}
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "slug": "apollo11-computer-alarm",
+ "title": "Your phone's memory trick saved the Moon landing",
+ "description": "When your phone runs low on memory, it quietly closes background apps and keeps the one you are using alive. On 20 July 1969, the same idea kept the first Moon landing going.\n\nDuring Eagle's descent, the Apollo Guidance Computer, with 2,048 words (about 4 KB) of erasable memory, flashed program alarms 1202 and 1201: four 1202s and one 1201 in all. A misconfigured rendezvous radar was flooding it with extra work. The MIT Instrumentation Lab software restarted and brought back only the important jobs, like steering the descent engine and running the display. In Mission Control, 26-year-old guidance officer Steve Bales, backed by computer specialist Jack Garman's alarm list, called go each time. Armstrong and Aldrin landed shortly after Houston's \"30 seconds\" fuel call; later analysis found a little more usable fuel than the crew feared.\n\nThe second half is a What If: had the computer frozen, the landing would likely have been aborted. The next crew, Apollo 12 under Pete Conrad, landed in November 1969; who would really have stepped out first is speculation. The Apollo 12 photos shown are real photos from that mission.\n\nPhotos: NASA (public domain).\n\nFollow One Change for the one decision behind the world you live in.\n\n#Apollo11 #MoonLanding #History #Shorts",
+ "hashtags": [
+  "Apollo11",
+  "MoonLanding",
+  "History",
+  "Shorts"
+ ],
+ "tags": [
+  "apollo 11",
+  "moon landing",
+  "1202 alarm",
+  "apollo guidance computer",
+  "steve bales",
+  "nasa history",
+  "space race",
+  "mission control",
+  "what if",
+  "one change",
+  "history shorts",
+  "1969"
+ ],
+ "slot": "morning",
+ "sources": [
+  "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.1201-pa.html",
+  "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html",
+  "https://www.nasa.gov/wp-content/uploads/static/history/SP-350/ch-11-4.html",
+  "https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch2-5.html",
+  "https://www.rmg.co.uk/stories/space-astronomy/apollo-11-moon-landing-minute-minute",
+  "https://www.smithsonianmag.com/air-space-magazine/troubleshooting-101-1201-actually-and-1202-too-111339271/",
+  "https://www.space.com/apollo-11-guidance-officer-remembers-moon-landing-drama.html",
+  "https://www.discovermagazine.com/the-sciences/apollo-11s-1202-alarm-explained"
+ ],
+ "realistic_ai": false
+}

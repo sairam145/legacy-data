@@ -1,0 +1,15 @@
+file | title | author | license | source
+as11-40-5903.jpg | Astronaut Edwin Aldrin walks on lunar surface near leg of Lunar Module (AS11-40-5903) | NASA / Neil Armstrong | Public domain (NASA) | https://images.nasa.gov/details/as11-40-5903
+as11-44-6581.jpg | Apollo 11 Lunar Module Eagle in lunar orbit (AS11-44-6581) | NASA / Michael Collins | Public domain (NASA) | https://images.nasa.gov/details/as11-44-6581
+as11-37-5437.jpg | Approach to Apollo Landing Site 2 from the Lunar Module (AS11-37-5437) | NASA | Public domain (NASA) | https://images.nasa.gov/details/as11-37-5437
+dsky.jpg | Apollo display and keyboard unit (DSKY) used on F-8 DFBW | NASA | Public domain (NASA) | https://commons.wikimedia.org/wiki/File:Apollo_display_and_keyboard_unit_(DSKY)_used_on_F-8_DFBW_DVIDS683588.jpg
+as11-36-5390.jpg | Edwin Aldrin inside the Lunar Module (AS11-36-5390) | NASA | Public domain (NASA) | https://images.nasa.gov/details/as11-36-5390
+S69-39817.jpg | Mission Operations Control Room during Apollo 11 (S69-39817) | NASA | Public domain (NASA) | https://images.nasa.gov/details/S69-39817
+as11-37-5505.jpg | Shadow of the Apollo 11 Lunar Module on the Moon (AS11-37-5505) | NASA | Public domain (NASA) | https://images.nasa.gov/details/as11-37-5505
+as11-40-5878.jpg | Bootprint in lunar soil (AS11-40-5878) | NASA | Public domain (NASA) | https://images.nasa.gov/details/as11-40-5878
+as11-40-5863.jpg | Aldrin egresses the Lunar Module (AS11-40-5863) | NASA | Public domain (NASA) | https://images.nasa.gov/details/as11-40-5863
+AS12-48-7133.jpg | Apollo 12: Conrad at Surveyor 3 with the Lunar Module behind (AS12-48-7133) | NASA / Alan Bean | Public domain (NASA) | https://images.nasa.gov/details/AS12-48-7133
+as12-47-6988.jpg | Apollo 12: Lunar Module Intrepid and S-band antenna (AS12-47-6988) | NASA | Public domain (NASA) | https://images.nasa.gov/details/as12-47-6988
+S69-40023.jpg | Mission Control celebrates the conclusion of Apollo 11 (S69-40023) | NASA | Public domain (NASA) | https://images.nasa.gov/details/S69-40023
+as11-44-6642.jpg | Eagle ascent stage with Earth behind (AS11-44-6642) | NASA / Michael Collins | Public domain (NASA) | https://images.nasa.gov/details/as11-44-6642
+as11-44-6550.jpg | Earth rising over the Moon, Apollo 11 (AS11-44-6550) | NASA | Public domain (NASA) | https://images.nasa.gov/details/as11-44-6550
