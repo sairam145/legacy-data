@@ -30,7 +30,7 @@
   "alexandria-library-never-burned",
   "colossus-new-york-harbor",
   "rome-never-fell",
-  "hindenburg-helium"
+  "wwi-wrong-turn"
  ],
  "ideas": [
   "Why your phone's clock works like this (and the 1884 argument behind it): the Meridian Conference and time zones",
@@ -45,6 +45,7 @@
   "The Berlin Wall fell because of a misread press note in 1989. What if he had read it right?",
   "The Enigma codebreakers: why your bank app's encryption started at Bletchley Park",
   "Apollo 13: the checklist habit every pilot and surgeon uses today",
+  "The Hindenburg and why every airship you have seen since is small: what if it had used helium?",
   "Why the world's money is in dollars: Bretton Woods, 1944",
   "The Marshall Plan: why Europe rebuilt so fast after 1945, and what if it had been refused",
   "Chernobyl: why nuclear plants today are built with a dome, and the night it went wrong",
@@ -52,10 +53,5 @@
   "Your GPS exists because of Sputnik: 1957, and the beep that started satellite navigation",
   "Why the Panama Canal changed what you pay for fruit: 1914, and the French who failed first"
  ],
- "next": [
-  {
-   "slot": "night",
-   "idea": "LONG: Your passport, your borders, your weekend: what World War One still decides in your life today. Real archive photos, chapter by chapter, and the one change historians argue about: what if the Archduke's driver had not taken the wrong turn in Sarajevo, 1914?"
-  }
- ]
+ "next": []
 }
