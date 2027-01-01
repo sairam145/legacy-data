@@ -544,3 +544,21 @@ function wavePennant(g,t,ang){const f=g.userData.f,p=f.geometry.attributes.posit
 // Roman market stall with an awning of colour c, a counter and five jars (3.6 m wide, faces +z, vcM)
 function stallG(c){const P=[[new T.BoxGeometry(3,.9,1.2).translate(0,.45,0),'#7a5532'],[new T.BoxGeometry(3.6,.08,2.6).translate(0,2.6,-.5).rotateX(.12),c]];for(const s of[-1,1])P.push([cyl(.06,.06,2.6,s*1.6,1.3,.6,5),'#5a3c22'],[cyl(.06,.06,2.8,s*1.6,1.4,-1.6,5),'#5a3c22']);
  for(let i=0;i<5;i++)P.push([new T.SphereGeometry(.16,8,6).scale(1,1.1,1).translate(-1.1+i*.55,1.05,0),['#b9694a','#d9b48a','#8f3324','#c98f66','#e8d9b8'][i]]);return merge(P)}
+// ---------- archive photos (real, public-domain or CC images in scenes/<slug>/img/) ----------
+// In scene.js:  await photos(['a.jpg','b.jpg']);  then in graphics(t):  shot('a.jpg',t,t0,t1,{from:[cx,cy,zoom],to:[cx,cy,zoom],fit:false,bw:false})
+// cx,cy = the point of the photo kept in the centre (0..1), zoom 1 = fills the frame. fit:true shows the whole photo on a blurred copy of itself.
+// Each shot fades in and out over 0.35 s; overlap shots by 0.35 s for a crossfade. Keep every shot moving (zoom change of 8% or more).
+const SLUG=location.pathname.split('/').slice(-2)[0],PH={};
+async function photos(list){await Promise.all(list.map(n=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{PH[n]=i;ok()};i.onerror=()=>no(new Error('missing photo scenes/'+SLUG+'/img/'+n));i.src='../../scenes/'+SLUG+'/img/'+n})))}
+function drawPhoto(im,cx,cy,z,fit,al,filt){if(fit){X.filter='blur(28px) brightness(.45) '+filt;const s0=Math.max(Wd/im.width,Ht/im.height)*1.1;X.globalAlpha=al;X.drawImage(im,(Wd-im.width*s0)/2,(Ht-im.height*s0)/2,im.width*s0,im.height*s0);X.filter=filt||'none';const s=Wd/im.width*z,w=im.width*s,h=im.height*s;X.drawImage(im,Wd/2-cx*w+(z-1)*0,Ht*.42-cy*h+h/2-h/2,w,h);X.filter='none';X.globalAlpha=1;return}
+ const s=Math.max(Wd/im.width,Ht/im.height)*z,w=im.width*s,h=im.height*s;const x=clamp(Wd/2-cx*w,Wd-w,0),y=clamp(Ht/2-cy*h,Ht-h,0);X.globalAlpha=al;X.filter=filt||'none';X.drawImage(im,x,y,w,h);X.filter='none';X.globalAlpha=1}
+function shot(n,t,a,b,o={}){const im=PH[n];if(!im)return 0;const al=fade(t,a,b,.35,.35);if(al<=0)return 0;const f=o.from||[.5,.5,1],g=o.to||[.5,.5,1.12],k=clamp((t-a)/(b-a)),u=k*k*(3-2*k)*.35+k*.65;
+ drawPhoto(im,mix(f[0],g[0],u),mix(f[1],g[1],u),mix(f[2],g[2],u),o.fit,al,(o.bw?'grayscale(1) ':'')+'contrast(1.06) saturate(1.05)');
+ // film look: vignette and a little moving grain, so stills never feel frozen
+ X.globalAlpha=al;const v=X.createRadialGradient(Wd/2,Ht/2,Ht*.25,Wd/2,Ht/2,Ht*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.45)');X.fillStyle=v;X.fillRect(0,0,Wd,Ht);
+ for(let i=0;i<90;i++){const q=hash(i,Math.floor(t*24));X.fillStyle=`rgba(255,255,255,${.03+.05*hash(i,q*7)})`;X.fillRect(hash(i,q)*Wd,hash(q,i)*Ht,2,2)}X.globalAlpha=1;return al}
+// ---------- thumbnail: a clean picture (no captions, counter or callouts) with 2-3 short lines of huge text.
+// window.thumb=()=>makeThumb(()=>shot('a.jpg',1,0,2,{from:[.5,.4,1.1],to:[.5,.4,1.1]}),['WHY YOUR','PHONE','SAYS 12:00'],[WH,YE,WH]);
+// For a 3D picture: makeThumb(()=>{update(T0);R.render(S,C);X.drawImage(R.domElement,0,0)},[...]). Text sits in the top third, never over the main face or object.
+function makeThumb(bg,lines,cols=[],y0=Ht*.13){X.clearRect(0,0,Wd,Ht);pU.tm.value=0;bg();const g=X.createLinearGradient(0,0,0,Ht*.5);g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');X.fillStyle=g;X.fillRect(0,0,Wd,Ht*.5);
+ let y=y0;lines.forEach((s,i)=>{let f=Wd>Ht?170:190;X.font=`800 ${f}px BC`;const m=X.measureText(s).width;if(m>Wd*.9)f*=Wd*.9/m;y+=f*.95;tx(s,Wd/2,y,`800 ${f}px BC`,cols[i]||(i%2?YE:WH),'center',Math.round(f*.11))});return cv.toDataURL('image/jpeg',.92)}
