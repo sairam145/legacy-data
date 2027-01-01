@@ -1,15 +1,15 @@
 {
  "slug": "dday-weather-forecast",
- "voice": {"speaker": 6, "speed": 1.03},
+ "voice": {"speaker": 6, "speed": 1.0},
  "lines": [
-  {"id": "hook", "text": "Checked your weather app today?", "gap": 0.25},
-  {"id": "h2", "text": "In {1944|nineteen forty four}, one forecast decided D-Day.", "gap": 0.3},
-  {"id": "storm", "text": "D-Day was set for {June 5|June fifth}. But a storm rolled in, with thousands of men already on the ships.", "gap": 0.3},
-  {"id": "ireland", "text": "A key warning came from a post office in Ireland, read by a twenty one year old.", "gap": 0.3},
-  {"id": "stagg", "text": "Forecaster James Stagg spotted a short break. Eisenhower waited one day, then said go.", "gap": 0.3},
-  {"id": "land", "text": "On {June 6|June sixth}, more than {150,000|a hundred and fifty thousand} troops landed.", "gap": 0.35},
-  {"id": "whatif", "text": "Now imagine they had waited. The next chance was {June 19|June nineteenth}.", "gap": 0.3},
-  {"id": "storm2", "text": "That week, the worst Channel storm in forty years wrecked a whole artificial harbor. A landing then could have been a catastrophe.", "gap": 0.35},
-  {"id": "end", "text": "Would you have said go? Check your weather again.", "gap": 0.45}
+  {"id": "hook", "text": "Checked your weather app today?", "gap": 0.3},
+  {"id": "h2", "text": "In {1944|nineteen forty four}, one forecast decided D-Day.", "gap": 0.35},
+  {"id": "storm", "text": "D-Day was planned for {June 5|June fifth}, with thousands of men already on the ships. Then a storm rolled in.", "gap": 0.35},
+  {"id": "ireland", "text": "A key warning came from a small post office in Ireland, where a twenty-one-year-old took the readings.", "gap": 0.35},
+  {"id": "stagg", "text": "Forecaster James Stagg saw a short break coming, so Eisenhower waited one day, and then said go.", "gap": 0.4},
+  {"id": "land", "text": "On {June 6|June sixth}, more than {150,000|a hundred and fifty thousand} troops landed.", "gap": 0.4},
+  {"id": "whatif", "text": "Now imagine they had waited for the next good tides, on {June 19|June nineteenth}.", "gap": 0.35},
+  {"id": "storm2", "text": "That week, the worst Channel storm in forty years tore an artificial harbor apart. A landing then could have been a catastrophe.", "gap": 0.4},
+  {"id": "end", "text": "So, would you have said go? Think about it next time you check the weather.", "gap": 0.5}
  ]
 }

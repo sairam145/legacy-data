@@ -7,8 +7,8 @@ const w=(id,x,n=0)=>at(id,x,n),st=id=>L[id].start,en=id=>L[id].end;
 const SHOTS=[
  ['00.jpg',[.5,.52,1.0],[.5,.6,1.16],-.4,3.2],
  ['10.jpg',[.45,.55,1.0],[.38,.5,1.16],2.85,st('storm')+.2],
- ['03.jpg',[.55,.55,1.04],[.5,.48,1.22],st('storm')-.15,w('storm','thousands')-.2],
- ['01.jpg',[.25,.55,1.0],[.62,.5,1.1],w('storm','thousands')-.55,st('ireland')+.15],
+ ['03.jpg',[.55,.55,1.04],[.5,.48,1.22],st('storm')-.15,w('storm','then')-.2],
+ ['01.jpg',[.25,.55,1.0],[.62,.5,1.1],w('storm','then')-.55,st('ireland')+.15],
  ['05.jpg',[.3,.5,1.0],[.58,.45,1.12],st('ireland')-.2,st('stagg')+.15],
  ['10.jpg',[.5,.4,1.04],[.5,.34,1.18],st('stagg')-.2,w('stagg','eisenhower')-.05],
  ['04.jpg',[.42,.42,1.0],[.3,.36,1.28],w('stagg','eisenhower')-.4,st('land')+.1],
@@ -37,8 +37,8 @@ function graphics(t){
   X.globalAlpha=a;counter('D-DAY · 1944',Math.round(d)+' JUNE');X.globalAlpha=1}}
  // WHAT IF badge for the imagined part
  {const a=fade(t,st('whatif'),st('end')-.1,.3,.3);if(a>0){X.globalAlpha=a;const r=Wd-70;X.font='800 58px BC';const w1=X.measureText('WHAT IF').width;X.fillStyle='rgba(190,40,30,.92)';X.fillRect(r-w1-34,232,w1+34,72);tx('WHAT IF',r-17,288,'800 58px BC',WH,'right',0);tx('THEY HAD WAITED',r,350,'800 42px BC',YE,'right',8);X.globalAlpha=1}}
- callouts([[st('storm'),w('storm','but')-.1,'PLANNED:',' 5 JUNE 1944'],[w('storm','but')-.1,en('storm')+.2,'STORM:',' INVASION ON HOLD'],
-  [st('ireland'),w('ireland','read')-.1,'BLACKSOD,',' COUNTY MAYO'],[w('ireland','read')-.1,en('ireland')+.2,'MAUREEN FLAVIN,',' AGE 21'],
+ callouts([[st('storm'),w('storm','then')-.1,'PLANNED:',' 5 JUNE 1944'],[w('storm','then')-.1,en('storm')+.2,'STORM:',' INVASION ON HOLD'],
+  [st('ireland'),w('ireland','where')-.1,'BLACKSOD,',' COUNTY MAYO'],[w('ireland','where')-.1,en('ireland')+.2,'MAUREEN FLAVIN,',' AGE 21'],
   [st('stagg'),w('stagg','eisenhower')-.1,'STAGG:',' A SHORT BREAK'],[w('stagg','eisenhower')-.1,en('stagg')+.2,'DECISION:',' GO ON 6 JUNE'],
   [st('land'),en('land')+.2,'6 JUNE:',' 150,000+ TROOPS'],
   [w('storm2','that')-.1,w('storm2','landing')-.1,'REAL STORM:',' 19-22 JUNE'],[w('storm2','landing')-.1,en('storm2')+.2,'A FORECASTER:',' "CATASTROPHE"'],
@@ -46,7 +46,7 @@ function graphics(t){
  // labels on the real things
  lab('NEUTRAL IRELAND',4,.56,.3,t,fade(t,w('ireland','post')-.1,en('ireland')),240);
  lab('EISENHOWER',6,.3,.28,t,fade(t,w('stagg','eisenhower'),en('stagg')+.1),220);
- lab('LANDING CRAFT',3,.58,.66,t,fade(t,w('storm','thousands')-.2,en('storm')),230);
+ lab('LANDING CRAFT',3,.58,.66,t,fade(t,w('storm','then')-.2,en('storm')),230);
  lab('ARTIFICIAL HARBOR',9,.45,.5,t,fade(t,w('whatif','next')-.1,w('storm2','storm')-.3),230);
- lab('WRECKED, JUNE 1944',10,.4,.55,t,fade(t,w('storm2','wrecked')-.2,w('storm2','landing')-.2),230)}
+ lab('WRECKED, JUNE 1944',10,.4,.55,t,fade(t,w('storm2','tore')-.2,w('storm2','landing')-.2),230)}
 window.thumb=()=>makeThumb(()=>shot('00.jpg',1,0,2,{from:[.5,.62,1.05],to:[.5,.62,1.05],bw:true}),['ONE FORECAST','DECIDED','D-DAY'],[WH,YE,WH],Ht*.08);
