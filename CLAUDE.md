@@ -18,7 +18,7 @@ Publish nothing that looks cheap. No video is better than a bad one.
 11. Add the slug to `used` in `topics.json` (and remove your `next` entry if you used one), then deliver (see the end).
 
 ## Files in scenes/<slug>/
-- `topic.json`: voice speaker 6, speed 1.03, and 7-9 lines with id, text, gap. Write numbers as `{560|five hundred and sixty}` (shown | spoken). Natural voice (see Voice below): a line may set its own `speed`, `pause` or `"breath": false`.
+- `topic.json`: voice speaker 6, speed 1.03, and 7-9 lines with id, text, gap. Write numbers as `{560|five hundred and sixty}` (shown | spoken).
 - `scene.js`: for a photo video, `function terr(){return -50}`, `await photos([...])`, an empty `update(t)` that parks the camera, and `graphics(t)` that draws `shot(...)`s, then counter, callouts and tags. See `scenes/_photo-test/scene.js`. 3D scenes: see `scenes/colossus-new-york-harbor/` and `scenes/_kit-test/`.
 - `img/`: the photos, each JPG at most 2400 px on its long side (resize with PIL), plus `img/credits.txt`: file, title, author, license, source page URL.
 - `sound.py`: starts with `from soundkit import *`, ends with `finish()`.
@@ -43,7 +43,7 @@ Rules:
 Title: present first, the hook part under 60 characters, curiosity without lying, then 2-3 hashtags at the end of the title itself (whole title under 100 characters). Shorts end with `#history #shorts` or one topic tag plus `#shorts`; the 10-minute video ends with `#history` and one topic tag, no `#shorts`. Examples: "Why your phone's clock works like this #history #shorts", "Your passport exists because of World War One #history #ww1", "The forecast that decided D-Day #dday #shorts". No "(3D)". The same hashtags also go in `hashtags`.
 
 ## Script
-- 95-115 words, 35-45 seconds (the natural pauses and breaths add about 3 seconds). The first line speaks to the viewer's present in under 3 seconds ("Your phone's clock is set by an argument from 1884."), and the first frame already shows the most striking real photo of the video.
+- 100-125 words, 35-45 seconds. The first line speaks to the viewer's present in under 3 seconds ("Your phone's clock is set by an argument from 1884."), and the first frame already shows the most striking real photo of the video.
 - Put the hook as big text on screen for the first 2 seconds, so silent viewers get it too.
 - One number that keeps climbing or falling (year, distance, days, people). It drives the counter and lands on its exact value as it is spoken.
 - One fact people will want to argue about or send to a friend.
@@ -56,13 +56,6 @@ Title: present first, the hook part under 60 characters, curiosity without lying
 - Use the Commons API (commons.wikimedia.org/w/api.php) with a User-Agent header, one request every 3-5 s, and retry 429 errors after 15-60 s. Full-text search is often "too busy": list a category's files instead (generator=categorymembers). Download the 1920 px thumbnail, not the original (prop=imageinfo&iiurlwidth=1920 gives thumburl): originals get refused with 429. Keep each download script under 8 minutes or run it in the background. See `scenes/dday-weather-forecast/` for a finished photo Short. If downloads are refused by the network settings, make the video in 3D instead (realistic materials, real places, no cartoon guide), and tell the user in the notification that photo downloads were blocked and that upload.wikimedia.org and commons.wikimedia.org need to be allowed under Settings > Capabilities.
 - 8-14 photos for a Short. Real and specific: the actual ship, the actual room, the actual crowd, not a generic illustration. Colour or black and white both fine; `bw:true` for old tinted scans.
 - No blurry, tiny, watermarked or heavily damaged images. A painting is fine when labelled "PAINTING, 1890" in a callout.
-
-## Voice: sound like a person telling a story, not reading
-- `kit/voice.py` speaks each sentence on its own, leaves a real pause after it (longer after a question), and adds a soft breath before longer sentences and lines. This only works if the script gives it places to breathe:
-- Write for the ear: short sentences, mostly 4-12 words, mixed with a few longer ones. Use full stops where a storyteller would stop; a very short sentence after a long one lands hard ("Passenger airships never did.").
-- Change the pace with the mood: set `speed` per line, about 1.06 for quick context, 1.00-1.03 normal, 0.94-0.98 for the dramatic moment, the reveal and the closing question. Never the same speed on every line.
-- Vary `gap` between lines: 0.25 inside a run of facts, 0.5-0.7 before a big turn (the disaster, the "imagine", the question).
-- Read the `heard:` lines after `voice`, and listen for rushing: if two sentences run together, split them.
 
 ## Picture
 - `shot(name,t,t0,t1,{from,to,fit,bw})`: every shot moves (slow zoom or pan, at least 8% change), lasts 2.5-5 s and crossfades into the next (overlap 0.35 s). Aim the zoom at the faces or the object the script names at that moment.
@@ -100,7 +93,7 @@ If you cannot reach the quality bar, push nothing and say why in two sentences.
 - Topics follow the Topics section above, for the 10-minute video too: today's world first, then the real story in chapters with real photos, the one change, and what historians argue it would have meant. No current politics or ongoing wars.
 
 ## The 10-minute video (slot "night")
-- `topic.json` with `"format":"wide"`, speed 0.97 (vary it per line as in Voice), 60-80 lines, voice total 610-660 s (10 min 10 s at least). Chapters every 60-90 s.
+- `topic.json` with `"format":"wide"`, speed 0.97, 60-80 lines, voice total 610-660 s (10 min 10 s at least). Chapters every 60-90 s.
 - `"overlay":"overlay-wide.js"`. Photo video: 60-120 photos, each shot 4-8 s, `shot()` works in the wide frame too. Define `window.SHT` as the list of `[start,end]` of your shots, `graphics(t)` with `chapter(...)`, `counter`, `callouts`, and `window.thumb` (1920x1080). 3D references: `scenes/easter-island-walking/` and `scenes/carpathia-rescue/`.
 - `finish` puts the channel intro (`kit/intro-wide.mp4`, 5.4 s) in front of the long video automatically, after the checks. Do not add another intro, and do not say the channel name in the script.
 - `film fresh`, then `wait` until every piece is done, `finish`, then the thumbnail as in step 10.
