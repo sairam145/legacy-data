@@ -1,0 +1,14 @@
+{
+ "slug": "hindenburg-helium",
+ "voice": {"speaker": 6, "speed": 1.03},
+ "lines": [
+  {"id": "hook", "text": "Your party balloon is full of the gas the Hindenburg was built for.", "gap": 0.3},
+  {"id": "ship", "text": "{1936|Nineteen thirty six}. The biggest aircraft ever to fly, more than three times longer than a jumbo jet.", "gap": 0.3},
+  {"id": "gas", "text": "It was designed for helium. But almost all of it was in America, and America banned selling it abroad.", "gap": 0.3},
+  {"id": "hydro", "text": "So it flew on hydrogen instead.", "gap": 0.35},
+  {"id": "fire", "text": "May {1937|nineteen thirty seven}, New Jersey. Coming in to land, it caught fire and burned in about {34|thirty four} seconds.", "gap": 0.3},
+  {"id": "after", "text": "Most people aboard survived. Passenger airships never did.", "gap": 0.4},
+  {"id": "whatif", "text": "Imagine America had sold the helium. Some historians think airships might have crossed oceans for years longer. Others say planes would have won anyway.", "gap": 0.35},
+  {"id": "end", "text": "Would you fly in one? Next time you hold a balloon, think of the ship that never got that gas.", "gap": 0.45}
+ ]
+}
